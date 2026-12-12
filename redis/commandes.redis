@@ -1,0 +1,52 @@
+# =====================================================================
+# SmartGrid Analytics - Partie A : script de commandes Redis
+# Prérequis : python redis/temps_reel.py --jour 2025-01-21 --instant 20:30
+# Exécution  : docker exec -i sg-redis redis-cli < redis/commandes.redis
+# =====================================================================
+
+# --- Vue d'ensemble -------------------------------------------------
+DBSIZE
+INFO keyspace
+
+# --- 1. Dernière mesure de chaque compteur (HASH) -------------------
+# Un hash par compteur : lecture O(1) de l'état courant, mise à jour champ par champ
+HGETALL compteur:CPT00001:derniere
+HMGET compteur:CPT00042:derniere horodatage kwh tension
+# Arrivée d'une nouvelle mesure : seuls les champs modifiés sont réécrits
+HSET compteur:CPT00001:derniere horodatage "2025-01-21 20:30" kwh 0.3120 tension 229.6
+HGET compteur:CPT00001:derniere kwh
+
+# --- 2. Alertes de surconsommation conservées 24 h (clé avec TTL) ---
+SMEMBERS alertes:index
+SCAN 0 MATCH alerte:surconso:* COUNT 1000
+# Création manuelle d'une alerte de 24 h (86 400 s) : Redis l'efface seul à expiration
+SET alerte:surconso:CPT00007 "{\"horodatage\": \"2025-01-21 20:30\", \"detail\": \"démo\"}" EX 86400
+TTL alerte:surconso:CPT00007
+GET alerte:surconso:CPT00007
+# Prolonger ou lever une alerte
+EXPIRE alerte:surconso:CPT00007 3600
+TTL alerte:surconso:CPT00007
+DEL alerte:surconso:CPT00007
+
+# --- 3. Top 10 des plus gros consommateurs de la journée (SORTED SET)
+# ZINCRBY à chaque mesure ; le classement est toujours trié (O(log N))
+ZREVRANGE classement:conso:2025-01-21 0 9 WITHSCORES
+ZCARD classement:conso:2025-01-21
+# Rang et cumul d'un compteur donné (rang 0 = premier)
+ZREVRANK classement:conso:2025-01-21 CPT00001
+ZSCORE classement:conso:2025-01-21 CPT00001
+# Le classement du jour expire automatiquement (48 h)
+TTL classement:conso:2025-01-21
+
+# --- 4. Nombre de coupures en cours par zone (INCR / DECR) ----------
+SMEMBERS coupures:zones
+MGET coupures:en_cours:COT-AKP coupures:en_cours:COT-CAD coupures:en_cours:COT-FID coupures:en_cours:COT-GBE coupures:en_cours:COT-GAN coupures:en_cours:COT-ZOG coupures:en_cours:COT-AGL coupures:en_cours:COT-HVI coupures:en_cours:COT-STR coupures:en_cours:COT-VED
+MGET coupures:en_cours:PNO-OUA coupures:en_cours:PNO-TOK coupures:en_cours:PNO-HOU coupures:en_cours:PNO-DJA coupures:en_cours:PNO-ATT
+MGET coupures:en_cours:ABC-GOD coupures:en_cours:ABC-AKA coupures:en_cours:ABC-TOG coupures:en_cours:ABC-ZOP coupures:en_cours:ABC-COC
+MGET coupures:en_cours:PAR-BAN coupures:en_cours:PAR-ZON coupures:en_cours:PAR-TIT coupures:en_cours:PAR-ALB coupures:en_cours:PAR-LAD
+# Simulation : nouvelle coupure à Ganhi puis retour de la tension (opérations atomiques)
+INCR coupures:en_cours:COT-GAN
+INCR coupures:en_cours:COT-GAN
+DECR coupures:en_cours:COT-GAN
+GET coupures:en_cours:COT-GAN
+DECR coupures:en_cours:COT-GAN

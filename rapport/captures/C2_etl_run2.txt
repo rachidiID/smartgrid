@@ -1,0 +1,19 @@
+21:49:47 INFO    etl                Dernier chargement réussi : 2025-06-30 -> fenêtre à traiter : 2025-07-01 -> 2025-12-31
+21:49:48 INFO    etl.extraction     Référentiels CSV -> staging : {'stg_regions': 4, 'stg_zones': 25, 'stg_types_client': 4, 'stg_clients': 500, 'stg_compteurs': 500, 'stg_compteurs_changements': 74, 'stg_tarifs': 8, 'stg_meteo': 35040, 'stg_facturation_2024': 6000}
+21:49:48 INFO    etl.chargement     Dim_Compteur : 0 nouveaux, 28 changements de statut (SCD2)
+21:49:48 INFO    etl.chargement     Dim_Tarif : 4 nouvelles versions (SCD2)
+21:49:48 INFO    etl                Dimensions chargées : {'compteurs_nouveaux': 0, 'compteurs_versions': 28, 'tarifs_versions': 4, 'meteo_lignes': 17664, 'facturation_2024_lignes': 0}
+21:49:58 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739700 mesures (2025-07-01 -> 2025-07-31)
+21:50:12 INFO    etl                  2025-07 : source 739,700 | cible 744,000 | interpolées 4,300 | aberrantes 140 | 24.1s
+21:50:21 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739596 mesures (2025-08-01 -> 2025-08-31)
+21:51:22 INFO    etl                  2025-08 : source 739,596 | cible 744,000 | interpolées 4,404 | aberrantes 132 | 69.4s
+21:51:30 INFO    etl.extraction     Cassandra Q1 : 15000 requêtes-partitions, 715812 mesures (2025-09-01 -> 2025-09-30)
+21:51:46 INFO    etl                  2025-09 : source 715,812 | cible 720,000 | interpolées 4,188 | aberrantes 146 | 23.9s
+21:51:54 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739630 mesures (2025-10-01 -> 2025-10-31)
+21:52:10 INFO    etl                  2025-10 : source 739,630 | cible 744,000 | interpolées 4,370 | aberrantes 146 | 24.5s
+21:52:19 INFO    etl.extraction     Cassandra Q1 : 15000 requêtes-partitions, 715842 mesures (2025-11-01 -> 2025-11-30)
+21:52:34 INFO    etl                  2025-11 : source 715,842 | cible 720,000 | interpolées 4,158 | aberrantes 131 | 23.5s
+21:52:43 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739686 mesures (2025-12-01 -> 2025-12-31)
+21:53:37 INFO    etl                  2025-12 : source 739,686 | cible 744,000 | interpolées 4,314 | aberrantes 151 | 63.2s
+21:53:56 INFO    etl                Vues matérialisées rafraîchies : aucune (pas encore créées)
+21:54:00 INFO    etl                Exécution 2 terminée en 253.1s - 0 contrôle(s) KO - /home/rachidi/TP_BigData/smartgrid/rapport/qualite/rapport_qualite_run_002.md

@@ -1,0 +1,26 @@
+// Architecture décisionnelle SmartGrid - dot -Tpng architecture.dot -o architecture.png
+digraph A {
+  graph [rankdir=LR, fontname="Noto Sans", nodesep=0.3, ranksep=0.55, pad=0.25, bgcolor=white];
+  node  [fontname="Noto Sans", fontsize=10, shape=box, style="rounded,filled", color="#5b6b7f"];
+  edge  [color="#5b6b7f", fontname="Noto Sans", fontsize=8];
+  subgraph cluster1 { label=<<b>1. Sources opérationnelles</b>>; style="rounded,dashed"; color="#9aa8b8"; fontsize=11;
+    cpt  [label="500 compteurs\nintelligents\n(1 mesure / 30 min)", fillcolor="#fde2c8"];
+    cass [label="Cassandra 4.1\nkeyspace smartgrid\n5 tables (Q1..Q4)", fillcolor="#e7f0fb"];
+    red  [label="Redis 7\nétat temps réel\nHash · TTL · ZSet · INCR", fillcolor="#fde3e3"];
+    csv  [label="CSV référentiels\nclients · compteurs · tarifs\nmétéo · facturation 2024", fillcolor="#eef6ee"];
+  }
+  subgraph cluster2 { label=<<b>2-4. PostgreSQL 15</b>>; style="rounded,dashed"; color="#9aa8b8"; fontsize=11;
+    etl  [label="ETL Python incrémental\nextraction · transformation\nchargement · qualité\n(etl_log, etl_qualite)", fillcolor="#fff4cc", shape=component];
+    stg  [label="Schéma staging\ncopie brute", fillcolor="#f3f3f3"];
+    dw   [label="Schéma dw\nflocon : 3 faits, 9 dimensions\npartitions mensuelles · SCD2", fillcolor="#dbe8f7"];
+    mart [label="Schéma mart\n6 vues matérialisées\nvues KPI & objectifs", fillcolor="#e3f1e3"];
+  }
+  subgraph cluster3 { label=<<b>5. Restitution</b>>; style="rounded,dashed"; color="#9aa8b8"; fontsize=11;
+    mb   [label="Metabase\n3 tableaux de bord\n(stratégique · tactique · opérationnel)", fillcolor="#e8e2f7"];
+    dec  [label="Décideurs\nDG · commercial · technique\ncontrôle des pertes", shape=ellipse, fillcolor="#ffffff"];
+  }
+  cpt -> cass [label="mesures\névénements"]; cpt -> red [label="flux temps réel"];
+  cass -> etl [label="requêtes\npar partition"]; csv -> etl;
+  etl -> stg -> dw -> mart -> mb -> dec;
+  red -> dec [style=dashed, label="supervision\nen direct"];
+}

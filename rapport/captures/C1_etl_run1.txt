@@ -1,0 +1,22 @@
+21:41:48 INFO    etl                Dernier chargement réussi : None -> fenêtre à traiter : 2025-01-01 -> 2025-06-30
+21:41:49 INFO    etl.extraction     Référentiels CSV -> staging : {'stg_regions': 4, 'stg_zones': 25, 'stg_types_client': 4, 'stg_clients': 500, 'stg_compteurs': 500, 'stg_compteurs_changements': 74, 'stg_tarifs': 8, 'stg_meteo': 35040, 'stg_facturation_2024': 6000}
+21:41:49 INFO    etl.chargement     Dim_Compteur : 500 nouveaux, 46 changements de statut (SCD2)
+21:41:49 INFO    etl.chargement     Dim_Tarif : 4 nouvelles versions (SCD2)
+21:41:49 INFO    etl                Dimensions chargées : {'compteurs_nouveaux': 500, 'compteurs_versions': 46, 'tarifs_versions': 4, 'meteo_lignes': 17376, 'facturation_2024_lignes': 6000}
+21:41:49 WARNING cassandra.cluster  Cluster.__init__ called with contact_points specified, but load-balancing policies are not specified in some ExecutionProfiles. In the next major version, this will raise an error; please specify a load-balancing policy. (contact_points = ['127.0.0.1'], EPs without explicit LBPs = ('EXEC_PROFILE_DEFAULT',))
+21:41:49 INFO    cassandra.policies Using datacenter 'dc-benin' for DCAwareRoundRobinPolicy (via host '127.0.0.1:9042'); if incorrect, please specify a local_dc to the constructor, or limit contact points to local cluster nodes
+21:41:50 WARNING cassandra.protocol Server warning: `USE <keyspace>` with prepared statements is considered to be an anti-pattern due to ambiguity in non-qualified table names. Please consider removing instances of `Session#setKeyspace(<keyspace>)`, `Session#execute("USE <keyspace>")` and `cluster.newSession(<keyspace>)` from your code, and always use fully qualified table names (e.g. <keyspace>.<table>). Keyspace used: smartgrid, statement keyspace: smartgrid, statement id: 78271b13c6ffec0cd8c9c4c5426ffa96
+21:42:00 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739751 mesures (2025-01-01 -> 2025-01-31)
+21:42:16 INFO    etl                  2025-01 : source 739,751 | cible 744,000 | interpolées 4,249 | aberrantes 148 | 26.5s
+21:42:25 INFO    etl.extraction     Cassandra Q1 : 14000 requêtes-partitions, 667865 mesures (2025-02-01 -> 2025-02-28)
+21:42:39 INFO    etl                  2025-02 : source 667,865 | cible 672,000 | interpolées 4,135 | aberrantes 128 | 22.6s
+21:42:48 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739761 mesures (2025-03-01 -> 2025-03-31)
+21:43:04 INFO    etl                  2025-03 : source 739,761 | cible 744,000 | interpolées 4,239 | aberrantes 134 | 24.8s
+21:43:12 INFO    etl.extraction     Cassandra Q1 : 15000 requêtes-partitions, 715681 mesures (2025-04-01 -> 2025-04-30)
+21:46:39 INFO    etl                  2025-04 : source 715,681 | cible 720,000 | interpolées 4,319 | aberrantes 131 | 215.4s
+21:46:48 INFO    etl.extraction     Cassandra Q1 : 15500 requêtes-partitions, 739652 mesures (2025-05-01 -> 2025-05-31)
+21:47:44 INFO    etl                  2025-05 : source 739,652 | cible 744,000 | interpolées 4,348 | aberrantes 125 | 64.7s
+21:47:52 INFO    etl.extraction     Cassandra Q1 : 15000 requêtes-partitions, 715702 mesures (2025-06-01 -> 2025-06-30)
+21:48:07 INFO    etl                  2025-06 : source 715,702 | cible 720,000 | interpolées 4,298 | aberrantes 145 | 22.9s
+21:48:09 INFO    etl                Vues matérialisées rafraîchies : aucune (pas encore créées)
+21:48:14 INFO    etl                Exécution 1 terminée en 385.9s - 0 contrôle(s) KO - /home/rachidi/TP_BigData/smartgrid/rapport/qualite/rapport_qualite_run_001.md

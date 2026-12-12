@@ -1,0 +1,1109 @@
+{
+  "description": "Profil de charge, effet météo, qualité de service par zone et segments à cibler.",
+  "archived": false,
+  "view_count": 0,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "query_average_duration": null,
+        "download_perms": "none"
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 0,
+      "id": 108,
+      "parameter_mappings": [],
+      "card_id": null,
+      "entity_id": "HK4NhT6qqUzsqgFdtlnS4",
+      "visualization_settings": {
+        "virtual_card": {
+          "name": null,
+          "display": "text",
+          "visualization_settings": {},
+          "dataset_query": {},
+          "archived": false
+        },
+        "text": "## Où et quand se forme la demande, et où le réseau est-il fragile ?",
+        "dashcard.background": false
+      },
+      "size_y": 1,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 0
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Heure",
+            "database_type": "text",
+            "base_type": "type/Text",
+            "display_name": "Heure",
+            "field_ref": [
+              "field",
+              "Heure",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Segment",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Segment",
+            "field_ref": [
+              "field",
+              "Segment",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Indice de charge",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Indice de charge",
+            "field_ref": [
+              "field",
+              "Indice de charge",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Profil de charge par segment",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:02.604645Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:02.604645Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-segment",
+                  "type": "text",
+                  "display-name": "Segment",
+                  "name": "segment"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "WITH p AS (SELECT segment, id_temps, libelle, sum(kwh_total) / sum(nb_mesures) AS k\n                   FROM mart.mv_profil_horaire WHERE TRUE [[AND segment = {{segment}}]] GROUP BY segment, id_temps, libelle)\n        SELECT left(libelle, 5) AS \"Heure\", segment AS \"Segment\",\n               round(k / avg(k) OVER (PARTITION BY segment), 2) AS \"Indice de charge\"\n        FROM p ORDER BY id_temps, segment"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 101,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "xPOdVbUV6AtPLkTS3cOFJ",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Heure",
+            "Segment"
+          ],
+          "graph.y_axis.title_text": "Indice (1 = moyenne du segment)",
+          "series_settings": {
+            "Ménage": {
+              "color": "#1F77B4"
+            },
+            "Commerce": {
+              "color": "#F28E2B"
+            },
+            "Administration": {
+              "color": "#59A14F"
+            },
+            "Industrie": {
+              "color": "#9C755F"
+            }
+          },
+          "graph.metrics": [
+            "Indice de charge"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:02.604645Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 0,
+      "id": 109,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_segment",
+          "card_id": 101,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 101,
+      "entity_id": "xj24rPMfy3-nBaT0QTs34",
+      "visualization_settings": {
+        "card.title": "Les ménages consomment 2,0× leur moyenne de 18 h à 22 h : ils font la pointe du soir"
+      },
+      "size_y": 6,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 1
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Segment",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Segment",
+            "field_ref": [
+              "field",
+              "Segment",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Tranche",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Tranche",
+            "field_ref": [
+              "field",
+              "Tranche",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "MWh",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "MWh",
+            "field_ref": [
+              "field",
+              "MWh",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Répartition par tranche horaire",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:02.679439Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:02.679439Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-segment",
+                  "type": "text",
+                  "display-name": "Segment",
+                  "name": "segment"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT segment AS \"Segment\", tranche AS \"Tranche\", round(sum(kwh_total) / 1000, 1) AS \"MWh\"\n        FROM mart.mv_profil_horaire WHERE TRUE [[AND segment = {{segment}}]]\n        GROUP BY segment, tranche, ordre_tranche ORDER BY segment, ordre_tranche"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 102,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "Mb_0S_n5jX3k9ERlUWpIV",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Segment",
+            "Tranche"
+          ],
+          "stackable.stack_type": "normalized",
+          "graph.y_axis.title_text": "Part de la consommation",
+          "graph.metrics": [
+            "MWh"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:02.679439Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 12,
+      "id": 110,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_segment",
+          "card_id": 102,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 102,
+      "entity_id": "gjDmCZmFJ7B45MC5nLVA9",
+      "visualization_settings": {
+        "card.title": "La pointe du soir représente 32,6 % de la consommation des ménages"
+      },
+      "size_y": 6,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 1
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Température moyenne du jour (°C)",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Température moyenne du jour (°C)",
+            "field_ref": [
+              "field",
+              "Température moyenne du jour (°C)",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "kWh / ménage / jour",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "kWh / ménage / jour",
+            "field_ref": [
+              "field",
+              "kWh / ménage / jour",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "Région",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Région",
+            "field_ref": [
+              "field",
+              "Région",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Effet météo sur les ménages",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:02.751638Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:02.751638Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-region",
+                  "type": "text",
+                  "display-name": "Région",
+                  "name": "region"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT temperature_moy AS \"Température moyenne du jour (°C)\",\n               round(kwh_par_client, 2) AS \"kWh / ménage / jour\", nom_region AS \"Région\"\n        FROM mart.mv_meteo_conso_jour WHERE segment = 'Ménage' [[AND nom_region = {{region}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 103,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "scatter",
+        "archived_directly": false,
+        "entity_id": "__jq_ShI3PCMXU14A3wHr",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Température moyenne du jour (°C)",
+            "Région"
+          ],
+          "graph.metrics": [
+            "kWh / ménage / jour"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:02.751638Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 0,
+      "id": 111,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 103,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        }
+      ],
+      "card_id": 103,
+      "entity_id": "0dWmdIyMoLiOEhCs3gsKV",
+      "visualization_settings": {
+        "card.title": "+0,29 kWh par ménage et par °C : la chaleur pilote la demande résidentielle (r = 0,74)"
+      },
+      "size_y": 6,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 7
+    },
+    {
+      "size_x": 12,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Segment",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Segment",
+            "field_ref": [
+              "field",
+              "Segment",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Part heures creuses (%)",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Part heures creuses (%)",
+            "field_ref": [
+              "field",
+              "Part heures creuses (%)",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "Part pointe du soir (%)",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Part pointe du soir (%)",
+            "field_ref": [
+              "field",
+              "Part pointe du soir (%)",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Segments à cibler",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:02.992091Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:02.992091Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-segment",
+                  "type": "text",
+                  "display-name": "Segment",
+                  "name": "segment"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT segment AS \"Segment\", part_hc_pct AS \"Part heures creuses (%)\",\n               part_pointe_soir_pct AS \"Part pointe du soir (%)\"\n        FROM mart.v_pointe_segment WHERE TRUE [[AND segment = {{segment}}]] ORDER BY 2"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 106,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "B1_vOk5WB5ubOqhwOaav_",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Segment"
+          ],
+          "series_settings": {
+            "Part heures creuses (%)": {
+              "color": "#4E79A7"
+            },
+            "Part pointe du soir (%)": {
+              "color": "#F2A33A"
+            }
+          },
+          "graph.metrics": [
+            "Part heures creuses (%)",
+            "Part pointe du soir (%)"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:02.992091Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 12,
+      "id": 112,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_segment",
+          "card_id": 106,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "segment"
+            ]
+          ]
+        }
+      ],
+      "card_id": 106,
+      "entity_id": "ECrP3bdDuyl4cOAW0Ot9N",
+      "visualization_settings": {
+        "card.title": "Les commerces ne consomment que 10,2 % en heures creuses : cible n°1 d'une offre HC"
+      },
+      "size_y": 6,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 7
+    },
+    {
+      "size_x": 10,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Zone",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Zone",
+            "field_ref": [
+              "field",
+              "Zone",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "SAIDI (min/client)",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "SAIDI (min/client)",
+            "field_ref": [
+              "field",
+              "SAIDI (min/client)",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "SAIDI par zone",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:02.824105Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:02.824105Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-region",
+                  "type": "text",
+                  "display-name": "Région",
+                  "name": "region"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT quartier AS \"Zone\", saidi_min_client AS \"SAIDI (min/client)\"\n        FROM mart.mv_qualite_service_zone WHERE TRUE [[AND nom_region = {{region}}]] ORDER BY 2 DESC LIMIT 10"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 104,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "row",
+        "archived_directly": false,
+        "entity_id": "7ZWRu8WSOYInqHXeNH-yd",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Zone"
+          ],
+          "series_settings": {
+            "SAIDI (min/client)": {
+              "color": "#E05252"
+            }
+          },
+          "graph.metrics": [
+            "SAIDI (min/client)"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:02.824105Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 0,
+      "id": 113,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 104,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        }
+      ],
+      "card_id": 104,
+      "entity_id": "4y63maQqJZbRBvu_cGGX-",
+      "visualization_settings": {
+        "card.title": "Djassin, Akassato, Akpakpa : les zones au SAIDI le plus élevé"
+      },
+      "size_y": 7,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 13
+    },
+    {
+      "size_x": 14,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Rang",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "Rang",
+            "field_ref": [
+              "field",
+              "Rang",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          },
+          {
+            "name": "Zone",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Zone",
+            "field_ref": [
+              "field",
+              "Zone",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Région",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Région",
+            "field_ref": [
+              "field",
+              "Région",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Clients",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "Clients",
+            "field_ref": [
+              "field",
+              "Clients",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          },
+          {
+            "name": "Coupures",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "Coupures",
+            "field_ref": [
+              "field",
+              "Coupures",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          },
+          {
+            "name": "Durée moy. (min)",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Durée moy. (min)",
+            "field_ref": [
+              "field",
+              "Durée moy. (min)",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "SAIDI",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "SAIDI",
+            "field_ref": [
+              "field",
+              "SAIDI",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "SAIFI",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "SAIFI",
+            "field_ref": [
+              "field",
+              "SAIFI",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Classement des zones (qualité de service)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:02.895734Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:02.895734Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-region",
+                  "type": "text",
+                  "display-name": "Région",
+                  "name": "region"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT RANK() OVER (ORDER BY saidi_min_client DESC) AS \"Rang\", quartier AS \"Zone\",\n               nom_region AS \"Région\", nb_clients AS \"Clients\", nb_coupures AS \"Coupures\",\n               duree_moyenne_min AS \"Durée moy. (min)\", saidi_min_client AS \"SAIDI\",\n               saifi_coupures_client AS \"SAIFI\"\n        FROM mart.mv_qualite_service_zone WHERE TRUE [[AND nom_region = {{region}}]] ORDER BY 1"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 105,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "YtoSF2Pvee6GWCZNs6_6D",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.column_formatting": [
+            {
+              "columns": [
+                "SAIDI"
+              ],
+              "type": "range",
+              "colors": [
+                "#FFFFFF",
+                "#E05252"
+              ],
+              "min_type": null,
+              "max_type": null
+            }
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:02.895734Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "col": 10,
+      "id": 114,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 105,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        }
+      ],
+      "card_id": 105,
+      "entity_id": "j5XDpT6OUIrceEx_mRCsV",
+      "visualization_settings": {
+        "card.title": "Classement SAIDI / SAIFI des zones : priorités de maintenance préventive"
+      },
+      "size_y": 7,
+      "dashboard_id": 12,
+      "created_at": "2026-12-12T21:06:03.238736Z",
+      "row": 13
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "admin@smartgrid.local",
+    "first_name": "Cellule",
+    "is_data_analyst": false,
+    "last_login": "2026-12-12T21:05:58.937558Z",
+    "is_qbnewb": true,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": "Data",
+    "tenant_id": null,
+    "date_joined": "2026-12-12T21:03:36.789794Z",
+    "common_name": "Cellule Data"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "can_set_cache_policy": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": null,
+  "show_in_getting_started": false,
+  "name": "2. Vue tactique - Commercial et technique",
+  "is_remote_synced": false,
+  "width": "full",
+  "public_uuid_prefix": "68ce239b",
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-12-12T21:06:04.251787Z",
+  "made_public_by_id": 1,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {},
+  "id": 12,
+  "last_viewed_at": "2026-12-12T21:06:03.095848Z",
+  "position": null,
+  "archived_directly": false,
+  "entity_id": "0ofadfRhuonF2boRyWPI5",
+  "param_fields": {},
+  "last-edit-info": {
+    "id": 1,
+    "email": "admin@smartgrid.local",
+    "first_name": "Cellule",
+    "last_name": "Data",
+    "timestamp": "2026-12-12T21:06:03.359098Z"
+  },
+  "collection": {
+    "metabase.collections.models.collection.root/is-root?": true,
+    "authority_level": null,
+    "name": "Nos analyses",
+    "is_personal": false,
+    "id": "root",
+    "is_remote_synced": false,
+    "can_write": true
+  },
+  "parameters": [
+    {
+      "id": "p_region",
+      "name": "Région",
+      "slug": "region",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Atlantique",
+          "Borgou",
+          "Littoral",
+          "Ouémé"
+        ]
+      },
+      "values_query_type": "list"
+    },
+    {
+      "id": "p_segment",
+      "name": "Segment",
+      "slug": "segment",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Administration",
+          "Commerce",
+          "Industrie",
+          "Ménage"
+        ]
+      },
+      "values_query_type": "list"
+    }
+  ],
+  "auto_apply_filters": true,
+  "created_at": "2026-12-12T21:06:03.095848Z",
+  "public_uuid": "68ce239b-3f12-48f3-a433-391a5f19c0b0",
+  "points_of_interest": null,
+  "can_delete": false
+}

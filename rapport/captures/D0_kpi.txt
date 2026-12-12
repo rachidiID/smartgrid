@@ -1,0 +1,20 @@
+          libelle           | valeur |       unite       | objectif | statut | atteinte_pct 
+----------------------------+--------+-------------------+----------+--------+--------------
+ Consommation totale        | 6115.1 | MWh               |     6000 | Vert   |        101.9
+ Variation N / N-1          |   3.04 | %                 |        4 | Orange |         76.0
+ Facteur de pointe          |  0.993 | ratio             |     1.10 | Vert   |        110.8
+ Part heures creuses        |  20.62 | %                 |       25 | Orange |         82.5
+ SAIDI                      |  885.8 | min / client / an |      600 | Rouge  |         67.7
+ SAIFI                      |  12.27 | coupures / client |        8 | Rouge  |         65.2
+ Taux de compteurs suspects |   5.20 | %                 |        2 | Rouge  |         38.5
+ Chiffre d'affaires estimé  |  690.1 | M FCFA            |      680 | Vert   |        101.5
+(8 lignes)
+
+    segment     | part_pointe_soir_pct | facteur_pointe | part_hc_pct | conso_mwh 
+----------------+----------------------+----------------+-------------+-----------
+ Industrie      |                 16.2 |           0.97 |        27.5 |    3049.9
+ Administration |                  8.2 |           0.49 |        13.1 |    1220.1
+ Commerce       |                 15.0 |           0.90 |        10.2 |    1048.3
+ Ménage         |                 32.6 |           1.96 |        19.7 |     796.8
+(4 lignes)
+

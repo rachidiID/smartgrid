@@ -1,0 +1,1064 @@
+{
+  "description": "Ciblage des contrôles terrain : compteurs suspects, historique et courbe de charge (drill-through).",
+  "archived": false,
+  "view_count": 0,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "query_average_duration": null,
+        "download_perms": "none"
+      },
+      "updated_at": "2026-12-12T21:06:03.891728Z",
+      "col": 0,
+      "id": 115,
+      "parameter_mappings": [],
+      "card_id": null,
+      "entity_id": "234RlXBJ48notxkf_o4-j",
+      "visualization_settings": {
+        "virtual_card": {
+          "name": null,
+          "display": "text",
+          "visualization_settings": {},
+          "dataset_query": {},
+          "archived": false
+        },
+        "text": "## 20 compteurs à contrôler en priorité : chute de consommation > 70 % sans explication (ni suspension, ni panne déclarée). *Cliquer sur un compteur pour voir son détail.*",
+        "dashcard.background": false
+      },
+      "size_y": 2,
+      "dashboard_id": 13,
+      "created_at": "2026-12-12T21:06:03.891728Z",
+      "row": 0
+    },
+    {
+      "size_x": 5,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "count",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "count",
+            "semantic_type": "type/Quantity",
+            "field_ref": [
+              "field",
+              "count",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Compteurs suspects (fraude probable)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:03.466998Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:03.466998Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-region",
+                  "type": "text",
+                  "display-name": "Région",
+                  "name": "region"
+                },
+                {
+                  "id": "tag-zone",
+                  "type": "text",
+                  "display-name": "Zone",
+                  "name": "zone"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT count(*) FROM mart.v_compteurs_suspects WHERE priorite = 1 [[AND nom_region = {{region}}]] [[AND quartier = {{zone}}]]"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 107,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "scalar",
+        "archived_directly": false,
+        "entity_id": "cB4K6_VNbGkRH_JJe8MtF",
+        "collection_preview": true,
+        "visualization_settings": {},
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:03.466998Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.891728Z",
+      "col": 0,
+      "id": 116,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 107,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 107,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 107,
+      "entity_id": "oiY4QiJSONtmwyvhGvg1k",
+      "visualization_settings": {
+        "card.title": "20 fraudes probables + 6 pannes"
+      },
+      "size_y": 4,
+      "dashboard_id": 13,
+      "created_at": "2026-12-12T21:06:03.891728Z",
+      "row": 2
+    },
+    {
+      "size_x": 19,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "id_compteur",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "id_compteur",
+            "field_ref": [
+              "field",
+              "id_compteur",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Client",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Client",
+            "field_ref": [
+              "field",
+              "Client",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Segment",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Segment",
+            "field_ref": [
+              "field",
+              "Segment",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Zone",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Zone",
+            "field_ref": [
+              "field",
+              "Zone",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "1re détection",
+            "database_type": "date",
+            "base_type": "type/Date",
+            "display_name": "1re détection",
+            "field_ref": [
+              "field",
+              "1re détection",
+              {
+                "base-type": "type/Date"
+              }
+            ]
+          },
+          {
+            "name": "Baisse %",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Baisse %",
+            "field_ref": [
+              "field",
+              "Baisse %",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "Semaines en alerte",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "Semaines en alerte",
+            "field_ref": [
+              "field",
+              "Semaines en alerte",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          },
+          {
+            "name": "Catégorie",
+            "database_type": "text",
+            "base_type": "type/Text",
+            "display_name": "Catégorie",
+            "field_ref": [
+              "field",
+              "Catégorie",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Liste des compteurs suspects",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:03.531852Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:03.531852Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-region",
+                  "type": "text",
+                  "display-name": "Région",
+                  "name": "region"
+                },
+                {
+                  "id": "tag-zone",
+                  "type": "text",
+                  "display-name": "Zone",
+                  "name": "zone"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT id_compteur, nom_client AS \"Client\", segment AS \"Segment\", quartier AS \"Zone\",\n               premiere_detection AS \"1re détection\", baisse_pct AS \"Baisse %\",\n               nb_semaines_alerte AS \"Semaines en alerte\", categorie AS \"Catégorie\"\n        FROM mart.v_compteurs_suspects\n        WHERE categorie <> 'Suspension (expliquée)' [[AND nom_region = {{region}}]] [[AND quartier = {{zone}}]]\n        ORDER BY priorite, baisse_pct DESC"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 108,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "IteXvNqmVsOhTLT6UkXKe",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.column_formatting": [
+            {
+              "columns": [
+                "Catégorie"
+              ],
+              "type": "single",
+              "operator": "contains",
+              "value": "Fraude",
+              "color": "#E05252",
+              "highlight_row": false
+            },
+            {
+              "columns": [
+                "Catégorie"
+              ],
+              "type": "single",
+              "operator": "contains",
+              "value": "Panne",
+              "color": "#F2A33A",
+              "highlight_row": false
+            }
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:03.531852Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.891728Z",
+      "col": 5,
+      "id": 117,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 108,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 108,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 108,
+      "entity_id": "-kSM-2mlWo-Q_S4nTU_Nq",
+      "visualization_settings": {
+        "card.title": "Compteurs suspects, du plus prioritaire au moins prioritaire",
+        "column_settings": {
+          "[\"name\",\"id_compteur\"]": {
+            "column_title": "Compteur (cliquer)",
+            "click_behavior": {
+              "type": "crossfilter",
+              "parameterMapping": {
+                "p_compteur": {
+                  "id": "p_compteur",
+                  "source": {
+                    "type": "column",
+                    "id": "id_compteur",
+                    "name": "id_compteur"
+                  },
+                  "target": {
+                    "type": "parameter",
+                    "id": "p_compteur"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "size_y": 7,
+      "dashboard_id": 13,
+      "created_at": "2026-12-12T21:06:03.891728Z",
+      "row": 2
+    },
+    {
+      "size_x": 5,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Zone",
+            "database_type": "varchar",
+            "base_type": "type/Text",
+            "display_name": "Zone",
+            "field_ref": [
+              "field",
+              "Zone",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Fraude probable",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "Fraude probable",
+            "field_ref": [
+              "field",
+              "Fraude probable",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          },
+          {
+            "name": "Panne déclarée",
+            "database_type": "int8",
+            "base_type": "type/BigInteger",
+            "display_name": "Panne déclarée",
+            "field_ref": [
+              "field",
+              "Panne déclarée",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Compteurs suspects par zone",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:03.729281Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:03.729281Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "id": "tag-region",
+                  "type": "text",
+                  "display-name": "Région",
+                  "name": "region"
+                },
+                {
+                  "id": "tag-zone",
+                  "type": "text",
+                  "display-name": "Zone",
+                  "name": "zone"
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT quartier AS \"Zone\", count(*) FILTER (WHERE priorite = 1) AS \"Fraude probable\",\n               count(*) FILTER (WHERE priorite = 2) AS \"Panne déclarée\"\n        FROM mart.v_compteurs_suspects WHERE priorite <= 2 [[AND nom_region = {{region}}]] [[AND quartier = {{zone}}]]\n        GROUP BY 1 ORDER BY 2 DESC, 3 DESC"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 111,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "row",
+        "archived_directly": false,
+        "entity_id": "DKKCjaSYFokTjREQeZrzp",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Zone"
+          ],
+          "stackable.stack_type": "stacked",
+          "series_settings": {
+            "Fraude probable": {
+              "color": "#E05252"
+            },
+            "Panne déclarée": {
+              "color": "#F2A33A"
+            }
+          },
+          "graph.metrics": [
+            "Fraude probable",
+            "Panne déclarée"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:03.729281Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.891728Z",
+      "col": 0,
+      "id": 118,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 111,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_zone",
+          "card_id": 111,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "zone"
+            ]
+          ]
+        }
+      ],
+      "card_id": 111,
+      "entity_id": "4hvzTb4hzG-zBZkf4j2_Z",
+      "visualization_settings": {
+        "card.title": "Godomey et Ouando : 3 fraudes probables chacune"
+      },
+      "size_y": 9,
+      "dashboard_id": 13,
+      "created_at": "2026-12-12T21:06:03.891728Z",
+      "row": 6
+    },
+    {
+      "size_x": 9,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Semaine",
+            "database_type": "date",
+            "base_type": "type/Date",
+            "display_name": "Semaine",
+            "field_ref": [
+              "field",
+              "Semaine",
+              {
+                "base-type": "type/Date"
+              }
+            ]
+          },
+          {
+            "name": "kWh / semaine",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "kWh / semaine",
+            "field_ref": [
+              "field",
+              "kWh / semaine",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Historique hebdomadaire du compteur",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:03.600041Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:03.600041Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "name": "compteur",
+                  "type": "text",
+                  "display-name": "Compteur",
+                  "default": "CPT00031",
+                  "id": "tag-compteur",
+                  "required": true
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT d.debut_semaine AS \"Semaine\", round(sum(j.kwh), 1) AS \"kWh / semaine\"\n        FROM mart.mv_conso_jour_client j JOIN dw.dim_date d USING (id_date)\n        JOIN mart.v_client c USING (id_client_sk)\n        WHERE c.id_compteur = {{compteur}}\n        GROUP BY 1 ORDER BY 1"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 109,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "WmKemjPxJXEIPTerFh38v",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Semaine"
+          ],
+          "series_settings": {
+            "kWh / semaine": {
+              "color": "#E05252"
+            }
+          },
+          "graph.metrics": [
+            "kWh / semaine"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:03.600041Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.891728Z",
+      "col": 5,
+      "id": 119,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_compteur",
+          "card_id": 109,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "compteur"
+            ]
+          ]
+        }
+      ],
+      "card_id": 109,
+      "entity_id": "NG-lFWflEO51G9YglUWyb",
+      "visualization_settings": {
+        "card.title": "Historique hebdomadaire : la rupture de consommation est nette"
+      },
+      "size_y": 6,
+      "dashboard_id": 13,
+      "created_at": "2026-12-12T21:06:03.891728Z",
+      "row": 9
+    },
+    {
+      "size_x": 10,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": null,
+        "description": null,
+        "archived": false,
+        "view_count": 0,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "name": "Heure",
+            "database_type": "text",
+            "base_type": "type/Text",
+            "display_name": "Heure",
+            "field_ref": [
+              "field",
+              "Heure",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "Jour choisi",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Jour choisi",
+            "field_ref": [
+              "field",
+              "Jour choisi",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          },
+          {
+            "name": "Même jour, 4 semaines avant",
+            "database_type": "numeric",
+            "base_type": "type/Decimal",
+            "display_name": "Même jour, 4 semaines avant",
+            "field_ref": [
+              "field",
+              "Même jour, 4 semaines avant",
+              {
+                "base-type": "type/Decimal"
+              }
+            ]
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 24,
+        "database_id": 2,
+        "metabot_chart_id": null,
+        "enable_embedding": false,
+        "collection_id": null,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Courbe de charge du compteur (drill-through)",
+        "public_uuid_prefix": null,
+        "document_id": null,
+        "last_used_at": "2026-12-12T21:06:03.670021Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": null,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-12-12T21:06:03.670021Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "stages": [
+            {
+              "template-tags": [
+                {
+                  "name": "compteur",
+                  "type": "text",
+                  "display-name": "Compteur",
+                  "default": "CPT00031",
+                  "id": "tag-compteur",
+                  "required": true
+                },
+                {
+                  "name": "jour",
+                  "type": "date",
+                  "display-name": "Jour",
+                  "default": "2025-05-06",
+                  "id": "tag-jour",
+                  "required": true
+                }
+              ],
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT left(a.libelle, 5) AS \"Heure\", a.kwh AS \"Jour choisi\", b.kwh AS \"Même jour, 4 semaines avant\"\n        FROM mart.v_courbe_charge a\n        LEFT JOIN mart.v_courbe_charge b ON b.id_compteur = a.id_compteur\n              AND b.date_complete = a.date_complete - 28 AND b.libelle = a.libelle\n        WHERE a.id_compteur = {{compteur}} AND a.date_complete = {{jour}}\n        ORDER BY a.heure_debut"
+            }
+          ],
+          "lib/type": "mbql/query",
+          "database": 2
+        },
+        "dimension_mappings": null,
+        "id": 110,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "metabot_conversation_id": null,
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "CXTTEJ2R1TmPy29_fX21y",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.dimensions": [
+            "Heure"
+          ],
+          "graph.y_axis.title_text": "kWh / 30 min",
+          "series_settings": {
+            "Jour choisi": {
+              "color": "#E05252"
+            },
+            "Même jour, 4 semaines avant": {
+              "color": "#A7B4C2",
+              "line.style": "dashed"
+            }
+          },
+          "graph.metrics": [
+            "Jour choisi",
+            "Même jour, 4 semaines avant"
+          ]
+        },
+        "metabase_version": "v0.65.9.4 (1a29285)",
+        "parameters": [],
+        "dashboard_id": null,
+        "created_at": "2026-12-12T21:06:03.670021Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-12-12T21:06:03.891728Z",
+      "col": 14,
+      "id": 120,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_compteur",
+          "card_id": 110,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "compteur"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_jour",
+          "card_id": 110,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "jour"
+            ]
+          ]
+        }
+      ],
+      "card_id": 110,
+      "entity_id": "RbetZBqbjJC38Z6-HDxJa",
+      "visualization_settings": {
+        "card.title": "Courbe de charge à la demi-heure : jour choisi vs 4 semaines avant"
+      },
+      "size_y": 6,
+      "dashboard_id": 13,
+      "created_at": "2026-12-12T21:06:03.891728Z",
+      "row": 9
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "admin@smartgrid.local",
+    "first_name": "Cellule",
+    "is_data_analyst": false,
+    "last_login": "2026-12-12T21:05:58.937558Z",
+    "is_qbnewb": true,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": "Data",
+    "tenant_id": null,
+    "date_joined": "2026-12-12T21:03:36.789794Z",
+    "common_name": "Cellule Data"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "can_set_cache_policy": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": null,
+  "show_in_getting_started": false,
+  "name": "3. Vue opérationnelle - Contrôle des pertes",
+  "is_remote_synced": false,
+  "width": "full",
+  "public_uuid_prefix": "73f7afed",
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-12-12T21:06:04.356948Z",
+  "made_public_by_id": 1,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {},
+  "id": 13,
+  "last_viewed_at": "2026-12-12T21:06:03.813849Z",
+  "position": null,
+  "archived_directly": false,
+  "entity_id": "uSmLvq28yFYfFNfV4yUjS",
+  "param_fields": {},
+  "last-edit-info": {
+    "id": 1,
+    "email": "admin@smartgrid.local",
+    "first_name": "Cellule",
+    "last_name": "Data",
+    "timestamp": "2026-12-12T21:06:03.992957Z"
+  },
+  "collection": {
+    "metabase.collections.models.collection.root/is-root?": true,
+    "authority_level": null,
+    "name": "Nos analyses",
+    "is_personal": false,
+    "id": "root",
+    "is_remote_synced": false,
+    "can_write": true
+  },
+  "parameters": [
+    {
+      "id": "p_region",
+      "name": "Région",
+      "slug": "region",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Atlantique",
+          "Borgou",
+          "Littoral",
+          "Ouémé"
+        ]
+      },
+      "values_query_type": "list"
+    },
+    {
+      "id": "p_zone",
+      "name": "Zone",
+      "slug": "zone",
+      "type": "string/=",
+      "sectionId": "string",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "Agla",
+          "Akassato",
+          "Akpakpa",
+          "Albarika",
+          "Attakè",
+          "Banikanni",
+          "Cadjèhoun",
+          "Cocotomey",
+          "Djassin",
+          "Fidjrossè",
+          "Ganhi",
+          "Gbégamey",
+          "Godomey",
+          "Haie Vive",
+          "Houinmè",
+          "Ladjifarani",
+          "Ouando",
+          "Sainte-Rita",
+          "Titirou",
+          "Togba",
+          "Tokpota",
+          "Vèdoko",
+          "Zogbo",
+          "Zongo",
+          "Zopah (Calavi-Centre)"
+        ]
+      },
+      "values_query_type": "list"
+    },
+    {
+      "id": "p_compteur",
+      "name": "Compteur",
+      "slug": "compteur",
+      "type": "string/=",
+      "sectionId": "string",
+      "default": "CPT00031"
+    },
+    {
+      "id": "p_jour",
+      "name": "Jour",
+      "slug": "jour",
+      "type": "date/single",
+      "sectionId": "date",
+      "default": "2025-05-06"
+    }
+  ],
+  "auto_apply_filters": true,
+  "created_at": "2026-12-12T21:06:03.813849Z",
+  "public_uuid": "73f7afed-39c1-45f1-af32-65ff79e33ff6",
+  "points_of_interest": null,
+  "can_delete": false
+}

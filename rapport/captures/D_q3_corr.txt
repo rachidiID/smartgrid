@@ -1,0 +1,40 @@
+Chronométrage activé.
+    segment     | corr_demi_horaire | nb_points 
+----------------+-------------------+-----------
+ Administration |             0.493 |    525600
+ Commerce       |             0.519 |   1629360
+ Industrie      |             0.164 |    262800
+ Ménage         |             0.215 |   6342240
+(4 lignes)
+
+Durée : 5525,283 ms (00:05,525)
+    segment     | corr_journaliere | kwh_par_degre_client |  r2   | nb_jours_region 
+----------------+------------------+----------------------+-------+-----------------
+ Ménage         |            0.736 |                0.291 | 0.542 |            1460
+ Commerce       |            0.514 |                1.846 | 0.264 |            1460
+ Administration |            0.308 |                5.809 | 0.095 |            1460
+ Industrie      |            0.010 |                0.709 | 0.000 |            1460
+(4 lignes)
+
+Temps : 10,801 ms
+ nom_region |    segment     | corr_jours_ouvres 
+------------+----------------+-------------------
+ Atlantique | Administration |             0.881
+ Atlantique | Commerce       |             0.892
+ Atlantique | Industrie      |             0.125
+ Atlantique | Ménage         |             0.933
+ Borgou     | Administration |             0.923
+ Borgou     | Commerce       |             0.937
+ Borgou     | Industrie      |             0.297
+ Borgou     | Ménage         |             0.931
+ Littoral   | Administration |             0.920
+ Littoral   | Commerce       |             0.950
+ Littoral   | Industrie      |             0.069
+ Littoral   | Ménage         |             0.956
+ Ouémé      | Administration |             0.868
+ Ouémé      | Commerce       |             0.862
+ Ouémé      | Industrie      |             0.147
+ Ouémé      | Ménage         |             0.831
+(16 lignes)
+
+Temps : 4,285 ms

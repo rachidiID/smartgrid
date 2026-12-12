@@ -1,0 +1,110 @@
+[
+  {
+    "id": 100,
+    "name": "CA estimé par région et segment",
+    "display": "bar",
+    "sql": null
+  },
+  {
+    "id": 99,
+    "name": "Carte des zones",
+    "display": "map",
+    "sql": null
+  },
+  {
+    "id": 96,
+    "name": "Chiffre d'affaires estimé",
+    "display": "scalar",
+    "sql": null
+  },
+  {
+    "id": 105,
+    "name": "Classement des zones (qualité de service)",
+    "display": "table",
+    "sql": null
+  },
+  {
+    "id": 107,
+    "name": "Compteurs suspects (fraude probable)",
+    "display": "scalar",
+    "sql": null
+  },
+  {
+    "id": 111,
+    "name": "Compteurs suspects par zone",
+    "display": "row",
+    "sql": null
+  },
+  {
+    "id": 94,
+    "name": "Consommation 2025 (MWh)",
+    "display": "scalar",
+    "sql": null
+  },
+  {
+    "id": 110,
+    "name": "Courbe de charge du compteur (drill-through)",
+    "display": "line",
+    "sql": null
+  },
+  {
+    "id": 103,
+    "name": "Effet météo sur les ménages",
+    "display": "scatter",
+    "sql": null
+  },
+  {
+    "id": 98,
+    "name": "Évolution mensuelle N / N-1",
+    "display": "line",
+    "sql": null
+  },
+  {
+    "id": 109,
+    "name": "Historique hebdomadaire du compteur",
+    "display": "line",
+    "sql": null
+  },
+  {
+    "id": 108,
+    "name": "Liste des compteurs suspects",
+    "display": "table",
+    "sql": null
+  },
+  {
+    "id": 101,
+    "name": "Profil de charge par segment",
+    "display": "line",
+    "sql": null
+  },
+  {
+    "id": 102,
+    "name": "Répartition par tranche horaire",
+    "display": "bar",
+    "sql": null
+  },
+  {
+    "id": 104,
+    "name": "SAIDI par zone",
+    "display": "row",
+    "sql": null
+  },
+  {
+    "id": 106,
+    "name": "Segments à cibler",
+    "display": "bar",
+    "sql": null
+  },
+  {
+    "id": 97,
+    "name": "Tableau des KPI",
+    "display": "table",
+    "sql": null
+  },
+  {
+    "id": 95,
+    "name": "Variation N / N-1",
+    "display": "scalar",
+    "sql": null
+  }
+]

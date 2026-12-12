@@ -1,0 +1,129 @@
+Flux rejoué jusqu'au 21/01/2025 20:30 : 20,862 mesures, 7 événements
+Clés Redis : 508 | mémoire utilisée : 1.72M
+
+# SmartGrid Analytics - Partie A : script de commandes Redis
+
+# Prérequis : python redis/temps_reel.py --jour 2025-01-21 --instant 20:30
+
+# Exécution  : docker exec -i sg-redis redis-cli < redis/commandes.redis
+
+# --- Vue d'ensemble -------------------------------------------------
+redis> DBSIZE
+   508
+redis> INFO keyspace
+   db0 = {'keys': 508, 'expires': 2, 'avg_ttl': 88940484, 'subexpiry': 0}
+
+# --- 1. Dernière mesure de chaque compteur (HASH) -------------------
+
+# Un hash par compteur : lecture O(1) de l'état courant, mise à jour champ par champ
+redis> HGETALL compteur:CPT00001:derniere
+   horodatage = 2025-01-21 20:30
+   kwh = 0.4018
+   tension = 234.0
+   zone = PAR-BAN
+   segment = COM
+redis> HMGET compteur:CPT00042:derniere horodatage kwh tension
+   1) 2025-01-21 20:30
+   2) 0.1996
+   3) 229.5
+
+# Arrivée d'une nouvelle mesure : seuls les champs modifiés sont réécrits
+redis> HSET compteur:CPT00001:derniere horodatage "2025-01-21 20:30" kwh 0.3120 tension 229.6
+   0
+redis> HGET compteur:CPT00001:derniere kwh
+   0.3120
+
+# --- 2. Alertes de surconsommation conservées 24 h (clé avec TTL) ---
+redis> SMEMBERS alertes:index
+   {'CPT00328'}
+redis> SCAN 0 MATCH alerte:surconso:* COUNT 1000
+   1) 0
+   2) 1) alerte:surconso:CPT00328
+
+# Création manuelle d'une alerte de 24 h (86 400 s) : Redis l'efface seul à expiration
+redis> SET alerte:surconso:CPT00007 "{\"horodatage\": \"2025-01-21 20:30\", \"detail\": \"démo\"}" EX 86400
+   True
+redis> TTL alerte:surconso:CPT00007
+   86400
+redis> GET alerte:surconso:CPT00007
+   {"horodatage": "2025-01-21 20:30", "detail": "démo"}
+
+# Prolonger ou lever une alerte
+redis> EXPIRE alerte:surconso:CPT00007 3600
+   True
+redis> TTL alerte:surconso:CPT00007
+   3600
+redis> DEL alerte:surconso:CPT00007
+   1
+
+# --- 3. Top 10 des plus gros consommateurs de la journée (SORTED SET)
+
+# ZINCRBY à chaque mesure ; le classement est toujours trié (O(log N))
+redis> ZREVRANGE classement:conso:2025-01-21 0 9 WITHSCORES
+   1) CPT00348  ->  1,234.55 kWh
+   2) CPT00036  ->  841.12 kWh
+   3) CPT00259  ->  811.11 kWh
+   4) CPT00408  ->  600.63 kWh
+   5) CPT00089  ->  484.71 kWh
+   6) CPT00010  ->  479.23 kWh
+   7) CPT00497  ->  427.21 kWh
+   8) CPT00387  ->  359.59 kWh
+   9) CPT00440  ->  339.02 kWh
+   10) CPT00069  ->  279.50 kWh
+redis> ZCARD classement:conso:2025-01-21
+   500
+
+# Rang et cumul d'un compteur donné (rang 0 = premier)
+redis> ZREVRANK classement:conso:2025-01-21 CPT00001
+   83
+redis> ZSCORE classement:conso:2025-01-21 CPT00001
+   26.7288
+
+# Le classement du jour expire automatiquement (48 h)
+redis> TTL classement:conso:2025-01-21
+   172800
+
+# --- 4. Nombre de coupures en cours par zone (INCR / DECR) ----------
+redis> SMEMBERS coupures:zones
+   {'PAR-ZON', 'ABC-COC', 'COT-AGL', 'PNO-DJA'}
+redis> MGET coupures:en_cours:COT-AKP coupures:en_cours:COT-CAD coupures:en_cours:COT-FID coupures:en_cours:COT-GBE coupures:en_cours:COT-GAN coupures:en_cours:COT-ZOG coupures:en_cours:COT-AGL coupures:en_cours:COT-HVI coupures:en_cours:COT-STR coupures:en_cours:COT-VED
+   1) (nil)
+   2) (nil)
+   3) (nil)
+   4) (nil)
+   5) (nil)
+   6) (nil)
+   7) 0
+   8) (nil)
+   9) (nil)
+   10) (nil)
+redis> MGET coupures:en_cours:PNO-OUA coupures:en_cours:PNO-TOK coupures:en_cours:PNO-HOU coupures:en_cours:PNO-DJA coupures:en_cours:PNO-ATT
+   1) (nil)
+   2) (nil)
+   3) (nil)
+   4) 0
+   5) (nil)
+redis> MGET coupures:en_cours:ABC-GOD coupures:en_cours:ABC-AKA coupures:en_cours:ABC-TOG coupures:en_cours:ABC-ZOP coupures:en_cours:ABC-COC
+   1) (nil)
+   2) (nil)
+   3) (nil)
+   4) (nil)
+   5) 1
+redis> MGET coupures:en_cours:PAR-BAN coupures:en_cours:PAR-ZON coupures:en_cours:PAR-TIT coupures:en_cours:PAR-ALB coupures:en_cours:PAR-LAD
+   1) (nil)
+   2) 1
+   3) (nil)
+   4) (nil)
+   5) (nil)
+
+# Simulation : nouvelle coupure à Ganhi puis retour de la tension (opérations atomiques)
+redis> INCR coupures:en_cours:COT-GAN
+   1
+redis> INCR coupures:en_cours:COT-GAN
+   2
+redis> DECR coupures:en_cours:COT-GAN
+   1
+redis> GET coupures:en_cours:COT-GAN
+   1
+redis> DECR coupures:en_cours:COT-GAN
+   0

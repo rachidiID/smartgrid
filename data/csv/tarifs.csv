@@ -1,0 +1,9 @@
+code_tarif,libelle,code_type,prix_kwh_hp,prix_kwh_hc,date_effet
+BT-DOM,Basse tension domestique,MEN,115.0,95.0,2025-01-01
+BT-PRO,Basse tension professionnelle,COM,130.0,105.0,2025-01-01
+BT-ADM,Basse tension administration,ADM,125.0,110.0,2025-01-01
+MT-IND,Moyenne tension industrielle,IND,105.0,85.0,2025-01-01
+BT-DOM,Basse tension domestique,MEN,121.0,98.0,2025-07-01
+BT-PRO,Basse tension professionnelle,COM,137.0,107.0,2025-07-01
+BT-ADM,Basse tension administration,ADM,131.0,113.0,2025-07-01
+MT-IND,Moyenne tension industrielle,IND,110.0,86.0,2025-07-01

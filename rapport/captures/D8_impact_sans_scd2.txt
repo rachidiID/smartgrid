@@ -1,0 +1,23 @@
+ ca_s1_reel_mfcfa | ca_s1_scd1_mfcfa | surestimation_pct 
+------------------+------------------+-------------------
+           347.32 |           362.75 |              4.44
+(1 ligne)
+
+          relname           | n_live_tup 
+----------------------------+------------
+ dim_client                 |        500
+ dim_compteur               |        574
+ dim_date                   |       1096
+ dim_meteo                  |      35040
+ dim_region                 |          4
+ dim_tarif                  |          8
+ dim_temps                  |         48
+ dim_type_client            |          4
+ dim_zone                   |         25
+ etl_log                    |          2
+ etl_qualite                |         20
+ fait_consommation          |          0
+ fait_facturation_mensuelle |       6000
+ fait_incidents             |        455
+(14 lignes)
+

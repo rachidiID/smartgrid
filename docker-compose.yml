@@ -1,0 +1,119 @@
+# SmartGrid Analytics - Infrastructure complète
+# IMSP - Master 2 Data Science - Projet Big Data
+#
+# Démarrage :   docker compose up -d
+# Arrêt :       docker compose down          (les données sont conservées dans les volumes)
+# Purge totale: docker compose down -v
+#
+# Les ports hôtes ont été choisis pour ne pas entrer en conflit
+# avec un PostgreSQL (5432) ou un Redis (6379) déjà installés localement.
+
+name: smartgrid
+
+services:
+
+  # --- Couche 1 : Sources opérationnelles NoSQL ---------------------------
+  cassandra:
+    image: cassandra:4.1
+    container_name: sg-cassandra
+    environment:
+      CASSANDRA_CLUSTER_NAME: smartgrid-cluster
+      CASSANDRA_DC: dc-benin
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      # Tas JVM volontairement réduit (machine de développement 8 Go)
+      MAX_HEAP_SIZE: 768M
+      HEAP_NEWSIZE: 128M
+    ports:
+      - "9042:9042"
+    volumes:
+      - cassandra_data:/var/lib/cassandra
+      - ./cassandra:/scripts:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' > /dev/null 2>&1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
+    mem_limit: 1600m
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: sg-redis
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+      - ./redis:/scripts:ro
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 300m
+    restart: unless-stopped
+
+  # --- Couches 2, 3, 4 : Staging, Entrepôt, Datamarts ---------------------
+  postgres:
+    image: postgres:15
+    container_name: sg-postgres
+    environment:
+      POSTGRES_USER: smartgrid
+      POSTGRES_PASSWORD: smartgrid
+      POSTGRES_DB: smartgrid
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=256MB"
+      - "-c"
+      - "work_mem=32MB"
+      - "-c"
+      - "maintenance_work_mem=128MB"
+      - "-c"
+      - "max_wal_size=256MB"
+      - "-c"
+      - "max_parallel_workers_per_gather=2"
+    ports:
+      - "5434:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql:/sql:ro
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartgrid -d smartgrid"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    shm_size: 256m
+    mem_limit: 1g
+    restart: unless-stopped
+
+  # --- Couche 5 : Restitution ---------------------------------------------
+  metabase:
+    image: metabase/metabase:latest
+    container_name: sg-metabase
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # Base applicative de Metabase stockée dans PostgreSQL (base dédiée)
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase
+      MB_DB_PORT: 5432
+      MB_DB_USER: smartgrid
+      MB_DB_PASS: smartgrid
+      MB_DB_HOST: postgres
+      JAVA_OPTS: "-Xmx768m"
+      MB_SITE_LOCALE: fr
+      MB_ANON_TRACKING_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    mem_limit: 1200m
+    restart: unless-stopped
+    profiles: ["bi"]      # démarré à part : docker compose --profile bi up -d metabase
+
+volumes:
+  cassandra_data:
+  redis_data:
+  pg_data:

@@ -1,0 +1,26 @@
+Chronométrage activé.
+ nom_region | rang |       quartier        | nb_coupures | duree_totale_min | duree_moy_min | minutes_clients | rang_national_impact 
+------------+------+-----------------------+-------------+------------------+---------------+-----------------+----------------------
+ Atlantique |    1 | Togba                 |          32 |             1881 |            59 |           26151 |                    6
+ Atlantique |    2 | Akassato              |          31 |             2069 |            67 |           27301 |                    5
+ Atlantique |    3 | Godomey               |          17 |             1593 |            94 |           29893 |                    4
+ Atlantique |    4 | Cocotomey             |          16 |              897 |            56 |            7788 |                   20
+ Atlantique |    4 | Zopah (Calavi-Centre) |          16 |             1086 |            68 |           13641 |                   16
+ Borgou     |    1 | Ladjifarani           |          27 |             2113 |            78 |           24207 |                    9
+ Borgou     |    2 | Banikanni             |          25 |             1494 |            60 |           17772 |                   10
+ Borgou     |    3 | Titirou               |          15 |             1049 |            70 |           17000 |                   12
+ Borgou     |    4 | Zongo                 |          12 |              708 |            59 |            8697 |                   19
+ Borgou     |    5 | Albarika              |           9 |              610 |            68 |            7573 |                   21
+ Littoral   |    1 | Zogbo                 |          30 |             1691 |            56 |           24385 |                    8
+ Littoral   |    2 | Akpakpa               |          26 |             1788 |            69 |           39564 |                    1
+ Littoral   |    3 | Agla                  |          22 |             1916 |            87 |           32679 |                    3
+ Littoral   |    4 | Fidjrossè             |          21 |             1418 |            68 |           13908 |                   15
+ Littoral   |    5 | Gbégamey              |          15 |              837 |            56 |           16258 |                   13
+ Ouémé      |    1 | Djassin               |          41 |             3071 |            75 |           35896 |                    2
+ Ouémé      |    2 | Ouando                |          19 |             1531 |            81 |           15382 |                   14
+ Ouémé      |    3 | Houinmè               |          15 |             1799 |           120 |           26054 |                    7
+ Ouémé      |    4 | Tokpota               |          12 |             1175 |            98 |           12916 |                   17
+ Ouémé      |    5 | Attakè                |           6 |              283 |            47 |            2584 |                   25
+(20 lignes)
+
+Temps : 10,060 ms

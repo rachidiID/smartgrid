@@ -1,0 +1,2 @@
+21:54:34 INFO    etl                Dernier chargement réussi : 2025-12-31 -> fenêtre à traiter : 2026-01-01 -> 2025-12-31
+21:54:34 INFO    etl                Rien à charger : l'entrepôt est à jour.

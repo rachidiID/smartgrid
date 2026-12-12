@@ -1,0 +1,669 @@
+{
+  "fraudes": [
+    {
+      "id_compteur": "CPT00246",
+      "debut": "2025-04-01",
+      "facteur": 0.129
+    },
+    {
+      "id_compteur": "CPT00464",
+      "debut": "2025-05-11",
+      "facteur": 0.168
+    },
+    {
+      "id_compteur": "CPT00227",
+      "debut": "2025-08-25",
+      "facteur": 0.159
+    },
+    {
+      "id_compteur": "CPT00116",
+      "debut": "2025-10-24",
+      "facteur": 0.123
+    },
+    {
+      "id_compteur": "CPT00208",
+      "debut": "2025-04-25",
+      "facteur": 0.217
+    },
+    {
+      "id_compteur": "CPT00251",
+      "debut": "2025-07-09",
+      "facteur": 0.192
+    },
+    {
+      "id_compteur": "CPT00498",
+      "debut": "2025-04-04",
+      "facteur": 0.115
+    },
+    {
+      "id_compteur": "CPT00088",
+      "debut": "2025-10-23",
+      "facteur": 0.083
+    },
+    {
+      "id_compteur": "CPT00240",
+      "debut": "2025-08-16",
+      "facteur": 0.113
+    },
+    {
+      "id_compteur": "CPT00410",
+      "debut": "2025-06-16",
+      "facteur": 0.133
+    },
+    {
+      "id_compteur": "CPT00083",
+      "debut": "2025-09-05",
+      "facteur": 0.218
+    },
+    {
+      "id_compteur": "CPT00316",
+      "debut": "2025-08-26",
+      "facteur": 0.194
+    },
+    {
+      "id_compteur": "CPT00470",
+      "debut": "2025-06-22",
+      "facteur": 0.109
+    },
+    {
+      "id_compteur": "CPT00051",
+      "debut": "2025-06-26",
+      "facteur": 0.194
+    },
+    {
+      "id_compteur": "CPT00325",
+      "debut": "2025-07-03",
+      "facteur": 0.144
+    },
+    {
+      "id_compteur": "CPT00477",
+      "debut": "2025-09-19",
+      "facteur": 0.111
+    },
+    {
+      "id_compteur": "CPT00031",
+      "debut": "2025-05-05",
+      "facteur": 0.104
+    },
+    {
+      "id_compteur": "CPT00360",
+      "debut": "2025-05-06",
+      "facteur": 0.146
+    },
+    {
+      "id_compteur": "CPT00131",
+      "debut": "2025-03-17",
+      "facteur": 0.109
+    },
+    {
+      "id_compteur": "CPT00294",
+      "debut": "2025-10-15",
+      "facteur": 0.083
+    }
+  ],
+  "pannes": [
+    {
+      "id_compteur": "CPT00253",
+      "debut": "2025-05-01",
+      "jours": 15
+    },
+    {
+      "id_compteur": "CPT00141",
+      "debut": "2025-09-01",
+      "jours": 9
+    },
+    {
+      "id_compteur": "CPT00243",
+      "debut": "2025-04-27",
+      "jours": 18
+    },
+    {
+      "id_compteur": "CPT00261",
+      "debut": "2025-02-09",
+      "jours": 13
+    },
+    {
+      "id_compteur": "CPT00234",
+      "debut": "2025-05-09",
+      "jours": 6
+    },
+    {
+      "id_compteur": "CPT00389",
+      "debut": "2025-07-11",
+      "jours": 23
+    },
+    {
+      "id_compteur": "CPT00215",
+      "debut": "2025-07-06",
+      "jours": 9
+    }
+  ],
+  "suspensions": [
+    {
+      "id_compteur": "CPT00062",
+      "debut": "2025-10-05",
+      "jours": 5
+    },
+    {
+      "id_compteur": "CPT00406",
+      "debut": "2025-05-19",
+      "jours": 6
+    },
+    {
+      "id_compteur": "CPT00245",
+      "debut": "2025-10-20",
+      "jours": 17
+    },
+    {
+      "id_compteur": "CPT00212",
+      "debut": "2025-05-25",
+      "jours": 11
+    },
+    {
+      "id_compteur": "CPT00026",
+      "debut": "2025-02-16",
+      "jours": 13
+    },
+    {
+      "id_compteur": "CPT00439",
+      "debut": "2025-11-23",
+      "jours": 6
+    },
+    {
+      "id_compteur": "CPT00315",
+      "debut": "2025-02-07",
+      "jours": 17
+    },
+    {
+      "id_compteur": "CPT00488",
+      "debut": "2025-03-16",
+      "jours": 15
+    },
+    {
+      "id_compteur": "CPT00098",
+      "debut": "2025-03-20",
+      "jours": 17
+    },
+    {
+      "id_compteur": "CPT00252",
+      "debut": "2025-03-30",
+      "jours": 12
+    }
+  ],
+  "maintenances": [
+    {
+      "id_compteur": "CPT00058",
+      "debut": "2025-07-30"
+    },
+    {
+      "id_compteur": "CPT00475",
+      "debut": "2025-04-04"
+    },
+    {
+      "id_compteur": "CPT00065",
+      "debut": "2025-03-11"
+    },
+    {
+      "id_compteur": "CPT00334",
+      "debut": "2025-03-24"
+    },
+    {
+      "id_compteur": "CPT00263",
+      "debut": "2025-11-27"
+    },
+    {
+      "id_compteur": "CPT00444",
+      "debut": "2025-04-04"
+    },
+    {
+      "id_compteur": "CPT00458",
+      "debut": "2025-09-11"
+    },
+    {
+      "id_compteur": "CPT00069",
+      "debut": "2025-07-01"
+    },
+    {
+      "id_compteur": "CPT00387",
+      "debut": "2025-11-18"
+    },
+    {
+      "id_compteur": "CPT00375",
+      "debut": "2025-02-10"
+    },
+    {
+      "id_compteur": "CPT00374",
+      "debut": "2025-03-11"
+    },
+    {
+      "id_compteur": "CPT00063",
+      "debut": "2025-04-07"
+    },
+    {
+      "id_compteur": "CPT00428",
+      "debut": "2025-04-01"
+    },
+    {
+      "id_compteur": "CPT00130",
+      "debut": "2025-11-03"
+    },
+    {
+      "id_compteur": "CPT00343",
+      "debut": "2025-07-13"
+    },
+    {
+      "id_compteur": "CPT00198",
+      "debut": "2025-07-20"
+    },
+    {
+      "id_compteur": "CPT00453",
+      "debut": "2025-05-13"
+    },
+    {
+      "id_compteur": "CPT00312",
+      "debut": "2025-04-29"
+    },
+    {
+      "id_compteur": "CPT00064",
+      "debut": "2025-05-08"
+    },
+    {
+      "id_compteur": "CPT00145",
+      "debut": "2025-03-11"
+    }
+  ],
+  "surconsommations": [
+    {
+      "id_compteur": "CPT00366",
+      "debut": "2025-01-21T21:30:00"
+    },
+    {
+      "id_compteur": "CPT00362",
+      "debut": "2025-01-18T08:30:00"
+    },
+    {
+      "id_compteur": "CPT00018",
+      "debut": "2025-01-13T23:00:00"
+    },
+    {
+      "id_compteur": "CPT00368",
+      "debut": "2025-01-22T17:30:00"
+    },
+    {
+      "id_compteur": "CPT00107",
+      "debut": "2025-01-14T18:30:00"
+    },
+    {
+      "id_compteur": "CPT00442",
+      "debut": "2025-01-30T13:00:00"
+    },
+    {
+      "id_compteur": "CPT00190",
+      "debut": "2025-01-22T15:00:00"
+    },
+    {
+      "id_compteur": "CPT00371",
+      "debut": "2025-01-30T08:30:00"
+    },
+    {
+      "id_compteur": "CPT00074",
+      "debut": "2025-01-23T02:00:00"
+    },
+    {
+      "id_compteur": "CPT00296",
+      "debut": "2025-01-12T15:00:00"
+    },
+    {
+      "id_compteur": "CPT00265",
+      "debut": "2025-01-11T11:30:00"
+    },
+    {
+      "id_compteur": "CPT00229",
+      "debut": "2025-01-12T04:30:00"
+    },
+    {
+      "id_compteur": "CPT00112",
+      "debut": "2025-02-19T09:30:00"
+    },
+    {
+      "id_compteur": "CPT00107",
+      "debut": "2025-02-03T13:30:00"
+    },
+    {
+      "id_compteur": "CPT00369",
+      "debut": "2025-02-07T07:30:00"
+    },
+    {
+      "id_compteur": "CPT00136",
+      "debut": "2025-02-24T19:30:00"
+    },
+    {
+      "id_compteur": "CPT00442",
+      "debut": "2025-02-18T10:00:00"
+    },
+    {
+      "id_compteur": "CPT00432",
+      "debut": "2025-02-13T12:30:00"
+    },
+    {
+      "id_compteur": "CPT00090",
+      "debut": "2025-02-23T13:00:00"
+    },
+    {
+      "id_compteur": "CPT00229",
+      "debut": "2025-02-20T08:00:00"
+    },
+    {
+      "id_compteur": "CPT00366",
+      "debut": "2025-03-19T16:00:00"
+    },
+    {
+      "id_compteur": "CPT00362",
+      "debut": "2025-03-07T20:30:00"
+    },
+    {
+      "id_compteur": "CPT00018",
+      "debut": "2025-03-20T19:00:00"
+    },
+    {
+      "id_compteur": "CPT00396",
+      "debut": "2025-03-22T07:30:00"
+    },
+    {
+      "id_compteur": "CPT00133",
+      "debut": "2025-03-08T23:00:00"
+    },
+    {
+      "id_compteur": "CPT00179",
+      "debut": "2025-03-25T04:00:00"
+    },
+    {
+      "id_compteur": "CPT00004",
+      "debut": "2025-03-12T00:00:00"
+    },
+    {
+      "id_compteur": "CPT00136",
+      "debut": "2025-03-26T16:30:00"
+    },
+    {
+      "id_compteur": "CPT00432",
+      "debut": "2025-03-25T11:30:00"
+    },
+    {
+      "id_compteur": "CPT00371",
+      "debut": "2025-03-31T00:00:00"
+    },
+    {
+      "id_compteur": "CPT00074",
+      "debut": "2025-03-14T03:30:00"
+    },
+    {
+      "id_compteur": "CPT00265",
+      "debut": "2025-03-26T14:30:00"
+    },
+    {
+      "id_compteur": "CPT00229",
+      "debut": "2025-03-06T17:00:00"
+    },
+    {
+      "id_compteur": "CPT00256",
+      "debut": "2025-04-15T01:00:00"
+    },
+    {
+      "id_compteur": "CPT00362",
+      "debut": "2025-04-04T10:30:00"
+    },
+    {
+      "id_compteur": "CPT00413",
+      "debut": "2025-04-13T14:00:00"
+    },
+    {
+      "id_compteur": "CPT00112",
+      "debut": "2025-04-21T00:00:00"
+    },
+    {
+      "id_compteur": "CPT00396",
+      "debut": "2025-04-01T21:00:00"
+    },
+    {
+      "id_compteur": "CPT00368",
+      "debut": "2025-04-07T01:00:00"
+    },
+    {
+      "id_compteur": "CPT00442",
+      "debut": "2025-04-01T14:30:00"
+    },
+    {
+      "id_compteur": "CPT00432",
+      "debut": "2025-04-25T03:00:00"
+    },
+    {
+      "id_compteur": "CPT00074",
+      "debut": "2025-04-23T09:30:00"
+    },
+    {
+      "id_compteur": "CPT00018",
+      "debut": "2025-05-05T17:00:00"
+    },
+    {
+      "id_compteur": "CPT00413",
+      "debut": "2025-05-24T09:30:00"
+    },
+    {
+      "id_compteur": "CPT00368",
+      "debut": "2025-05-10T04:00:00"
+    },
+    {
+      "id_compteur": "CPT00133",
+      "debut": "2025-05-06T08:30:00"
+    },
+    {
+      "id_compteur": "CPT00107",
+      "debut": "2025-05-27T12:30:00"
+    },
+    {
+      "id_compteur": "CPT00136",
+      "debut": "2025-05-30T21:00:00"
+    },
+    {
+      "id_compteur": "CPT00432",
+      "debut": "2025-05-20T09:00:00"
+    },
+    {
+      "id_compteur": "CPT00033",
+      "debut": "2025-05-01T09:30:00"
+    },
+    {
+      "id_compteur": "CPT00229",
+      "debut": "2025-05-18T00:00:00"
+    },
+    {
+      "id_compteur": "CPT00366",
+      "debut": "2025-06-28T08:30:00"
+    },
+    {
+      "id_compteur": "CPT00256",
+      "debut": "2025-06-03T10:30:00"
+    },
+    {
+      "id_compteur": "CPT00368",
+      "debut": "2025-06-12T10:00:00"
+    },
+    {
+      "id_compteur": "CPT00133",
+      "debut": "2025-06-14T17:00:00"
+    },
+    {
+      "id_compteur": "CPT00107",
+      "debut": "2025-06-02T22:00:00"
+    },
+    {
+      "id_compteur": "CPT00371",
+      "debut": "2025-06-03T14:00:00"
+    },
+    {
+      "id_compteur": "CPT00033",
+      "debut": "2025-06-27T22:00:00"
+    },
+    {
+      "id_compteur": "CPT00390",
+      "debut": "2025-06-28T09:00:00"
+    },
+    {
+      "id_compteur": "CPT00265",
+      "debut": "2025-06-05T06:30:00"
+    },
+    {
+      "id_compteur": "CPT00112",
+      "debut": "2025-07-15T04:30:00"
+    },
+    {
+      "id_compteur": "CPT00133",
+      "debut": "2025-07-15T07:00:00"
+    },
+    {
+      "id_compteur": "CPT00004",
+      "debut": "2025-07-06T14:30:00"
+    },
+    {
+      "id_compteur": "CPT00369",
+      "debut": "2025-07-08T22:30:00"
+    },
+    {
+      "id_compteur": "CPT00371",
+      "debut": "2025-07-26T03:00:00"
+    },
+    {
+      "id_compteur": "CPT00074",
+      "debut": "2025-07-01T00:00:00"
+    },
+    {
+      "id_compteur": "CPT00229",
+      "debut": "2025-07-20T01:00:00"
+    },
+    {
+      "id_compteur": "CPT00112",
+      "debut": "2025-08-01T12:30:00"
+    },
+    {
+      "id_compteur": "CPT00368",
+      "debut": "2025-08-15T16:00:00"
+    },
+    {
+      "id_compteur": "CPT00107",
+      "debut": "2025-08-25T04:30:00"
+    },
+    {
+      "id_compteur": "CPT00432",
+      "debut": "2025-08-23T08:00:00"
+    },
+    {
+      "id_compteur": "CPT00413",
+      "debut": "2025-09-23T20:30:00"
+    },
+    {
+      "id_compteur": "CPT00368",
+      "debut": "2025-09-09T13:30:00"
+    },
+    {
+      "id_compteur": "CPT00107",
+      "debut": "2025-09-19T16:00:00"
+    },
+    {
+      "id_compteur": "CPT00442",
+      "debut": "2025-09-24T09:00:00"
+    },
+    {
+      "id_compteur": "CPT00190",
+      "debut": "2025-09-03T02:00:00"
+    },
+    {
+      "id_compteur": "CPT00074",
+      "debut": "2025-09-21T22:00:00"
+    },
+    {
+      "id_compteur": "CPT00390",
+      "debut": "2025-09-15T06:30:00"
+    },
+    {
+      "id_compteur": "CPT00362",
+      "debut": "2025-10-03T18:00:00"
+    },
+    {
+      "id_compteur": "CPT00018",
+      "debut": "2025-10-13T08:00:00"
+    },
+    {
+      "id_compteur": "CPT00112",
+      "debut": "2025-10-21T03:30:00"
+    },
+    {
+      "id_compteur": "CPT00136",
+      "debut": "2025-10-22T02:30:00"
+    },
+    {
+      "id_compteur": "CPT00442",
+      "debut": "2025-10-06T18:30:00"
+    },
+    {
+      "id_compteur": "CPT00265",
+      "debut": "2025-10-27T10:00:00"
+    },
+    {
+      "id_compteur": "CPT00366",
+      "debut": "2025-11-07T01:30:00"
+    },
+    {
+      "id_compteur": "CPT00256",
+      "debut": "2025-11-07T15:00:00"
+    },
+    {
+      "id_compteur": "CPT00018",
+      "debut": "2025-11-23T13:30:00"
+    },
+    {
+      "id_compteur": "CPT00179",
+      "debut": "2025-11-18T20:00:00"
+    },
+    {
+      "id_compteur": "CPT00432",
+      "debut": "2025-11-24T06:30:00"
+    },
+    {
+      "id_compteur": "CPT00296",
+      "debut": "2025-11-17T20:00:00"
+    },
+    {
+      "id_compteur": "CPT00033",
+      "debut": "2025-11-15T21:30:00"
+    },
+    {
+      "id_compteur": "CPT00265",
+      "debut": "2025-11-13T05:00:00"
+    },
+    {
+      "id_compteur": "CPT00112",
+      "debut": "2025-12-27T08:00:00"
+    },
+    {
+      "id_compteur": "CPT00004",
+      "debut": "2025-12-10T16:30:00"
+    },
+    {
+      "id_compteur": "CPT00136",
+      "debut": "2025-12-23T09:30:00"
+    },
+    {
+      "id_compteur": "CPT00442",
+      "debut": "2025-12-15T01:00:00"
+    }
+  ],
+  "stats": {
+    "lignes": 8708678,
+    "manquantes": 51322,
+    "aberrantes": 1708,
+    "kwh_total": 6131930.571
+  },
+  "nb_coupures": 455,
+  "nb_alertes": 85
+}

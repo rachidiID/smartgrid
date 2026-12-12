@@ -1,0 +1,126 @@
+Chronométrage activé.
+                                                                      QUERY PLAN                                                                      
+------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate (actual time=8227.752..19392.752 rows=330 loops=1)
+   Group Key: r.nom_region, z.quartier, d.annee_mois
+   Group Key: r.nom_region, z.quartier
+   Group Key: r.nom_region
+   Group Key: ()
+   Buffers: shared hit=6514 read=67687, temp read=43864 written=43889
+   ->  Gather Merge (actual time=8192.649..15599.862 rows=8760000 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         Buffers: shared hit=6514 read=67687, temp read=43864 written=43889
+         ->  Sort (actual time=8081.635..9797.643 rows=2920000 loops=3)
+               Sort Key: r.nom_region, z.quartier, d.annee_mois
+               Sort Method: external merge  Disk: 99464kB
+               Buffers: shared hit=6514 read=67687, temp read=43864 written=43889
+               Worker 0:  Sort Method: external merge  Disk: 102016kB
+               Worker 1:  Sort Method: external merge  Disk: 149432kB
+               ->  Hash Join (actual time=554.222..4805.448 rows=2920000 loops=3)
+                     Hash Cond: (z.id_region = r.id_region)
+                     Buffers: shared hit=6426 read=67687
+                     ->  Hash Join (actual time=1.020..3479.721 rows=2920000 loops=3)
+                           Hash Cond: (c.id_zone = z.id_zone)
+                           Buffers: shared hit=6366 read=67686
+                           ->  Hash Join (actual time=0.890..2688.819 rows=2920000 loops=3)
+                                 Hash Cond: (f.id_client_sk = c.id_client_sk)
+                                 Buffers: shared hit=6342 read=67685
+                                 ->  Hash Join (actual time=0.620..1928.264 rows=2920000 loops=3)
+                                       Hash Cond: (f.id_date = d.id_date)
+                                       Buffers: shared hit=6324 read=67679
+                                       ->  Parallel Append (actual time=0.042..1132.846 rows=2920000 loops=3)
+                                             Buffers: shared hit=6288 read=67661
+                                             ->  Parallel Seq Scan on fait_consommation_2025_03 f_3 (actual time=0.049..144.838 rows=744000 loops=1)
+                                                   Buffers: shared hit=6288
+                                             ->  Parallel Seq Scan on fait_consommation_2025_05 f_5 (actual time=0.038..136.544 rows=744000 loops=1)
+                                                   Buffers: shared read=6286
+                                             ->  Parallel Seq Scan on fait_consommation_2025_01 f_1 (actual time=0.077..128.399 rows=744000 loops=1)
+                                                   Buffers: shared read=6284
+                                             ->  Parallel Seq Scan on fait_consommation_2025_12 f_12 (actual time=0.087..185.882 rows=744000 loops=1)
+                                                   Buffers: shared read=6279
+                                             ->  Parallel Seq Scan on fait_consommation_2025_10 f_10 (actual time=0.064..128.768 rows=744000 loops=1)
+                                                   Buffers: shared read=6278
+                                             ->  Parallel Seq Scan on fait_consommation_2025_08 f_8 (actual time=0.074..182.112 rows=744000 loops=1)
+                                                   Buffers: shared read=6274
+                                             ->  Parallel Seq Scan on fait_consommation_2025_07 f_7 (actual time=0.077..122.486 rows=744000 loops=1)
+                                                   Buffers: shared read=6272
+                                             ->  Parallel Seq Scan on fait_consommation_2025_04 f_4 (actual time=0.061..192.579 rows=720000 loops=1)
+                                                   Buffers: shared read=6085
+                                             ->  Parallel Seq Scan on fait_consommation_2025_11 f_11 (actual time=0.242..155.167 rows=240000 loops=3)
+                                                   Buffers: shared read=6079
+                                             ->  Parallel Seq Scan on fait_consommation_2025_06 f_6 (actual time=0.045..178.885 rows=720000 loops=1)
+                                                   Buffers: shared read=6074
+                                             ->  Parallel Seq Scan on fait_consommation_2025_09 f_9 (actual time=0.037..199.556 rows=720000 loops=1)
+                                                   Buffers: shared read=6071
+                                             ->  Parallel Seq Scan on fait_consommation_2025_02 f_2 (actual time=0.034..180.842 rows=672000 loops=1)
+                                                   Buffers: shared read=5679
+                                             ->  Parallel Seq Scan on fait_consommation_defaut f_13 (actual time=0.001..0.001 rows=0 loops=1)
+                                       ->  Hash (actual time=0.555..0.556 rows=1096 loops=3)
+                                             Buckets: 2048  Batches: 1  Memory Usage: 64kB
+                                             Buffers: shared hit=36 read=18
+                                             ->  Seq Scan on dim_date d (actual time=0.019..0.266 rows=1096 loops=3)
+                                                   Buffers: shared hit=36 read=18
+                                 ->  Hash (actual time=0.256..0.256 rows=500 loops=3)
+                                       Buckets: 1024  Batches: 1  Memory Usage: 28kB
+                                       Buffers: shared hit=18 read=6
+                                       ->  Seq Scan on dim_client c (actual time=0.022..0.133 rows=500 loops=3)
+                                             Buffers: shared hit=18 read=6
+                           ->  Hash (actual time=0.071..0.071 rows=25 loops=3)
+                                 Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                 Buffers: shared hit=2 read=1
+                                 ->  Seq Scan on dim_zone z (actual time=0.054..0.058 rows=25 loops=3)
+                                       Buffers: shared hit=2 read=1
+                     ->  Hash (actual time=553.104..553.104 rows=4 loops=3)
+                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                           Buffers: shared hit=2 read=1
+                           ->  Seq Scan on dim_region r (actual time=553.071..553.076 rows=4 loops=3)
+                                 Buffers: shared hit=2 read=1
+ Planning:
+   Buffers: shared hit=1423 read=78
+ Planning Time: 4.303 ms
+ Execution Time: 19424.496 ms
+(79 lignes)
+
+Durée : 19431,632 ms (00:19,432)
+                                      QUERY PLAN                                       
+---------------------------------------------------------------------------------------
+ MixedAggregate (actual time=2.257..2.379 rows=330 loops=1)
+   Hash Key: nom_region, quartier, annee_mois
+   Hash Key: nom_region, quartier
+   Hash Key: nom_region
+   Group Key: ()
+   Batches: 1  Memory Usage: 325kB
+   Buffers: shared read=15
+   ->  Seq Scan on mv_conso_mensuelle_zone (actual time=0.510..1.135 rows=912 loops=1)
+         Buffers: shared read=15
+ Planning:
+   Buffers: shared hit=34 read=3
+ Planning Time: 0.529 ms
+ Execution Time: 2.449 ms
+(13 lignes)
+
+Temps : 5,357 ms
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate (actual time=150.539..156.645 rows=1 loops=1)
+   ->  Gather (actual time=150.401..156.634 rows=3 loops=1)
+         Workers Planned: 2
+         Workers Launched: 2
+         ->  Partial Aggregate (actual time=113.318..113.319 rows=1 loops=3)
+               ->  Parallel Seq Scan on fait_consommation_2025_03 fait_consommation (actual time=0.026..74.089 rows=248000 loops=3)
+                     Filter: ((id_date >= 20250301) AND (id_date <= 20250331))
+ Planning Time: 0.600 ms
+ Execution Time: 156.670 ms
+(9 lignes)
+
+Temps : 157,804 ms
+                                                                          QUERY PLAN                                                                          
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using fait_consommation_2025_06_sk_compteur_id_date_idx on fait_consommation_2025_06 fait_consommation (actual time=1.423..1.451 rows=48 loops=1)
+   Index Cond: ((sk_compteur = 1) AND (id_date = 20250617))
+ Planning Time: 0.129 ms
+ Execution Time: 1.469 ms
+(4 lignes)
+
+Temps : 2,246 ms

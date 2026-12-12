@@ -1,0 +1,75 @@
+id_compteur,date_effet,ancien_statut,nouveau_statut,motif
+CPT00315,2025-02-07,actif,suspendu,Impayés
+CPT00375,2025-02-10,actif,en_maintenance,Maintenance préventive
+CPT00261,2025-02-11,actif,en_panne,Index figé détecté
+CPT00375,2025-02-12,en_maintenance,actif,Fin de maintenance
+CPT00026,2025-02-16,actif,suspendu,Impayés
+CPT00261,2025-02-22,en_panne,actif,Compteur remplacé / réparé
+CPT00315,2025-02-24,suspendu,actif,Régularisation
+CPT00026,2025-03-01,suspendu,actif,Régularisation
+CPT00065,2025-03-11,actif,en_maintenance,Maintenance préventive
+CPT00145,2025-03-11,actif,en_maintenance,Maintenance préventive
+CPT00374,2025-03-11,actif,en_maintenance,Maintenance préventive
+CPT00374,2025-03-12,en_maintenance,actif,Fin de maintenance
+CPT00145,2025-03-13,en_maintenance,actif,Fin de maintenance
+CPT00065,2025-03-14,en_maintenance,actif,Fin de maintenance
+CPT00488,2025-03-16,actif,suspendu,Impayés
+CPT00098,2025-03-20,actif,suspendu,Impayés
+CPT00334,2025-03-24,actif,en_maintenance,Maintenance préventive
+CPT00334,2025-03-25,en_maintenance,actif,Fin de maintenance
+CPT00252,2025-03-30,actif,suspendu,Impayés
+CPT00488,2025-03-31,suspendu,actif,Régularisation
+CPT00428,2025-04-01,actif,en_maintenance,Maintenance préventive
+CPT00428,2025-04-02,en_maintenance,actif,Fin de maintenance
+CPT00444,2025-04-04,actif,en_maintenance,Maintenance préventive
+CPT00475,2025-04-04,actif,en_maintenance,Maintenance préventive
+CPT00475,2025-04-05,en_maintenance,actif,Fin de maintenance
+CPT00098,2025-04-06,suspendu,actif,Régularisation
+CPT00444,2025-04-06,en_maintenance,actif,Fin de maintenance
+CPT00063,2025-04-07,actif,en_maintenance,Maintenance préventive
+CPT00063,2025-04-08,en_maintenance,actif,Fin de maintenance
+CPT00252,2025-04-11,suspendu,actif,Régularisation
+CPT00243,2025-04-29,actif,en_panne,Index figé détecté
+CPT00312,2025-04-29,actif,en_maintenance,Maintenance préventive
+CPT00312,2025-04-30,en_maintenance,actif,Fin de maintenance
+CPT00253,2025-05-03,actif,en_panne,Index figé détecté
+CPT00064,2025-05-08,actif,en_maintenance,Maintenance préventive
+CPT00064,2025-05-10,en_maintenance,actif,Fin de maintenance
+CPT00234,2025-05-11,actif,en_panne,Index figé détecté
+CPT00453,2025-05-13,actif,en_maintenance,Maintenance préventive
+CPT00234,2025-05-15,en_panne,actif,Compteur remplacé / réparé
+CPT00243,2025-05-15,en_panne,actif,Compteur remplacé / réparé
+CPT00453,2025-05-15,en_maintenance,actif,Fin de maintenance
+CPT00253,2025-05-16,en_panne,actif,Compteur remplacé / réparé
+CPT00406,2025-05-19,actif,suspendu,Impayés
+CPT00212,2025-05-25,actif,suspendu,Impayés
+CPT00406,2025-05-25,suspendu,actif,Régularisation
+CPT00212,2025-06-05,suspendu,actif,Régularisation
+CPT00069,2025-07-01,actif,en_maintenance,Maintenance préventive
+CPT00069,2025-07-02,en_maintenance,actif,Fin de maintenance
+CPT00215,2025-07-08,actif,en_panne,Index figé détecté
+CPT00343,2025-07-13,actif,en_maintenance,Maintenance préventive
+CPT00389,2025-07-13,actif,en_panne,Index figé détecté
+CPT00215,2025-07-15,en_panne,actif,Compteur remplacé / réparé
+CPT00343,2025-07-16,en_maintenance,actif,Fin de maintenance
+CPT00198,2025-07-20,actif,en_maintenance,Maintenance préventive
+CPT00198,2025-07-22,en_maintenance,actif,Fin de maintenance
+CPT00058,2025-07-30,actif,en_maintenance,Maintenance préventive
+CPT00058,2025-08-02,en_maintenance,actif,Fin de maintenance
+CPT00389,2025-08-03,en_panne,actif,Compteur remplacé / réparé
+CPT00141,2025-09-03,actif,en_panne,Index figé détecté
+CPT00141,2025-09-10,en_panne,actif,Compteur remplacé / réparé
+CPT00458,2025-09-11,actif,en_maintenance,Maintenance préventive
+CPT00458,2025-09-13,en_maintenance,actif,Fin de maintenance
+CPT00062,2025-10-05,actif,suspendu,Impayés
+CPT00062,2025-10-10,suspendu,actif,Régularisation
+CPT00245,2025-10-20,actif,suspendu,Impayés
+CPT00130,2025-11-03,actif,en_maintenance,Maintenance préventive
+CPT00130,2025-11-04,en_maintenance,actif,Fin de maintenance
+CPT00245,2025-11-06,suspendu,actif,Régularisation
+CPT00387,2025-11-18,actif,en_maintenance,Maintenance préventive
+CPT00387,2025-11-20,en_maintenance,actif,Fin de maintenance
+CPT00439,2025-11-23,actif,suspendu,Impayés
+CPT00263,2025-11-27,actif,en_maintenance,Maintenance préventive
+CPT00263,2025-11-28,en_maintenance,actif,Fin de maintenance
+CPT00439,2025-11-29,suspendu,actif,Régularisation

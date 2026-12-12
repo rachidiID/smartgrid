@@ -1,0 +1,45 @@
+ compteurs | mwh_non_factures | m_fcfa_perdus | pct_conso_totale 
+-----------+------------------+---------------+------------------
+        20 |             41.5 |          5.23 |             0.68
+(1 ligne)
+
+                      top5                      | pct_minutes_clients | clients_top5 | pct_clients | saidi_sans_top5_si_ramene_a_zero 
+------------------------------------------------+---------------------+--------------+-------------+----------------------------------
+ Djassin, Akassato, Akpakpa, Ladjifarani, Togba |                34.6 |          104 |        20.8 |                            579.5
+(1 ligne)
+
+ mwh_commerce | mwh_apres_midi_pointe | mwh_deplaces_5pts 
+--------------+-----------------------+-------------------
+       1048.3 |                 614.2 |              52.4
+(1 ligne)
+
+ part_pointe_total | part_menages_dans_pointe 
+-------------------+--------------------------
+              16.5 |                     25.7
+(1 ligne)
+
+          cause           | nb  | duree_moy | pct_impact 
+--------------------------+-----+-----------+------------
+ Défaut ligne MT          | 116 |        71 |       25.0
+ Intempéries              |  89 |        76 |       20.5
+ Délestage                |  83 |        75 |       18.0
+ Surcharge transformateur |  77 |        70 |       17.7
+ Défaut poste source      |  45 |        54 |        7.8
+ Maintenance programmée   |  45 |        75 |       10.8
+(6 lignes)
+
+   tranche   | nb  | pct  
+-------------+-----+------
+ Pointe soir | 141 | 31.0
+ Après-midi  | 128 | 28.1
+ Matin       |  82 | 18.0
+ Nuit        |  61 | 13.4
+ Soirée      |  43 |  9.5
+(5 lignes)
+
+ pluie | count 
+-------+-------
+ f     |   443
+ t     |    12
+(2 lignes)
+

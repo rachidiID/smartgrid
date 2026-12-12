@@ -1,0 +1,5 @@
+code_type,libelle,code_tarif,kva_min,kva_max
+MEN,Ménage,BT-DOM,3,9
+COM,Commerce,BT-PRO,6,36
+ADM,Administration,BT-ADM,36,100
+IND,Industrie,MT-IND,100,630
