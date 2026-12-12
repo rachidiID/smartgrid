@@ -4,47 +4,41 @@
 <meta charset="utf-8">
 <title>SmartGrid Analytics - Rapport de projet</title>
 <style>
-  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
-  @page :first { margin: 0; }
+  @page { size: A4; margin: 17mm 17mm 17mm 17mm; }
+  @page :first { margin: 20mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1d2733; margin: 0; }
-  h1 { font-size: 17pt; color: #1F4E79; border-bottom: 2px solid #1F4E79; padding-bottom: 4px; margin: 14px 0 10px; page-break-after: avoid; }
+  body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10pt; line-height: 1.32; color: #000; margin: 0; }
+  h1 { font-size: 16pt; color: #000; margin: 14px 0 8px; page-break-after: avoid; }
   h1.saut { page-break-before: always; margin-top: 0; }
-  h2, h3 { page-break-after: avoid; }
-  h2 { font-size: 12.5pt; color: #1F4E79; margin: 16px 0 6px; }
-  h3 { font-size: 10.5pt; color: #2b3a4a; margin: 12px 0 4px; }
-  p { margin: 5px 0 7px; text-align: justify; }
-  ul, ol { margin: 4px 0 8px 18px; padding: 0; } li { margin: 2px 0; }
-  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 8.6pt; page-break-inside: avoid; }
-  th { background: #1F4E79; color: #fff; text-align: left; padding: 4px 6px; font-weight: 600; }
-  td { border-bottom: 1px solid #d6dde6; padding: 3px 6px; vertical-align: top; }
-  tr:nth-child(even) td { background: #f4f7fb; }
+  h2, h3 { page-break-after: avoid; color: #000; }
+  h2 { font-size: 13pt; margin: 14px 0 6px; }
+  h3 { font-size: 11.5pt; margin: 10px 0 4px; }
+  p { margin: 5px 0 7px; text-align: left; }
+  ul, ol { margin: 4px 0 8px 20px; padding: 0; } li { margin: 2px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 8px; font-size: 8.8pt; page-break-inside: avoid; }
+  th { text-align: left; padding: 3px 6px; font-weight: bold; border: 1px solid #000; }
+  td { border: 1px solid #000; padding: 3px 6px; vertical-align: top; }
   td.n, th.n { text-align: right; white-space: nowrap; }
-  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.5pt; background: #f1f3f6; padding: 0 3px; border-radius: 2px; }
-  pre { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; line-height: 1.3; background: #f6f8fa; border: 1px solid #e1e6ec; border-left: 3px solid #1F4E79; padding: 6px 8px; margin: 6px 0 10px; white-space: pre-wrap; page-break-inside: avoid; }
+  code { font-family: "Liberation Mono", "Courier New", monospace; font-size: 9pt; }
+  pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 7.6pt; line-height: 1.22; border: 1px solid #000; padding: 5px 7px; margin: 6px 0 10px; white-space: pre-wrap; page-break-inside: avoid; }
   figure { margin: 8px 0 12px; text-align: center; page-break-inside: avoid; }
-  figure img { max-width: 100%; max-height: 205mm; border: 1px solid #dde3ea; }
-  figcaption { font-size: 8.5pt; color: #5b6b7f; margin-top: 3px; font-style: italic; }
-  .encadre { background: #eef4fb; border-left: 4px solid #1F4E79; padding: 7px 10px; margin: 8px 0; page-break-inside: avoid; }
-  .alerte { background: #fff4e5; border-left: 4px solid #e8590c; padding: 7px 10px; margin: 8px 0; page-break-inside: avoid; }
-  .vert { background: #2E9E5B !important; color: #fff; font-weight: 600; text-align: center; }
-  .orange { background: #F2A33A !important; color: #fff; font-weight: 600; text-align: center; }
-  .rouge { background: #E05252 !important; color: #fff; font-weight: 600; text-align: center; }
+  figure img { max-width: 100%; max-height: 205mm; }
+  figcaption { font-size: 9.5pt; margin-top: 3px; font-style: italic; }
+  .encadre, .alerte { border: 1px solid #000; padding: 6px 9px; margin: 8px 0; page-break-inside: avoid; }
+  .vert, .orange, .rouge { font-weight: bold; text-align: center; }
   .deux { display: flex; gap: 14px; } .deux > div { flex: 1; }
-  .petit { font-size: 8.5pt; color: #5b6b7f; }
+  .petit { font-size: 9.5pt; }
   /* Page de garde */
-  .garde { height: 297mm; padding: 34mm 22mm 20mm; display: flex; flex-direction: column; text-align: center;
-           background: linear-gradient(180deg, #ffffff 0%, #ffffff 62%, #eef4fb 100%); page-break-after: always; }
-  .garde .inst { color: #1F4E79; font-size: 20pt; font-weight: 700; letter-spacing: 1px; }
-  .garde .master { font-size: 12.5pt; font-weight: 600; margin-top: 8px; }
-  .garde .cours { font-size: 11pt; color: #444; }
-  .garde .titre { font-size: 32pt; color: #1F4E79; font-weight: 700; margin: 46mm 0 4mm; }
-  .garde .sous { font-size: 13pt; color: #1F4E79; font-style: italic; }
-  .garde .bande { margin: 14mm auto 0; width: 60%; border-top: 3px solid #e8590c; }
-  .garde .auteurs { margin-top: auto; font-size: 11.5pt; }
-  .garde .auteurs b { color: #1F4E79; }
-  .toc { columns: 1; font-size: 10pt; } .toc div { display: flex; border-bottom: 1px dotted #c3ccd6; padding: 2px 0; }
-  .toc div span:first-child { flex: 1; } .toc .s { padding-left: 16px; font-size: 9pt; color: #44515f; }
+  .garde { height: 250mm; padding: 20mm 0 0; display: flex; flex-direction: column; text-align: center; page-break-after: always; }
+  .garde .inst { font-size: 18pt; font-weight: bold; }
+  .garde .master { font-size: 12pt; margin-top: 8px; }
+  .garde .cours { font-size: 12pt; }
+  .garde .titre { font-size: 26pt; font-weight: bold; margin: 46mm 0 4mm; }
+  .garde .sous { font-size: 13pt; font-style: italic; }
+  .garde .bande { display: none; }
+  .garde .auteurs { margin-top: auto; font-size: 12pt; }
+  .toc { columns: 1; font-size: 11pt; } .toc div { display: flex; padding: 2px 0; }
+  .toc div span:first-child { flex: 1; } .toc .s { padding-left: 16px; font-size: 10pt; }
 </style>
 </head>
 <body>

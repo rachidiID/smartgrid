@@ -5,24 +5,23 @@
 <title>Note de synthèse - SmartGrid 2025</title>
 <style>
   @page { size: A4; margin: 13mm 15mm 12mm 15mm; }
-  body { font-family: "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1d2733; margin: 0; }
-  .entete { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #1F4E79; padding-bottom: 5px; }
-  .entete .t { font-size: 15pt; font-weight: 700; color: #1F4E79; }
-  .entete .m { font-size: 8.3pt; color: #5b6b7f; text-align: right; line-height: 1.3; }
-  .objet { margin: 7px 0 7px; font-size: 9.4pt; }
-  .message { background: #1F4E79; color: #fff; padding: 7px 10px; border-radius: 3px; font-size: 10.2pt; margin: 6px 0 8px; }
-  h2 { font-size: 11pt; color: #1F4E79; margin: 9px 0 4px; border-bottom: 1px solid #c9d4e0; padding-bottom: 2px; }
-  .kpis { display: flex; gap: 5px; margin: 4px 0 2px; }
-  .kpi { flex: 1; border: 1px solid #d6dde6; border-top: 4px solid; border-radius: 3px; padding: 4px 5px; text-align: center; }
-  .kpi .v { font-size: 12.5pt; font-weight: 700; }
-  .kpi .l { font-size: 7.4pt; color: #44515f; line-height: 1.2; }
-  .vert { border-top-color: #2E9E5B; } .orange { border-top-color: #F2A33A; } .rouge { border-top-color: #E05252; }
+  body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10pt; line-height: 1.3; color: #000; margin: 0; }
+  .entete { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid #000; padding-bottom: 5px; }
+  .entete .t { font-size: 15pt; font-weight: bold; }
+  .entete .m { font-size: 9pt; text-align: right; line-height: 1.3; }
+  .objet { margin: 7px 0; }
+  .message { border: 1px solid #000; padding: 6px 9px; margin: 6px 0 8px; font-size: 10.5pt; }
+  h2 { font-size: 11.5pt; margin: 9px 0 4px; }
+  .kpis { display: flex; gap: 4px; margin: 4px 0 2px; }
+  .kpi { flex: 1; border: 1px solid #000; padding: 3px 4px; text-align: center; }
+  .kpi .v { font-size: 12pt; font-weight: bold; }
+  .kpi .l { font-size: 7.8pt; line-height: 1.2; }
   ol { margin: 3px 0 4px 17px; padding: 0; } li { margin: 2px 0 4px; }
-  table { border-collapse: collapse; width: 100%; font-size: 8.6pt; margin-top: 3px; }
-  th { background: #1F4E79; color: #fff; text-align: left; padding: 3px 5px; }
-  td { border-bottom: 1px solid #d6dde6; padding: 3px 5px; vertical-align: top; }
-  .lim { font-size: 8.2pt; color: #33404d; background: #f4f7fb; border-left: 3px solid #8a9bb0; padding: 4px 8px; margin-top: 4px; }
-  .pied { font-size: 7.6pt; color: #6b7a8c; margin-top: 6px; border-top: 1px solid #d6dde6; padding-top: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 9pt; margin-top: 3px; }
+  th { text-align: left; padding: 3px 5px; font-weight: bold; border: 1px solid #000; }
+  td { border: 1px solid #000; padding: 3px 5px; vertical-align: top; }
+  .lim { font-size: 8.8pt; border: 1px solid #000; padding: 4px 8px; margin-top: 4px; }
+  .pied { font-size: 8pt; margin-top: 6px; border-top: 1px solid #000; padding-top: 3px; }
 </style>
 </head>
 <body>
@@ -38,13 +37,13 @@ la <b>continuité de service</b> et les <b>pertes non techniques</b> sont nos de
 permettent de les corriger rapidement.</div>
 
 <div class="kpis">
-  <div class="kpi vert"><div class="v">6 115 MWh</div><div class="l">Consommation 2025<br>objectif 6 000</div></div>
-  <div class="kpi orange"><div class="v">+3,0 %</div><div class="l">vs 2024<br>objectif +4 %</div></div>
-  <div class="kpi vert"><div class="v">690 M</div><div class="l">CA estimé (FCFA)<br>objectif 680 M</div></div>
-  <div class="kpi orange"><div class="v">20,6 %</div><div class="l">Conso en heures creuses<br>objectif 25 %</div></div>
-  <div class="kpi rouge"><div class="v">14,8 h</div><div class="l">Coupure par client/an (SAIDI)<br>objectif 10 h</div></div>
-  <div class="kpi rouge"><div class="v">12,3</div><div class="l">Coupures par client (SAIFI)<br>objectif 8</div></div>
-  <div class="kpi rouge"><div class="v">5,2 %</div><div class="l">Compteurs suspects<br>objectif 2 %</div></div>
+  <div class="kpi vert"><div class="v">6 115 MWh</div><div class="l">Consommation 2025<br>objectif 6 000</div><div class="l"><b>Statut : vert</b></div></div>
+  <div class="kpi orange"><div class="v">+3,0 %</div><div class="l">vs 2024<br>objectif +4 %</div><div class="l"><b>Statut : orange</b></div></div>
+  <div class="kpi vert"><div class="v">690 M</div><div class="l">CA estimé (FCFA)<br>objectif 680 M</div><div class="l"><b>Statut : vert</b></div></div>
+  <div class="kpi orange"><div class="v">20,6 %</div><div class="l">Conso en heures creuses<br>objectif 25 %</div><div class="l"><b>Statut : orange</b></div></div>
+  <div class="kpi rouge"><div class="v">14,8 h</div><div class="l">Coupure par client/an (SAIDI)<br>objectif 10 h</div><div class="l"><b>Statut : rouge</b></div></div>
+  <div class="kpi rouge"><div class="v">12,3</div><div class="l">Coupures par client (SAIFI)<br>objectif 8</div><div class="l"><b>Statut : rouge</b></div></div>
+  <div class="kpi rouge"><div class="v">5,2 %</div><div class="l">Compteurs suspects<br>objectif 2 %</div><div class="l"><b>Statut : rouge</b></div></div>
 </div>
 
 <h2>Trois constats</h2>
