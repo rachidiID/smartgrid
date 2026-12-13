@@ -1,108 +1,108 @@
 [
   {
-    "id": 100,
+    "id": 154,
     "name": "CA estimé par région et segment",
     "display": "bar",
     "sql": null
   },
   {
-    "id": 99,
+    "id": 153,
     "name": "Carte des zones",
     "display": "map",
     "sql": null
   },
   {
-    "id": 96,
+    "id": 150,
     "name": "Chiffre d'affaires estimé",
     "display": "scalar",
     "sql": null
   },
   {
-    "id": 105,
+    "id": 159,
     "name": "Classement des zones (qualité de service)",
     "display": "table",
     "sql": null
   },
   {
-    "id": 107,
+    "id": 161,
     "name": "Compteurs suspects (fraude probable)",
     "display": "scalar",
     "sql": null
   },
   {
-    "id": 111,
+    "id": 165,
     "name": "Compteurs suspects par zone",
     "display": "row",
     "sql": null
   },
   {
-    "id": 94,
+    "id": 148,
     "name": "Consommation 2025 (MWh)",
     "display": "scalar",
     "sql": null
   },
   {
-    "id": 110,
+    "id": 164,
     "name": "Courbe de charge du compteur (drill-through)",
     "display": "line",
     "sql": null
   },
   {
-    "id": 103,
+    "id": 157,
     "name": "Effet météo sur les ménages",
     "display": "scatter",
     "sql": null
   },
   {
-    "id": 98,
+    "id": 152,
     "name": "Évolution mensuelle N / N-1",
     "display": "line",
     "sql": null
   },
   {
-    "id": 109,
+    "id": 163,
     "name": "Historique hebdomadaire du compteur",
     "display": "line",
     "sql": null
   },
   {
-    "id": 108,
+    "id": 162,
     "name": "Liste des compteurs suspects",
     "display": "table",
     "sql": null
   },
   {
-    "id": 101,
+    "id": 155,
     "name": "Profil de charge par segment",
     "display": "line",
     "sql": null
   },
   {
-    "id": 102,
+    "id": 156,
     "name": "Répartition par tranche horaire",
     "display": "bar",
     "sql": null
   },
   {
-    "id": 104,
+    "id": 158,
     "name": "SAIDI par zone",
     "display": "row",
     "sql": null
   },
   {
-    "id": 106,
+    "id": 160,
     "name": "Segments à cibler",
     "display": "bar",
     "sql": null
   },
   {
-    "id": 97,
+    "id": 151,
     "name": "Tableau des KPI",
     "display": "table",
     "sql": null
   },
   {
-    "id": 95,
+    "id": 149,
     "name": "Variation N / N-1",
     "display": "scalar",
     "sql": null

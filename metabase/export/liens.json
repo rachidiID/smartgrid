@@ -1,17 +1,17 @@
 {
-  "1. Vue stratégique - Direction générale": {
-    "id": 11,
-    "interne": "http://localhost:3000/dashboard/11",
-    "public": "http://localhost:3000/public/dashboard/b3615c7e-289e-4c37-b1a2-a6701265975c"
+  "1. Vue stratégique : la demande progresse de 3,0 %, la qualité de service est au rouge": {
+    "id": 20,
+    "interne": "http://localhost:3000/dashboard/20",
+    "public": "http://localhost:3000/public/dashboard/007298fe-db92-4869-a160-a17f61c677cd"
   },
-  "2. Vue tactique - Commercial et technique": {
-    "id": 12,
-    "interne": "http://localhost:3000/dashboard/12",
-    "public": "http://localhost:3000/public/dashboard/68ce239b-3f12-48f3-a433-391a5f19c0b0"
+  "2. Vue tactique : la pointe du soir est résidentielle, cinq zones concentrent les coupures": {
+    "id": 21,
+    "interne": "http://localhost:3000/dashboard/21",
+    "public": "http://localhost:3000/public/dashboard/803a274a-ae19-4c66-9853-e3aa905e9744"
   },
-  "3. Vue opérationnelle - Contrôle des pertes": {
-    "id": 13,
-    "interne": "http://localhost:3000/dashboard/13",
-    "public": "http://localhost:3000/public/dashboard/73f7afed-39c1-45f1-af32-65ff79e33ff6"
+  "3. Vue opérationnelle : 20 compteurs à contrôler en priorité": {
+    "id": 22,
+    "interne": "http://localhost:3000/dashboard/22",
+    "public": "http://localhost:3000/public/dashboard/240d7413-64d9-4b9c-aac1-cd31c8bd6341"
   }
 }

@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 data/raw/
 cassandra/chargement.log
+*.dump
+rapport/_*

@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>SmartGrid Analytics - Rapport de projet</title>
 <style>
-  @page { size: A4; margin: 17mm 17mm 17mm 17mm; }
-  @page :first { margin: 20mm; }
+  @page { size: A4; margin: 17mm; }
   * { box-sizing: border-box; }
   body { font-family: "Liberation Serif", "Times New Roman", serif; font-size: 10pt; line-height: 1.32; color: #000; margin: 0; }
   h1 { font-size: 16pt; color: #000; margin: 14px 0 8px; page-break-after: avoid; }
@@ -16,6 +15,10 @@
   p { margin: 5px 0 7px; text-align: left; }
   ul, ol { margin: 4px 0 8px 20px; padding: 0; } li { margin: 2px 0; }
   table { border-collapse: collapse; width: 100%; margin: 5px 0 8px; font-size: 8.8pt; page-break-inside: avoid; }
+  table.long { page-break-inside: auto; }
+  tr { page-break-inside: avoid; } thead { display: table-header-group; }
+  .cap { page-break-inside: avoid; }
+  caption { caption-side: top; text-align: left; font-weight: bold; font-size: 9pt; padding: 0 0 3px; page-break-after: avoid; }
   th { text-align: left; padding: 3px 6px; font-weight: bold; border: 1px solid #000; }
   td { border: 1px solid #000; padding: 3px 6px; vertical-align: top; }
   td.n, th.n { text-align: right; white-space: nowrap; }
@@ -23,62 +26,81 @@
   pre { font-family: "Liberation Mono", "Courier New", monospace; font-size: 7.6pt; line-height: 1.22; border: 1px solid #000; padding: 5px 7px; margin: 6px 0 10px; white-space: pre-wrap; page-break-inside: avoid; }
   figure { margin: 8px 0 12px; text-align: center; page-break-inside: avoid; }
   figure img { max-width: 100%; max-height: 205mm; }
+  figure.archi img { max-height: 172mm; }
   figcaption { font-size: 9.5pt; margin-top: 3px; font-style: italic; }
   .encadre, .alerte { border: 1px solid #000; padding: 6px 9px; margin: 8px 0; page-break-inside: avoid; }
   .vert, .orange, .rouge { font-weight: bold; text-align: center; }
   .deux { display: flex; gap: 14px; } .deux > div { flex: 1; }
   .petit { font-size: 9.5pt; }
-  /* Page de garde */
-  .garde { height: 250mm; padding: 20mm 0 0; display: flex; flex-direction: column; text-align: center; page-break-after: always; }
-  .garde .inst { font-size: 18pt; font-weight: bold; }
-  .garde .master { font-size: 12pt; margin-top: 8px; }
-  .garde .cours { font-size: 12pt; }
-  .garde .titre { font-size: 26pt; font-weight: bold; margin: 46mm 0 4mm; }
-  .garde .sous { font-size: 13pt; font-style: italic; }
-  .garde .bande { display: none; }
-  .garde .auteurs { margin-top: auto; font-size: 12pt; }
-  .toc { columns: 1; font-size: 11pt; } .toc div { display: flex; padding: 2px 0; }
-  .toc div span:first-child { flex: 1; } .toc .s { padding-left: 16px; font-size: 10pt; }
+  ul.biblio { list-style: none; margin-left: 0; } ul.biblio li { margin: 4px 0; padding-left: 14px; text-indent: -14px; }
+  /* Sommaire et listes */
+  .toc div, .lst div { display: flex; padding: 1.5px 0; } .toc .s { padding-left: 16px; font-size: 9.5pt; }
+  .toc .t, .lst .t { flex: none; max-width: 88%; } .toc .p, .lst .p { flex: none; margin-left: auto; padding-left: 6px; }
+  .toc .pts, .lst .pts { flex: 1; border-bottom: 1px dotted #000; margin: 0 4px 4px; min-width: 10px; }
+  .lst h2 { margin-top: 8px; }
+  /* Page de garde (d'après le modèle du mémoire) */
+  .garde { width: 210mm; height: 296mm; padding: 8mm; page-break-after: always; font-family: "Liberation Sans", Arial, sans-serif; }
+  table.cv { width: 100%; height: 280mm; border: 2px solid #000; margin: 0; page-break-inside: auto; table-layout: fixed; }
+  table.cv td, table.cvg td, table.cvd td { border: none; padding: 0; }
+  table.cv > tbody > tr > td.g { width: 34%; background: #BABAF7; color: #fff; text-align: center; font-weight: bold; font-size: 10.5pt; vertical-align: top; }
+  table.cv > tbody > tr > td.d { vertical-align: top; text-align: center; }
+  table.cvg, table.cvd { width: 100%; height: 100%; margin: 0; font-size: 10pt; table-layout: fixed; }
+  table.cvg td { text-align: center; vertical-align: middle; font-size: 10.5pt; font-weight: bold; color: #fff; line-height: 1.5; }
+  table.cvd td { text-align: center; vertical-align: middle; padding: 0 4mm; }
+  table.cvd td.trait { border-top: 1.5px solid #000; }
+  .cvd .inst { font-size: 18pt; font-weight: bold; line-height: 1.7; }
+  .cvd .mail { font-size: 10.5pt; margin-top: 5mm; } .cvd .bleu { color: #0000EE; }
+  .cvd .grand { font-size: 25pt; font-weight: bold; margin-bottom: 2mm; }
+  .cvd .gras { font-size: 10.5pt; font-weight: bold; } .cvd .filiere { font-family: "Liberation Serif", serif; font-size: 12.5pt; font-weight: bold; margin-top: 4mm; }
+  .cvd .them { font-size: 15pt; font-weight: bold; margin: -4mm 0 3mm; } .cvd .theme { font-family: "Liberation Serif", serif; color: #0000EE; font-weight: bold; font-size: 12pt; line-height: 1.4; }
+  .cvd .sou { font-family: "Liberation Serif", serif; font-weight: bold; font-size: 13pt; text-decoration: underline; margin-bottom: 2mm; }
+  .cvd .nom { font-family: "Liberation Serif", serif; font-size: 12.5pt; line-height: 1.5; } .cvd .ital { font-family: "Liberation Serif", serif; font-style: italic; font-size: 12pt; margin-top: 2mm; }
+  .cvd .ital2 { font-family: "Liberation Serif", serif; font-style: italic; font-size: 11.5pt; } .cvd .annee { font-size: 10pt; font-weight: bold; margin-top: 2mm; }
 </style>
 </head>
 <body>
 
 <!-- ===================================================================== PAGE DE GARDE -->
-<section class="garde">
-  <div class="inst">IMSP</div>
-  <div class="master">Master 2 en Data Science</div>
-  <div class="cours">Système informatique et Big Data Analytics</div>
-  <div class="titre">SmartGrid Analytics</div>
-  <div class="sous">Du stockage NoSQL des compteurs intelligents à l'informatique décisionnelle</div>
-  <div class="bande"></div>
-  <p style="text-align:center; margin-top:10mm; font-size:11pt;">Rapport de projet - Cassandra · Redis · PostgreSQL · ETL Python · Metabase</p>
-  <div class="auteurs">
-    <p style="text-align:center">Réalisé par</p>
-    <p style="text-align:center"><b>IDONIYI Adébissi Rachidi</b><br><b>AKLESSO Kossi Bakpessi</b></p>
-    <p style="text-align:center; margin-top:8mm">Année académique 2026 - Décembre 2026</p>
-  </div>
-</section>
+<div class="garde">
+<table class="cv">
+<tr>
+<td class="g">
+  <table class="cvg">
+  <tr style="height:44mm"><td><img src="figures/logo_uac.png" style="width:36mm" alt="UAC"></td></tr>
+  <tr style="height:24mm"><td>UNIVERSITE D'ABOMEY<br>CALAVI (BENIN)</td></tr>
+  <tr style="height:62mm"><td><img src="figures/logo_ictp.png" style="width:36mm" alt="ICTP"></td></tr>
+  <tr style="height:34mm"><td>THE ABDUS SALAM<br>INTERNATIONAL CENTRE FOR<br>THEORETICAL PHYSICS (ITALY)</td></tr>
+  <tr style="height:24mm"><td>Institut des Mathématiques<br>et des Sciences Physiques (IMSP)</td></tr>
+  <tr style="height:46mm"><td><img src="figures/logo_imsp.png" style="width:34mm" alt="IMSP"></td></tr>
+  </table>
+</td>
+<td class="d">
+  <table class="cvd">
+  <tr style="height:46mm"><td><div class="inst">INSTITUT DE MATHÉMATIQUES<br>ET DE SCIENCES PHYSIQUES</div>
+      <div class="mail"><i><b>Adresse mail :</b> <span class="bleu">secretariat@imsp-uac.org</span></i></div></td></tr>
+  <tr style="height:44mm"><td class="trait"><div class="grand">Rapport de projet</div>
+      <div class="gras">Cours de Système informatique et Big Data Analytics</div>
+      <div class="filiere">Filière : Master 2 en Data Science</div></td></tr>
+  <tr style="height:62mm"><td class="trait"><div class="them">Thème</div>
+      <div class="theme">SmartGrid Analytics : du stockage NoSQL des compteurs intelligents à l'informatique décisionnelle<br>
+      <span style="font-weight:normal">Cassandra, Redis, PostgreSQL, ETL Python, Metabase</span></div></td></tr>
+  <tr style="height:44mm"><td class="trait"><div class="sou">Réalisé par :</div>
+      <div class="nom">IDONIYI Adébissi Rachidi</div><div class="nom">AKLESSO Kossi Bakpessi</div>
+      <div class="ital">IMSP-BENIN, Master 2 Data Science</div></td></tr>
+  <tr style="height:34mm"><td class="trait"><div class="sou">Sous la supervision de :</div>
+      <div class="nom">Mme Elvire HOUSSOU</div></td></tr>
+  <tr style="height:20mm"><td class="trait"><div class="nom">Remis en décembre 2026</div></td></tr>
+  <tr style="height:24mm"><td class="trait"><div class="ital2">Projet du cours de Système informatique et Big Data Analytics</div>
+      <div class="annee">Année Académique 2026 - 2027</div></td></tr>
+  </table>
+</td>
+</tr>
+</table>
+</div>
 
 <!-- ===================================================================== SOMMAIRE -->
-<h1 style="page-break-before: avoid">Sommaire</h1>
-<div class="toc">
-  <div><span>1. Contexte, objectifs et démarche</span></div>
-  <div><span>2. Architecture décisionnelle et environnement technique</span></div>
-  <div><span>3. Données : simulation réaliste d'un parc béninois (option B)</span></div>
-  <div><span>4. Partie A - Bases NoSQL opérationnelles</span></div>
-  <div class="s"><span>4.1 Cassandra : modélisation guidée par les requêtes · 4.2 Redis : état temps réel</span></div>
-  <div><span>5. Partie B - Entrepôt de données en flocon</span></div>
-  <div class="s"><span>5.1 Grain et faits · 5.2 Dimensions et dictionnaire · 5.3 Partitionnement, index, SCD2</span></div>
-  <div><span>6. Partie C - Processus ETL incrémental et qualité</span></div>
-  <div><span>7. Partie D - Informatique décisionnelle</span></div>
-  <div class="s"><span>7.1 Besoins · 7.2 Fiches KPI · 7.3 Modèle sémantique · 7.4 Analyses OLAP · 7.5 Performance</span></div>
-  <div><span>8. Tableaux de bord</span></div>
-  <div><span>9. De l'analyse à la décision : constats et recommandations</span></div>
-  <div><span>10. Limites de l'analyse</span></div>
-  <div><span>11. Questions de réflexion</span></div>
-  <div><span>12. Conclusion</span></div>
-  <div><span>Annexe - Dépôt, reproduction et livrables</span></div>
-</div>
+<h1 class="front" style="page-break-before: avoid">Sommaire</h1>
+<!--TOC-->
 
 <div class="encadre" style="margin-top:14px">
 <b>En bref.</b> Nous avons construit une chaîne décisionnelle complète et reproductible (<code>docker compose up</code>) :
@@ -91,6 +113,9 @@ direction générale, les directions commerciale et technique et le contrôle de
 recommandations chiffrées : offre heures creuses pour les commerces, maintenance préventive de cinq zones, et contrôle de
 20 compteurs suspects détectés avec une précision de 100 %.
 </div>
+
+<h1 class="front saut">Liste des figures et des tableaux</h1>
+<!--LISTES-->
 
 <!-- ===================================================================== 1 -->
 <h1 class="saut">1. Contexte, objectifs et démarche</h1>
@@ -107,7 +132,7 @@ tension, alertes de surconsommation). Deux familles de besoins coexistent :</p>
 <b>besoins → indicateurs → modèle sémantique → analyse → restitution → décision</b>, appuyée sur une architecture qui sépare
 strictement le monde opérationnel (NoSQL) du monde analytique (entrepôt relationnel).</p>
 <h2>Objectifs atteints</h2>
-<table>
+<table data-t="Objectifs du projet et réalisations">
 <tr><th>Objectif pédagogique</th><th>Réalisation</th></tr>
 <tr><td>Modéliser Cassandra à partir des requêtes</td><td>5 tables (Q1-Q4 + journal d'événements), clés justifiées, bucketing temporel</td></tr>
 <tr><td>Utiliser Redis pour le temps réel</td><td>Hash (dernière mesure), clés à TTL 24 h (alertes), Sorted Set (top 10), INCR/DECR (coupures en cours)</td></tr>
@@ -119,19 +144,27 @@ strictement le monde opérationnel (NoSQL) du monde analytique (entrepôt relati
 
 <!-- ===================================================================== 2 -->
 <h1>2. Architecture décisionnelle et environnement technique</h1>
-<figure><img src="figures/architecture.png" alt="Architecture"><figcaption>Figure 1 - Architecture en cinq couches du système d'information décisionnel SmartGrid</figcaption></figure>
-<table>
+<figure class="archi"><img src="figures/architecture.png" alt="Architecture"><figcaption>Figure 1 - Architecture en cinq couches du système d'information décisionnel SmartGrid</figcaption></figure>
+<table data-t="Les cinq couches de l'architecture">
 <tr><th>Couche</th><th>Rôle</th><th>Technologie retenue</th></tr>
 <tr><td>1. Sources opérationnelles</td><td>Mesures (séries temporelles), événements, état temps réel, référentiels</td><td>Cassandra 4.1, Redis 7, fichiers CSV</td></tr>
 <tr><td>2. Staging</td><td>Copie brute des données extraites, sans transformation</td><td>PostgreSQL 15, schéma <code>staging</code> (tables UNLOGGED)</td></tr>
 <tr><td>3. Entrepôt</td><td>Données historisées, nettoyées, intégrées, modèle en flocon</td><td>PostgreSQL 15, schéma <code>dw</code></td></tr>
 <tr><td>4. Datamarts / sémantique</td><td>Agrégats par domaine (Commercial, Technique, Pertes), KPI et objectifs</td><td>Schéma <code>mart</code> : 6 vues matérialisées + vues métier</td></tr>
-<tr><td>5. Restitution</td><td>Tableaux de bord stratégique, tactique, opérationnel</td><td>Metabase (Power BI Desktop n'existe pas sous Linux)</td></tr>
+<tr><td>5. Restitution</td><td>Tableaux de bord stratégique, tactique, opérationnel</td><td>Metabase pour les tableaux de bord livrés ; Power BI Desktop pour le modèle sémantique (section 7.3)</td></tr>
 </table>
 <h2>Environnement et contraintes</h2>
-<p>Le projet a été réalisé sur un poste <b>Debian 12</b> (4 cœurs, 7,6 Go de RAM, disque presque plein). Toute
-l'infrastructure est conteneurisée dans un unique <code>docker-compose.yml</code>. Les contraintes du poste ont guidé
-plusieurs choix d'ingénierie qui sont eux-mêmes instructifs :</p>
+<p>Le projet a été réalisé sur un seul poste portable. Toute l'infrastructure est conteneurisée dans un unique
+<code>docker-compose.yml</code>. Ses caractéristiques sont les suivantes :</p>
+<table data-t="Caractéristiques du poste de travail">
+<tr><th>Élément</th><th>Valeur</th></tr>
+<tr><td>Système</td><td>Debian GNU/Linux 12, noyau 6.1.0-58 (64 bits)</td></tr>
+<tr><td>Processeur</td><td>Intel Core i5-7300U à 2,60 GHz : 2 cœurs physiques, 4 threads</td></tr>
+<tr><td>Mémoire vive</td><td>7,6 Go, dont environ 5 Go déjà utilisés par le système et les autres applications avant le lancement du projet</td></tr>
+<tr><td>Disque</td><td>SSD de 477 Go ; la partition racine, qui contient aussi les données de Docker, fait 143 Go. Il n'y restait que 4,7 Go libres au début du projet et 1,6 Go à la fin</td></tr>
+<tr><td>Conteneurs</td><td>Cassandra 4.1, Redis 7, PostgreSQL 15 et Metabase, lancés avec Docker Compose</td></tr>
+</table>
+<p>Ces contraintes ont guidé plusieurs choix d'ingénierie, détaillés ci-dessous :</p>
 <ul>
 <li><b>Tas JVM de Cassandra limité à 768 Mo</b> et Metabase démarré dans un profil séparé (<code>--profile bi</code>) pour ne
 pas saturer la mémoire pendant les chargements.</li>
@@ -140,15 +173,18 @@ pas saturer la mémoire pendant les chargements.</li>
 (« MUTATION_REQ dropped », latence de 3,4 s). Le chargeur a été rendu robuste par une <b>reprise des batchs en échec avec
 temporisation croissante</b>, pratique standard en production. Les journaux WAL de PostgreSQL ont été plafonnés
 (<code>max_wal_size = 256 Mo</code>).</li>
-<li><b>Power BI → Metabase</b> : le modèle sémantique et les mesures DAX demandées ont été transposés en SQL (schéma
-<code>mart</code>) et en questions Metabase ; la correspondance est donnée en section 7.3.</li>
+<li><b>Un entrepôt, deux outils de restitution</b> : le développement a eu lieu sous Debian, où Power BI Desktop n'existe pas.
+Les tableaux de bord ont donc été construits dans Metabase. Le modèle Power BI (relations, hiérarchies, mesures DAX) est décrit
+en section 7.3 et dans <code>powerbi/</code>, et se reconstruit sous Windows à partir d'une sauvegarde de l'entrepôt.</li>
 </ul>
-<table>
+<p>Les images sont figées par leur empreinte (<i>digest</i>) dans <code>docker-compose.yml</code> et les bibliothèques Python par
+leur version dans <code>requirements.txt</code>, pour que l'environnement se reconstruise à l'identique.</p>
+<table data-t="Services Docker et paramétrage">
 <tr><th>Service</th><th>Image</th><th>Port hôte</th><th>Paramétrage notable</th></tr>
-<tr><td>Cassandra</td><td><code>cassandra:4.1</code></td><td>9042</td><td>DC <code>dc-benin</code>, heap 768 Mo, healthcheck cqlsh</td></tr>
-<tr><td>Redis</td><td><code>redis:7-alpine</code></td><td>6380</td><td>AOF activé, <code>maxmemory 256mb</code>, politique <code>volatile-lru</code></td></tr>
-<tr><td>PostgreSQL</td><td><code>postgres:15</code></td><td>5434</td><td>shared_buffers 256 Mo, schémas créés à l'initialisation</td></tr>
-<tr><td>Metabase</td><td><code>metabase/metabase</code></td><td>3000</td><td>Base applicative dans PostgreSQL, locale française</td></tr>
+<tr><td>Cassandra</td><td><code>cassandra:4.1</code> (4.1.12)</td><td>9042</td><td>DC <code>dc-benin</code>, heap 768 Mo, healthcheck cqlsh</td></tr>
+<tr><td>Redis</td><td><code>redis:7-alpine</code> (7.4.12)</td><td>6380</td><td>AOF activé, <code>maxmemory 256mb</code>, politique <code>volatile-lru</code></td></tr>
+<tr><td>PostgreSQL</td><td><code>postgres:15</code> (15.19)</td><td>5434</td><td>shared_buffers 256 Mo, schémas créés à l'initialisation</td></tr>
+<tr><td>Metabase</td><td><code>metabase/metabase</code> (v0.65.9.4)</td><td>3000</td><td>Base applicative dans PostgreSQL, locale française</td></tr>
 </table>
 
 <!-- ===================================================================== 3 -->
@@ -156,31 +192,31 @@ temporisation croissante</b>, pratique standard en production. Les journaux WAL 
 <p>Le jeu Kaggle « Smart Meters in London » (option A) nécessitait environ 10 Go d'espace libre et un compte Kaggle ; nous
 avons retenu l'<b>option B</b> en soignant particulièrement le réalisme, afin que les analyses aient un sens métier. Le
 générateur <code>data/generer_donnees.py</code> (graine fixe, entièrement reproductible) produit :</p>
-<table>
+<table data-t="Jeu de données simulé (option B)">
 <tr><th>Élément</th><th>Modélisation</th></tr>
 <tr><td>Géographie</td><td>4 régions (départements Littoral, Ouémé, Atlantique, Borgou), 4 communes (Cotonou, Porto-Novo, Abomey-Calavi, Parakou), 25 quartiers géolocalisés</td></tr>
 <tr><td>Parc</td><td>500 compteurs : 362 ménages, 93 commerces, 30 administrations, 15 industries ; puissance souscrite et modèle de compteur par client</td></tr>
 <tr><td>Profils de charge</td><td>Courbes horaires distinctes par segment et par type de jour (ouvré / repos), jours fériés béninois 2025</td></tr>
 <tr><td>Météo horaire</td><td>Climat côtier guinéen (deux saisons des pluies) et soudanien à Parakou (harmattan : 33 % d'humidité et 18 °C la nuit en janvier, 255 mm de pluie en août)</td></tr>
 <tr><td>Effet météo</td><td>Climatisation : consommation croissante au-delà de 27 °C, sensibilité propre à chaque segment</td></tr>
-<tr><td>Coupures</td><td>Processus de Poisson par zone selon sa fragilité, plus fréquentes le soir et les jours de pluie, durée lognormale (médiane 50 min) : 455 coupures</td></tr>
+<tr><td>Coupures</td><td>Processus de Poisson par zone selon sa fragilité, plus fréquentes le soir, durée lognormale (médiane 50 min) : 455 coupures. La cause de chaque coupure est tirée au hasard : elle n'est liée ni à la météo ni à l'état du réseau</td></tr>
 <tr><td>Anomalies injectées</td><td>20 fraudes (chute durable de 78 à 92 %), 7 pannes (index figé), 10 suspensions pour impayés, 85 alertes de surconsommation, 0,59 % de mesures manquantes, 1 708 valeurs aberrantes (pics ×30-×80, négatifs)</td></tr>
 <tr><td>Référentiels</td><td>Tarifs inspirés de la SBEE avec révision au 1<sup>er</sup> juillet 2025, 74 changements de statut de compteurs (sources des SCD2)</td></tr>
 <tr><td>Historique N-1</td><td>Facturation mensuelle 2024 issue de « l'ancien SI » (relevés d'index), nécessaire au calcul de la variation N/N-1</td></tr>
 </table>
 <p>Les anomalies injectées sont conservées dans <code>data/verite_terrain.json</code> : c'est ce qui nous permet, en section
 7.4, de <b>mesurer objectivement</b> la précision et le rappel de notre détection de fraudes. Contrôle de vraisemblance :
-un ménage consomme en moyenne 6,6 kWh/jour, un commerce 35, une administration 125 et une industrie 568 ; le profil des
+dans l'entrepôt, la consommation moyenne par compteur est de 6,0 kWh/jour pour un ménage, 30,9 pour un commerce, 111 pour une administration et 557 pour une industrie ; le profil des
 ménages culmine à 20 h avec un rapport de 5,4 entre la pointe et le creux nocturne.</p>
 
 <!-- ===================================================================== 4 -->
-<h1 class="saut">4. Partie A - Bases NoSQL opérationnelles</h1>
+<h1>4. Partie A - Bases NoSQL opérationnelles</h1>
 <h2>4.1 Cassandra : une table par requête</h2>
 <p>En Cassandra, on ne modélise pas des entités mais des <b>requêtes</b>. La clé de partition doit contenir exactement les
 critères d'égalité de la requête (la lecture touche alors un seul nœud, une seule partition) et la clé de clustering
 l'ordre de tri attendu. Les données sont volontairement dupliquées : on paie en stockage pour garantir des lectures en
 temps constant, quel que soit le volume.</p>
-<table>
+<table data-t="Modèle Cassandra : une table par requête">
 <tr><th>Requête</th><th>Table</th><th>Clé de partition</th><th>Clustering</th><th>Justification</th></tr>
 <tr><td>Q1 courbe de charge d'un compteur pour un jour</td><td><code>mesures_par_compteur_jour</code></td><td>(id_compteur, jour)</td><td>horodatage ASC</td><td>Partition bornée à 48 lignes (~2 Ko), courbe stockée triée</td></tr>
 <tr><td>Q2 compteurs d'une zone et type de client</td><td><code>compteurs_par_zone</code></td><td>(code_zone)</td><td>type_client, id_compteur</td><td>Écran « zone » en une lecture ; filtre possible par segment</td></tr>
@@ -217,7 +253,7 @@ compteur-jour vont au même nœud : seul usage performant des batchs) exécutés
    CPTDEMO1 | 2025-12-31 09:00:00.000000+0000 |   1.36     ← upsert : 1.3502 remplacé, pas de doublon
  id_evenement | ttl_restant_s
      ALRDEMO1 |          3600                             ← INSERT ... USING TTL 3600</pre>
-<table>
+<table data-t="Résultats des requêtes Q1 à Q4">
 <tr><th>Requête (<code>cassandra/03_requetes.cql</code>)</th><th class="n">Lignes</th><th>Observation</th></tr>
 <tr><td>Q1 CPT00001 le 17/06/2025</td><td class="n">48</td><td>Courbe complète ; Q1 bis : restriction sur la plage 18 h-22 h (8 lignes)</td></tr>
 <tr><td>Q2 zone COT-AKP (Akpakpa)</td><td class="n">29</td><td>Résultats regroupés par segment ; Q2 bis : commerces seuls (4)</td></tr>
@@ -225,6 +261,61 @@ compteur-jour vont au même nœud : seul usage performant des batchs) exécutés
 <tr><td>Q4 CLI00001 en mars 2025</td><td class="n">31</td><td>kWh total, HP, HC et nombre de mesures par jour</td></tr>
 <tr><td>Contre-exemple <code>WHERE kwh &gt; 50</code></td><td class="n">refusée</td><td><i>« Cannot execute this query as it might involve data filtering… use ALLOW FILTERING »</i></td></tr>
 </table>
+<h3>Captures cqlsh des requêtes Q1 à Q4</h3>
+<p>Les résultats sont tronqués à quelques lignes ; le nombre total de lignes figure en bas de chaque capture.</p>
+<div class="cap"><p class="petit"><b>Q1 - courbe de charge de CPT00001 le 17 juin 2025</b></p>
+<pre>cqlsh:smartgrid&gt; SELECT horodatage, kwh, tension FROM mesures_par_compteur_jour
+          WHERE id_compteur = 'CPT00001' AND jour = '2025-06-17';
+
+ horodatage                      | kwh    | tension
+---------------------------------+--------+---------
+ 2025-06-17 00:00:00.000000+0000 | 0.1171 |     226
+ 2025-06-17 00:30:00.000000+0000 | 0.0994 |   231.9
+ 2025-06-17 01:00:00.000000+0000 | 0.0992 |   232.3
+ 2025-06-17 01:30:00.000000+0000 | 0.1218 |   228.7
+ 2025-06-17 02:00:00.000000+0000 | 0.0921 |   230.4
+ ...
+
+(48 rows)</pre></div>
+<div class="cap"><p class="petit"><b>Q2 - compteurs de la zone COT-AKP (Akpakpa)</b></p>
+<pre>cqlsh:smartgrid&gt; SELECT type_client, id_compteur, nom_client, modele, statut, puissance_kva
+          FROM compteurs_par_zone WHERE code_zone = 'COT-AKP';
+
+ type_client | id_compteur | nom_client                          | modele          | statut | puissance_kva
+-------------+-------------+-------------------------------------+-----------------+--------+---------------
+         ADM |    CPT00072 |             Commissariat de Akpakpa |   Itron ACE6000 |  actif |            54
+         ADM |    CPT00338 | Direction départementale de Akpakpa |   Hexing HXE310 |  actif |            36
+         COM |    CPT00137 |          Salon de coiffure Amoussou |   Itron ACE6000 |  actif |            14
+         COM |    CPT00163 |                  Pharmacie Lokossou |   Hexing HXE310 |  actif |            16
+         COM |    CPT00199 |                   Boulangerie Yarou |    Kaifa MA110P |  actif |            17
+ ...
+
+(29 rows)</pre></div>
+<div class="cap"><p class="petit"><b>Q3 - coupures de la région Atlantique le 28 juin 2025</b></p>
+<pre>cqlsh:smartgrid&gt; SELECT heure_debut, heure_fin, quartier, duree_minutes, nb_clients_impactes, cause
+          FROM coupures_par_region_jour WHERE code_region = 'ATL' AND jour = '2025-06-28';
+
+ heure_debut                     | heure_fin                       | quartier | duree_minutes | nb_clients_impactes | cause
+---------------------------------+---------------------------------+----------+---------------+---------------------+--------------------------
+ 2025-06-28 04:55:00.000000+0000 | 2025-06-28 05:28:00.000000+0000 |    Togba |            33 |                  19 |      Défaut poste source
+ 2025-06-28 06:40:00.000000+0000 | 2025-06-28 06:53:00.000000+0000 | Akassato |            13 |                  18 |              Intempéries
+ 2025-06-28 18:49:00.000000+0000 | 2025-06-28 20:53:00.000000+0000 |  Godomey |           124 |                  17 | Surcharge transformateur
+
+(3 rows)</pre></div>
+<div class="cap"><p class="petit"><b>Q4 - consommation journalière du client CLI00001 en mars 2025</b></p>
+<pre>cqlsh:smartgrid&gt; SELECT jour, kwh_total, kwh_hp, kwh_hc, nb_mesures FROM conso_journaliere_client
+          WHERE id_client = 'CLI00001' AND mois = '2025-03';
+
+ jour       | kwh_total | kwh_hp  | kwh_hc | nb_mesures
+------------+-----------+---------+--------+------------
+ 2025-03-01 |   38.7868 | 34.8013 | 3.9855 |         48
+ 2025-03-02 |   33.2266 | 29.7845 | 3.4421 |         48
+ 2025-03-03 |   28.4532 | 26.5014 | 1.9518 |         48
+ 2025-03-04 |   27.0197 |  25.114 | 1.9057 |         48
+ 2025-03-05 |   32.1089 | 29.5635 | 2.5454 |         48
+ ...
+
+(31 rows)</pre></div>
 <div class="encadre">Le contre-exemple est l'argument central de l'architecture : toute question analytique qui ne connaît pas la clé de
 partition (« quels compteurs ont consommé plus de 50 kWh ? ») impose un parcours complet du cluster. Cassandra excelle
 pour l'opérationnel, l'entrepôt relationnel est indispensable pour l'analytique.</div>
@@ -233,30 +324,36 @@ pour l'opérationnel, l'entrepôt relationnel est indispensable pour l'analytiqu
 <p>Le script <code>redis/temps_reel.py</code> rejoue chronologiquement le flux d'une journée (mesures relues dans Cassandra
 et événements) jusqu'à un instant donné, comme le ferait le consommateur du flux temps réel. Pour la démonstration, nous
 avons choisi le <b>21 janvier 2025 à 20 h 30</b>, instant où deux coupures sont en cours dans deux zones et une alerte est
-active : 20 862 mesures et 7 événements produisent 508 clés pour <b>1,7 Mo</b> de mémoire.</p>
-<table>
+active : 20 862 mesures et 7 événements produisent 508 clés pour <b>1,4 Mo</b> de mémoire.</p>
+<table data-t="Structures Redis retenues">
 <tr><th>Besoin</th><th>Structure</th><th>Clé</th><th>Commandes</th><th>Intérêt</th></tr>
 <tr><td>Dernière mesure de chaque compteur</td><td>Hash</td><td><code>compteur:{id}:derniere</code></td><td>HSET, HGETALL, HMGET</td><td>Lecture O(1), mise à jour champ par champ</td></tr>
-<tr><td>Alertes de surconsommation (24 h)</td><td>String + TTL</td><td><code>alerte:surconso:{id}</code></td><td>SET … EX 86400, TTL, EXPIRE</td><td>Purge automatique, aucune tâche de nettoyage</td></tr>
+<tr><td>Alertes de surconsommation (valables 24 h)</td><td>String + TTL</td><td><code>alerte:surconso:{id}</code></td><td>SET … EXAT, TTL, EXPIRE</td><td>Purge automatique, aucune tâche de nettoyage</td></tr>
 <tr><td>Top 10 consommateurs du jour</td><td>Sorted Set</td><td><code>classement:conso:{jour}</code></td><td>ZINCRBY, ZREVRANGE, ZREVRANK</td><td>Classement toujours trié, O(log N)</td></tr>
 <tr><td>Coupures en cours par zone</td><td>Compteur</td><td><code>coupures:en_cours:{zone}</code></td><td>INCR, DECR, MGET</td><td>Opérations atomiques, sans verrou</td></tr>
 </table>
 <pre>redis> ZREVRANGE classement:conso:2025-01-21 0 9 WITHSCORES
    1) CPT00348  ->  1,234.55 kWh        (industriel, cumul depuis minuit)
    2) CPT00036  ->  841.12 kWh   ...
-redis> TTL alerte:surconso:CPT00007      ->  86400
+redis> TTL alerte:surconso:CPT00328      ->  82792   (alerte de 19 h 30 vue à 20 h 30 : il reste 23 h)
 redis> MGET coupures:en_cours:ABC-COC ...  ->  Cocotomey = 1, Zongo (Parakou) = 1, Agla = 0, Djassin = 0
 redis> INCR / INCR / DECR coupures:en_cours:COT-GAN  ->  1, 2, 1</pre>
 <p>À 20 h 30, deux coupures sont en cours (Cocotomey et Zongo) ; Agla et Djassin ont subi une coupure ce jour-là mais la
-tension est revenue (le DECR du retour de tension a ramené leur compteur à 0). Redis est configuré avec la politique
-<code>volatile-lru</code> : sous pression mémoire, seules les clés à durée de vie peuvent être évincées, jamais l'état
-courant des compteurs.</p>
+tension est revenue (le DECR du retour de tension a ramené leur compteur à 0).</p>
+<p><b>Durée de vie des alertes.</b> Une alerte vaut 24 heures <i>à partir du moment où elle survient</i>. Le script calcule donc
+l'échéance (heure de l'alerte + 24 h) et l'applique avec <code>SET … EXAT</code>, au lieu d'un <code>EX 86400</code> qui repartirait
+de l'instant de lecture : l'alerte de 19 h 30 lue à 20 h 30 expire bien dans 23 h, comme le montre le <code>TTL</code> ci-dessus.</p>
+<p><b>Éviction mémoire.</b> Redis est configuré avec <code>maxmemory 256mb</code> et la politique <code>volatile-lru</code> : sous pression,
+seules les clés munies d'un TTL peuvent être supprimées. L'état des compteurs (sans TTL) est donc protégé, mais <b>pas les alertes ni
+le classement du jour</b>, qui ont un TTL : si la mémoire était saturée, une alerte pourrait disparaître avant ses 24 h. Ici le risque
+est nul (1,4 Mo utilisés sur 256 Mo, <code>evicted_keys</code> = 0), mais en production il faudrait dimensionner la mémoire,
+surveiller <code>evicted_keys</code> et pouvoir reconstruire les alertes depuis Cassandra (table <code>evenements_par_compteur</code>).</p>
 
 <!-- ===================================================================== 5 -->
-<h1 class="saut">5. Partie B - Entrepôt de données en flocon</h1>
+<h1>5. Partie B - Entrepôt de données en flocon</h1>
 <figure><img src="figures/modele_dw.png" alt="Modèle"><figcaption>Figure 2 - Modèle en flocon de l'entrepôt (schéma <code>dw</code>) : faits en orange, dimensions en bleu, niveaux normalisés du flocon en vert</figcaption></figure>
 <h2>5.1 Grain et tables de faits</h2>
-<table>
+<table data-t="Tables de faits">
 <tr><th>Fait</th><th>Type</th><th>Grain</th><th>Mesures</th><th class="n">Lignes</th></tr>
 <tr><td><b>Fait_Consommation</b></td><td>Snapshot périodique</td><td>1 compteur × 1 demi-heure</td><td>kwh, montant_estime, est_heure_pleine (+ code_qualite)</td><td class="n">8 760 000</td></tr>
 <tr><td><b>Fait_Incidents</b></td><td>Transactionnel</td><td>1 coupure</td><td>duree_minutes, nb_clients_impactes, minutes_clients (colonne calculée)</td><td class="n">455</td></tr>
@@ -267,7 +364,7 @@ reconstitue les demi-heures manquantes (voir section 6). La colonne <code>code_q
 C aberrante corrigée) garde la traçabilité de chaque valeur.</p>
 
 <h2>5.2 Dimensions et dictionnaire de données</h2>
-<table>
+<table data-t="Dimensions du flocon">
 <tr><th>Dimension</th><th>Attributs principaux</th><th>Type / remarque</th><th class="n">Lignes</th></tr>
 <tr><td>Dim_Date</td><td>id_date (AAAAMMJJ), jour, jour_semaine, semaine_iso, debut_semaine, mois, trimestre, semestre, année, jour_ouvre, jour_ferie, nom_ferie, saison</td><td>Générée par script SQL (2024-2026), jours fériés du Bénin</td><td class="n">1 096</td></tr>
 <tr><td>Dim_Temps</td><td>id_temps (0-47), heure_debut/fin, libellé, tranche (Nuit, Matin, Après-midi, Pointe soir, Soirée), est_heure_pleine, est_pointe</td><td>48 lignes ; HP = 06 h-22 h</td><td class="n">48</td></tr>
@@ -277,7 +374,8 @@ C aberrante corrigée) garde la traçabilité de chaque valeur.</p>
 <tr><td>Dim_Tarif</td><td>code, prix_kwh_hp, prix_kwh_hc, date_debut (= date d'effet), date_fin, est_courant</td><td><b>SCD type 2</b></td><td class="n">8</td></tr>
 <tr><td>Dim_Météo</td><td>température, humidité, précipitations, classe de température, catégorie (Pluvieux, Très chaud, Chaud, Sec-harmattan, Doux)</td><td>Rattachée par région, date et heure ; FK vers Dim_Région</td><td class="n">35 040</td></tr>
 </table>
-<p class="petit">Le dictionnaire complet (types, contraintes CHECK, clés) figure en commentaires dans <code>sql/dw/01_ddl_dw.sql</code>.</p>
+<p>Le dictionnaire de données complet (type, nullité, clés, description de chaque colonne) est donné en annexe B ; il est généré
+à partir du catalogue de PostgreSQL, ce qui le garde synchronisé avec le DDL de <code>sql/dw/01_ddl_dw.sql</code>.</p>
 
 <h2>5.3 Partitionnement, index et SCD type 2</h2>
 <p><b>Partitionnement.</b> <code>fait_consommation</code> est déclarée <code>PARTITION BY RANGE (id_date)</code> avec 12
@@ -308,7 +406,7 @@ suivie d'un <code>INSERT</code>). Les faits sont rattachés à la version valide
 <h1>6. Partie C - Processus ETL incrémental et qualité</h1>
 <p>L'ETL (<code>etl/</code>) est écrit en Python (pandas, NumPy, cassandra-driver, psycopg2) et découpé en modules qui
 suivent les quatre étapes du sujet ; il traite la fenêtre mois par mois pour maîtriser mémoire et disque.</p>
-<table>
+<table data-t="Modules de l'ETL">
 <tr><th>Étape</th><th>Module</th><th>Traitements</th></tr>
 <tr><td>1. Extraction</td><td><code>extraction.py</code></td><td>Mesures lues dans Cassandra <b>par partition</b> (une requête Q1 par compteur et par jour : 15 500 requêtes asynchrones par mois), coupures par la requête Q3, référentiels CSV ; copie brute en staging par <code>COPY</code></td></tr>
 <tr><td>2. Transformation</td><td><code>transformation.py</code></td><td>Mise sur grille compteurs × 48 demi-heures ; aberrantes = négatifs ou pics &gt; 10 × P95 mensuel du compteur ; interpolation linéaire des trous ≤ 6 h ; tranche et HP/HC ; montant = kWh × prix HP ou HC du tarif valide ce jour-là ; clés de substitution (SCD2) ; rattachement météo</td></tr>
@@ -318,7 +416,7 @@ suivent les quatre étapes du sujet ; il traite la fenêtre mois par mois pour m
 <h3>Chargement incrémental</h3>
 <p>L'orchestrateur lit dans <code>dw.etl_log</code> la dernière période chargée avec succès et traite la fenêtre qui suit.
 Nous l'avons démontré en trois exécutions :</p>
-<table>
+<table data-t="Trois exécutions de l'ETL incrémental">
 <tr><th>Exécution</th><th>Fenêtre</th><th class="n">Source Cassandra</th><th class="n">Lignes cibles</th><th class="n">Interpolées</th><th class="n">Aberrantes</th><th class="n">Durée</th><th>Statut</th></tr>
 <tr><td>1 (<code>--jusqua 2025-06-30</code>)</td><td>01/01 → 30/06</td><td class="n">4 318 412</td><td class="n">4 344 000</td><td class="n">25 588</td><td class="n">811</td><td class="n">6 min 26</td><td>SUCCES</td></tr>
 <tr><td>2 (sans paramètre)</td><td>01/07 → 31/12</td><td class="n">4 390 266</td><td class="n">4 416 000</td><td class="n">25 734</td><td class="n">846</td><td class="n">4 min 13</td><td>SUCCES</td></tr>
@@ -330,7 +428,7 @@ le SCD2 se construit au fil des chargements, comme en production.</p>
 (<code>SET LOCAL session_replication_role = replica</code>), technique classique de chargement en masse ; l'intégrité
 référentielle est ensuite contrôlée globalement par une anti-jointure (contrôle n°7).</p>
 <h3>Rapport qualité (exécution 2, extrait du rapport généré)</h3>
-<table>
+<table data-t="Rapport qualité de l'exécution 2">
 <tr><th>Contrôle</th><th class="n">Valeur</th><th>Seuil</th><th>Résultat</th><th>Détail</th></tr>
 <tr><td>Volume source vs staging</td><td class="n">0</td><td>= 0</td><td class="vert">OK</td><td>4 390 266 / 4 390 266</td></tr>
 <tr><td>Complétude de la cible</td><td class="n">100 %</td><td>≥ 99,9 %</td><td class="vert">OK</td><td>4 416 000 / 4 416 000 demi-heures attendues</td></tr>
@@ -349,9 +447,9 @@ du compteur (&lt; 10 × P95) : statistiquement indiscernables, et sans impact si
 pendant une coupure ne sont pas interpolés : ce sont des mesures valides (tension nulle).</p>
 
 <!-- ===================================================================== 7 -->
-<h1 class="saut">7. Partie D - Informatique décisionnelle</h1>
+<h1>7. Partie D - Informatique décisionnelle</h1>
 <h2>7.1 Recueil des besoins décisionnels</h2>
-<table>
+<table data-t="Besoins décisionnels par décideur">
 <tr><th>Décideur</th><th>Niveau</th><th>Décisions à éclairer</th><th>Questions associées</th><th>Indicateurs</th></tr>
 <tr><td>Directeur général</td><td>Stratégique</td><td>Investissements réseau, politique tarifaire, objectifs annuels</td><td>La demande progresse-t-elle ? Où se crée la valeur ? Quels objectifs sont menacés ?</td><td>Conso, N/N-1, CA, SAIDI, SAIFI, taux de suspects</td></tr>
 <tr><td>Directeur commercial</td><td>Tactique</td><td>Offres par segment, campagnes heures creuses</td><td>Quel segment consomme quand ? Lequel peut basculer en heures creuses ?</td><td>Part HC, profil de charge, facteur de pointe par segment</td></tr>
@@ -365,7 +463,7 @@ et la vue <code>mart.v_kpi_tableau</code> calcule le statut. Pour un indicateur 
 l'objectif, orange jusqu'au seuil, rouge en dessous (inversement pour un indicateur « à la baisse »). Source commune :
 <code>mart.mv_conso_jour_client</code>, <code>dw.fait_incidents</code>, <code>dw.fait_facturation_mensuelle</code>,
 <code>mart.mv_suspects_hebdo</code>.</p>
-<table>
+<table data-t="Fiches KPI : définition, objectif, seuils et valeur 2025">
 <tr><th>KPI</th><th>Définition et formule</th><th>Fréq.</th><th class="n">Objectif</th><th>Vert / orange / rouge</th><th class="n">2025</th><th>Statut</th></tr>
 <tr><td>Consommation totale</td><td>SUM(kwh) / 1000 (MWh)</td><td>Mois</td><td class="n">6 000</td><td>≥ 6 000 / ≥ 5 800 / &lt; 5 800</td><td class="n">6 115,1</td><td class="vert">Vert</td></tr>
 <tr><td>Variation N / N-1</td><td>(Conso N − Conso N-1) / Conso N-1 ; N-1 = facturation 2024 même mois</td><td>Mois</td><td class="n">+4 %</td><td>≥ 4 / ≥ 2 / &lt; 2</td><td class="n">+3,04 %</td><td class="orange">Orange</td></tr>
@@ -373,18 +471,57 @@ l'objectif, orange jusqu'au seuil, rouge en dessous (inversement pour un indicat
 <tr><td>Part heures creuses</td><td>kWh HC (22 h-6 h) / kWh total</td><td>Mois</td><td class="n">25 %</td><td>≥ 25 / ≥ 20 / &lt; 20</td><td class="n">20,6 %</td><td class="orange">Orange</td></tr>
 <tr><td>SAIDI</td><td>Σ(durée × clients impactés) / nb clients (min/client/an)</td><td>Mois</td><td class="n">≤ 600</td><td>≤ 600 / ≤ 800 / &gt; 800</td><td class="n">885,8</td><td class="rouge">Rouge</td></tr>
 <tr><td>SAIFI</td><td>Σ clients impactés / nb clients</td><td>Mois</td><td class="n">≤ 8</td><td>≤ 8 / ≤ 12 / &gt; 12</td><td class="n">12,27</td><td class="rouge">Rouge</td></tr>
-<tr><td>Taux de compteurs suspects</td><td>Compteurs en anomalie non expliquée ou en panne / compteurs actifs</td><td>Semaine</td><td class="n">≤ 2 %</td><td>≤ 2 / ≤ 4 / &gt; 4</td><td class="n">5,2 %</td><td class="rouge">Rouge</td></tr>
+<tr><td>Taux de compteurs suspects</td><td>(Fraudes probables + pannes déclarées) / compteurs actifs : en 2025, (20 + 6) / 500</td><td>Semaine</td><td class="n">≤ 2 %</td><td>≤ 2 / ≤ 4 / &gt; 4</td><td class="n">5,2 %</td><td class="rouge">Rouge</td></tr>
 <tr><td>Chiffre d'affaires estimé</td><td>Σ kwh × prix_kwh (HP ou HC, tarif valide à la date)</td><td>Mois</td><td class="n">680 M</td><td>≥ 680 / ≥ 650 / &lt; 650</td><td class="n">690,1 M FCFA</td><td class="vert">Vert</td></tr>
 </table>
 <p class="petit">* Le facteur de pointe global est « vert » pour une mauvaise raison : il est masqué par le mix de clientèle (voir 7.4, Q2).
-Les cibles sont des hypothèses de gestion (budget 2025) ; les responsables sont indiqués dans la table des objectifs.</p>
+Les cibles sont des hypothèses de gestion (budget 2025).</p>
+<p><b>Compteurs suspects : 26 en anomalie, 20 à contrôler.</b> Le KPI compte les 26 compteurs en anomalie (20 fraudes probables
+et 6 pannes déclarées), soit 5,2 % des 500 compteurs. La liste de contrôle terrain de la vue opérationnelle ne retient que les
+<b>20 fraudes probables</b> : une panne est déjà connue du service technique.</p>
+<table data-t="Fiches KPI (suite) : source, fréquence, cibles et responsable">
+<tr><th>KPI</th><th>Source des données</th><th>Fréquence</th><th class="n">Cible mensuelle</th><th class="n">Cible annuelle</th><th>Orange / rouge</th><th>Responsable</th></tr>
+<tr><td>Consommation totale</td><td><code>mv_conso_jour_client</code></td><td>Mensuelle</td><td class="n">500 MWh</td><td class="n">6 000 MWh</td><td>5 800 à 6 000 / &lt; 5 800</td><td>Direction commerciale</td></tr>
+<tr><td>Variation N / N-1</td><td><code>mv_conso_mensuelle_zone</code>, <code>fait_facturation_mensuelle</code></td><td>Mensuelle</td><td class="n">+4 %</td><td class="n">+4 %</td><td>2 à 4 % / &lt; 2 %</td><td>Direction générale</td></tr>
+<tr><td>Facteur de pointe</td><td><code>mv_conso_jour_client</code></td><td>Mensuelle</td><td class="n">≤ 1,10</td><td class="n">≤ 1,10</td><td>1,10 à 1,25 / &gt; 1,25</td><td>Direction technique</td></tr>
+<tr><td>Part heures creuses</td><td><code>mv_conso_jour_client</code></td><td>Mensuelle</td><td class="n">25 %</td><td class="n">25 %</td><td>20 à 25 % / &lt; 20 %</td><td>Direction commerciale</td></tr>
+<tr><td>SAIDI</td><td><code>fait_incidents</code>, <code>dim_client</code></td><td>Mensuelle</td><td class="n">≤ 50 min</td><td class="n">≤ 600 min</td><td>600 à 800 / &gt; 800</td><td>Direction technique</td></tr>
+<tr><td>SAIFI</td><td><code>fait_incidents</code>, <code>dim_client</code></td><td>Mensuelle</td><td class="n">≤ 0,67</td><td class="n">≤ 8</td><td>8 à 12 / &gt; 12</td><td>Direction technique</td></tr>
+<tr><td>Taux de compteurs suspects</td><td><code>mv_suspects_hebdo</code></td><td>Hebdomadaire</td><td class="n">≤ 2 %</td><td class="n">≤ 2 %</td><td>2 à 4 % / &gt; 4 %</td><td>Contrôle des pertes</td></tr>
+<tr><td>Chiffre d'affaires estimé</td><td><code>mv_conso_jour_client</code> (montant)</td><td>Mensuelle</td><td class="n">56,7 M FCFA</td><td class="n">680 M FCFA</td><td>650 à 680 / &lt; 650</td><td>Direction financière</td></tr>
+</table>
+<p class="petit">Cible mensuelle = cible annuelle ÷ 12 pour les indicateurs cumulés (consommation, SAIDI, SAIFI, chiffre d'affaires) ;
+elle est identique à la cible annuelle pour les taux et les ratios. Objectifs et seuils sont stockés dans <code>mart.kpi_objectifs</code>.</p>
 
-<h2>7.3 Modèle sémantique (équivalent du modèle Power BI)</h2>
-<p>Faute de Power BI Desktop sous Linux, le modèle sémantique est porté par le schéma <code>mart</code> : relations 1-*
-matérialisées par les clés étrangères de l'entrepôt (lues par Metabase), Dim_Date comme table de dates (clé AAAAMMJJ et
-attributs calendaires), hiérarchies <b>Région → Zone</b> (dim_region → dim_zone) et <b>Année → Trimestre → Mois → Jour</b>
-(colonnes de dim_date, utilisées en exploration). Les mesures DAX demandées sont transposées en SQL :</p>
-<table>
+<h2>7.3 Modèle sémantique : Power BI et Metabase</h2>
+<p>Le sujet demande un modèle Power BI avec relations, hiérarchies et mesures DAX. Nous l'avons défini une fois, à partir des
+mêmes tables que celles lues par Metabase (schémas <code>dw</code> et <code>mart</code>), et décrit dans
+<code>powerbi/MODELE_POWERBI.md</code> : connexion PostgreSQL, tables à importer, relations, hiérarchies, table de dates et
+mesures. Ce fichier permet de reconstruire le .pbix sous Windows à partir de la sauvegarde <code>smartgrid_dw.dump</code>
+(<code>pg_dump -Fc</code> des schémas <code>dw</code> et <code>mart</code>). Les trois tableaux de bord livrés sont ceux de Metabase
+(export JSON dans <code>metabase/export/</code>), qui lit directement les mêmes vues.</p>
+<table data-t="Modèle Power BI : relations entre les tables">
+<tr><th>Table</th><th>Dimension liée</th><th>Cardinalité</th><th>Clé de jointure</th></tr>
+<tr><td><code>fait_consommation</code></td><td><code>dim_client</code></td><td>plusieurs vers un</td><td><code>id_client_sk</code></td></tr>
+<tr><td><code>fait_consommation</code></td><td><code>dim_date</code></td><td>plusieurs vers un</td><td><code>id_date</code></td></tr>
+<tr><td><code>fait_consommation</code></td><td><code>dim_meteo</code></td><td>plusieurs vers un</td><td><code>id_meteo</code></td></tr>
+<tr><td><code>fait_consommation</code></td><td><code>dim_temps</code></td><td>plusieurs vers un</td><td><code>id_temps</code></td></tr>
+<tr><td><code>fait_consommation</code></td><td><code>dim_compteur</code></td><td>plusieurs vers un</td><td><code>sk_compteur</code></td></tr>
+<tr><td><code>fait_consommation</code></td><td><code>dim_tarif</code></td><td>plusieurs vers un</td><td><code>sk_tarif</code></td></tr>
+<tr><td><code>fait_facturation_mensuelle</code></td><td><code>dim_client</code></td><td>plusieurs vers un</td><td><code>id_client_sk</code></td></tr>
+<tr><td><code>fait_facturation_mensuelle</code></td><td><code>dim_date</code></td><td>plusieurs vers un</td><td><code>id_date</code></td></tr>
+<tr><td><code>fait_incidents</code></td><td><code>dim_date</code></td><td>plusieurs vers un</td><td><code>id_date</code></td></tr>
+<tr><td><code>fait_incidents</code></td><td><code>dim_meteo</code></td><td>plusieurs vers un</td><td><code>id_meteo</code></td></tr>
+<tr><td><code>fait_incidents</code></td><td><code>dim_temps</code></td><td>plusieurs vers un</td><td><code>id_temps</code></td></tr>
+<tr><td><code>fait_incidents</code></td><td><code>dim_zone</code></td><td>plusieurs vers un</td><td><code>id_zone</code></td></tr>
+<tr><td><code>dim_client</code></td><td><code>dim_type_client</code></td><td>plusieurs vers un</td><td><code>id_type_client</code></td></tr>
+<tr><td><code>dim_client</code></td><td><code>dim_zone</code></td><td>plusieurs vers un</td><td><code>id_zone</code></td></tr>
+<tr><td><code>dim_zone</code></td><td><code>dim_region</code></td><td>plusieurs vers un</td><td><code>id_region</code></td></tr>
+</table>
+<p><b>Hiérarchies</b> : Calendrier (Année → Trimestre → Mois → Jour, colonnes de <code>dim_date</code>), Géographie
+(Région → Commune → Zone) et Clientèle (Segment → Client). <code>dim_date</code> sert de table de dates. Les cinq mesures DAX demandées
+et leur équivalent SQL, utilisé par Metabase, sont les suivantes :</p>
+<table data-t="Mesures DAX et équivalents SQL">
 <tr><th>Mesure DAX du sujet</th><th>Équivalent SQL (vues <code>mart</code>)</th></tr>
 <tr><td><code>Conso MWh = DIVIDE(SUM(kwh), 1000)</code></td><td><code>round(sum(kwh) / 1000, 2)</code> dans v_kpi_mensuel / v_kpi_annuel</td></tr>
 <tr><td><code>Conso N-1 = CALCULATE([Conso MWh], SAMEPERIODLASTYEAR(Dim_Date[date]))</code></td><td>jointure <code>n1.annee = c.annee - 1 AND n1.mois = c.mois</code> sur la facturation 2024</td></tr>
@@ -402,7 +539,7 @@ après chaque chargement, dans l'ordre de leurs dépendances.</p>
 <p><code>GROUP BY ROLLUP (région, zone, mois)</code> produit 330 lignes : 300 de détail, 25 sous-totaux par zone,
 4 par région et le total général (6 115,06 MWh, 690,12 M FCFA). <code>GROUPING()</code> étiquette les niveaux.</p>
 <h3>Q2 - CUBE : segment × tranche horaire, où et quand se situe la pointe ?</h3>
-<table>
+<table data-t="Consommation par segment et tranche horaire (Q2, CUBE)">
 <tr><th>Segment</th><th class="n">Nuit</th><th class="n">Matin</th><th class="n">Après-midi</th><th class="n">Pointe soir</th><th class="n">Soirée</th><th class="n">Total MWh</th><th class="n">Part du total</th></tr>
 <tr><td>Industrie</td><td class="n">20,4 %</td><td class="n">27,8 %</td><td class="n">28,6 %</td><td class="n">16,2 %</td><td class="n">7,0 %</td><td class="n">3 049,9</td><td class="n">49,9 %</td></tr>
 <tr><td>Administration</td><td class="n">9,9 %</td><td class="n">35,4 %</td><td class="n">43,3 %</td><td class="n">8,2 %</td><td class="n">3,2 %</td><td class="n">1 220,1</td><td class="n">20,0 %</td></tr>
@@ -414,7 +551,7 @@ après chaque chargement, dans l'ordre de leurs dépendances.</p>
 et les commerces. Mais les <b>ménages concentrent 32,6 % de leur consommation sur les 4 heures de 18 h à 22 h</b> (facteur
 de pointe 1,96) : ce sont eux qui créent la pointe du soir, qui se superpose à une charge industrielle encore élevée.</p>
 <h3>Q3 - CORR : température et consommation</h3>
-<table>
+<table data-t="Corrélation température - consommation (Q3, CORR)">
 <tr><th>Segment</th><th class="n">Corrélation au pas de 30 min</th><th class="n">Corrélation journalière</th><th class="n">kWh / °C / client / jour</th><th class="n">R²</th></tr>
 <tr><td>Ménage</td><td class="n">0,215</td><td class="n"><b>0,736</b></td><td class="n">0,29</td><td class="n">0,54</td></tr>
 <tr><td>Commerce</td><td class="n">0,519</td><td class="n">0,514</td><td class="n">1,85</td><td class="n">0,26</td></tr>
@@ -426,21 +563,48 @@ la brouille (la chaleur culmine à 14 h, la consommation des ménages à 20 h). 
 <b>0,74</b>, et même <b>0,83 à 0,96</b> par région en jours ouvrés. Chaque degré supplémentaire coûte 0,29 kWh par ménage et
 par jour. L'industrie est insensible à la météo.</p>
 <h3>Q4 - RANK() OVER (PARTITION BY région) : zones les plus touchées</h3>
-<table>
-<tr><th>Région</th><th>Rang 1</th><th>Rang 2</th><th>Rang 3</th><th>Zone au plus fort impact (minutes × clients)</th></tr>
-<tr><td>Ouémé</td><td>Djassin (41)</td><td>Ouando (19)</td><td>Houinmè (15)</td><td>Djassin : 2<sup>e</sup> rang national</td></tr>
-<tr><td>Atlantique</td><td>Togba (32)</td><td>Akassato (31)</td><td>Godomey (17)</td><td>Godomey : 4<sup>e</sup> (coupures longues, 94 min en moyenne)</td></tr>
-<tr><td>Littoral</td><td>Zogbo (30)</td><td>Akpakpa (26)</td><td>Agla (22)</td><td><b>Akpakpa : 1<sup>er</sup> rang national</b> (39 564 minutes-clients)</td></tr>
-<tr><td>Borgou</td><td>Ladjifarani (27)</td><td>Banikanni (25)</td><td>Titirou (15)</td><td>Ladjifarani : 9<sup>e</sup></td></tr>
+<p>Pour chaque région, la requête classe les zones par nombre de coupures et garde les cinq premières (<code>WHERE rang &lt;= 5</code>).
+Les deux dernières colonnes comparent ce classement aux deux autres façons de mesurer l'impact : les minutes-clients perdues
+(durée × clients privés de courant) et le SAIDI de la zone (minutes perdues par client de la zone).</p>
+<table data-t="Cinq zones les plus touchées par région (Q4, RANK)">
+<tr><th>Région</th><th class="n">Rang (coupures)</th><th>Zone</th><th class="n">Coupures</th><th class="n">Durée moy. (min)</th><th class="n">Minutes-clients</th><th class="n">Rang national minutes-clients</th><th class="n">Rang national SAIDI</th></tr>
+<tr><td>Atlantique</td><td class="n">1</td><td>Togba</td><td class="n">32</td><td class="n">59</td><td class="n">26 151</td><td class="n">6</td><td class="n"><b>5</b></td></tr>
+<tr><td>Atlantique</td><td class="n">2</td><td>Akassato</td><td class="n">31</td><td class="n">67</td><td class="n">27 301</td><td class="n">5</td><td class="n"><b>2</b></td></tr>
+<tr><td>Atlantique</td><td class="n">3</td><td>Godomey</td><td class="n">17</td><td class="n">94</td><td class="n">29 893</td><td class="n">4</td><td class="n">9</td></tr>
+<tr><td>Atlantique</td><td class="n">4</td><td>Cocotomey</td><td class="n">16</td><td class="n">56</td><td class="n">7 788</td><td class="n">20</td><td class="n">17</td></tr>
+<tr><td>Atlantique</td><td class="n">4</td><td>Zopah (Calavi-Centre)</td><td class="n">16</td><td class="n">68</td><td class="n">13 641</td><td class="n">16</td><td class="n">14</td></tr>
+<tr><td>Borgou</td><td class="n">1</td><td>Ladjifarani</td><td class="n">27</td><td class="n">78</td><td class="n">24 207</td><td class="n">9</td><td class="n"><b>4</b></td></tr>
+<tr><td>Borgou</td><td class="n">2</td><td>Banikanni</td><td class="n">25</td><td class="n">60</td><td class="n">17 772</td><td class="n">10</td><td class="n">11</td></tr>
+<tr><td>Borgou</td><td class="n">3</td><td>Titirou</td><td class="n">15</td><td class="n">70</td><td class="n">17 000</td><td class="n">12</td><td class="n">16</td></tr>
+<tr><td>Borgou</td><td class="n">4</td><td>Zongo</td><td class="n">12</td><td class="n">59</td><td class="n">8 697</td><td class="n">19</td><td class="n">20</td></tr>
+<tr><td>Borgou</td><td class="n">5</td><td>Albarika</td><td class="n">9</td><td class="n">68</td><td class="n">7 573</td><td class="n">21</td><td class="n">21</td></tr>
+<tr><td>Littoral</td><td class="n">1</td><td>Zogbo</td><td class="n">30</td><td class="n">56</td><td class="n">24 385</td><td class="n">8</td><td class="n">6</td></tr>
+<tr><td>Littoral</td><td class="n">2</td><td>Akpakpa</td><td class="n">26</td><td class="n">69</td><td class="n">39 564</td><td class="n">1</td><td class="n"><b>3</b></td></tr>
+<tr><td>Littoral</td><td class="n">3</td><td>Agla</td><td class="n">22</td><td class="n">87</td><td class="n">32 679</td><td class="n">3</td><td class="n">7</td></tr>
+<tr><td>Littoral</td><td class="n">4</td><td>Fidjrossè</td><td class="n">21</td><td class="n">68</td><td class="n">13 908</td><td class="n">15</td><td class="n">13</td></tr>
+<tr><td>Littoral</td><td class="n">5</td><td>Gbégamey</td><td class="n">15</td><td class="n">56</td><td class="n">16 258</td><td class="n">13</td><td class="n">18</td></tr>
+<tr><td>Ouémé</td><td class="n">1</td><td>Djassin</td><td class="n">41</td><td class="n">75</td><td class="n">35 896</td><td class="n">2</td><td class="n"><b>1</b></td></tr>
+<tr><td>Ouémé</td><td class="n">2</td><td>Ouando</td><td class="n">19</td><td class="n">81</td><td class="n">15 382</td><td class="n">14</td><td class="n">10</td></tr>
+<tr><td>Ouémé</td><td class="n">3</td><td>Houinmè</td><td class="n">15</td><td class="n">120</td><td class="n">26 054</td><td class="n">7</td><td class="n">8</td></tr>
+<tr><td>Ouémé</td><td class="n">4</td><td>Tokpota</td><td class="n">12</td><td class="n">98</td><td class="n">12 916</td><td class="n">17</td><td class="n">15</td></tr>
+<tr><td>Ouémé</td><td class="n">5</td><td>Attakè</td><td class="n">6</td><td class="n">47</td><td class="n">2 584</td><td class="n">25</td><td class="n">25</td></tr>
 </table>
-<p>Le nombre de coupures et leur impact ne classent pas les zones de la même façon : il faut piloter par les
-minutes-clients perdues, d'où le choix du SAIDI comme indicateur de priorisation.</p>
+<p><b>Égalité au rang 4 en Atlantique.</b> Cocotomey et Zopah (Calavi-Centre) ont toutes deux 16 coupures. <code>RANK()</code> leur donne
+le même rang (4) et saute le suivant ; <code>DENSE_RANK()</code> n'aurait pas sauté de rang, et <code>ROW_NUMBER()</code> aurait départagé
+les deux zones au hasard. C'est pourquoi la région Atlantique affiche cinq lignes et non quatre.</p>
+<p><b>Un seul critère de priorisation : le SAIDI de la zone.</b> Les trois classements ne désignent pas les mêmes zones : Djassin a le
+plus de coupures (41), Akpakpa le plus de minutes-clients perdues (39 564), Djassin le SAIDI le plus élevé (2 112 min par client).
+Nous retenons le <b>SAIDI de zone</b>, car c'est l'indicateur suivi par la direction (fiche KPI) et qu'il ramène le temps perdu au
+nombre de clients : une zone de 17 clients (Djassin) doit être traitée avant une zone de 27 clients (Godomey) qui a perdu un peu
+plus de minutes au total. Les cinq zones prioritaires de la recommandation 2 sont donc, dans l'ordre : Djassin, Akassato, Akpakpa,
+Ladjifarani et Togba (SAIDI de 1 308 à 2 112 min, contre 886 en moyenne). Godomey, 4<sup>e</sup> en minutes-clients mais 9<sup>e</sup> en SAIDI,
+vient juste après.</p>
 <h3>Q5 - AVG() OVER (ROWS BETWEEN 4 PRECEDING AND 1 PRECEDING) : anomalies</h3>
 <p>Nous avons complété le squelette du sujet : semaines complètes uniquement (la première et la dernière semaine de l'année
 sont partielles et produiraient de fausses chutes), au moins deux semaines d'historique, agrégation par compteur et non par
 version SCD2, et qualification par le statut du compteur sur la semaine. La requête renvoie 71 semaines en alerte,
-portées par 34 compteurs, ensuite classés :</p>
-<table>
+portées par 34 compteurs, ensuite classés (les 26 compteurs « fraude probable » ou « panne » forment les suspects du KPI ; les 20 fraudes probables sont ceux à contrôler) :</p>
+<table data-t="Compteurs signalés par la requête d'anomalies (Q5)">
 <tr><th>Catégorie</th><th class="n">Compteurs</th><th>Interprétation</th></tr>
 <tr><td>Fraude probable / anomalie non expliquée</td><td class="n">20</td><td>Chute sans changement de statut : contrôle terrain prioritaire</td></tr>
 <tr><td>Panne compteur déclarée</td><td class="n">6</td><td>Index figé, déjà connu du service technique</td></tr>
@@ -452,7 +616,7 @@ suspensions sur dix sont reconnues et correctement écartées (les autres, trop 
 Sans le statut SCD2, suspensions et pannes seraient confondues avec des fraudes : 34 compteurs signalés pour 20 fraudes réelles (précision de 59 %).</div>
 
 <h2>7.5 Mesure des gains de performance (EXPLAIN ANALYZE)</h2>
-<table>
+<table data-t="Temps d'exécution mesurés (EXPLAIN ANALYZE)">
 <tr><th>Requête</th><th>Plan observé</th><th class="n">Temps d'exécution</th></tr>
 <tr><td>Q1 ROLLUP sur le fait (8,76 M lignes, 4 jointures du flocon)</td><td>Parallel Seq Scan des 13 partitions, hash joins, agrégation</td><td class="n">19 424 ms</td></tr>
 <tr><td>Q1 ROLLUP sur <code>mv_conso_mensuelle_zone</code> (912 lignes)</td><td>Seq Scan de la vue matérialisée</td><td class="n"><b>2,4 ms</b></td></tr>
@@ -464,7 +628,7 @@ chargement (environ 1 min 30 pour les six vues) et d'une fraîcheur limitée à 
 classique entre fraîcheur et performance, parfaitement adapté à un pilotage quotidien.</p>
 
 <!-- ===================================================================== 8 -->
-<h1 class="saut">8. Tableaux de bord</h1>
+<h1>8. Tableaux de bord</h1>
 <p>Les trois tableaux de bord sont construits par script (<code>metabase/setup_metabase.py</code>) via l'API de Metabase ;
 le script est rejouable et exporte les définitions en JSON (<code>metabase/export/</code>). Règles respectées : 5 à 7
 visuels par page, KPI en haut à gauche, filtres cohérents entre pages (Région, Segment ; Zone et Compteur pour la vue
@@ -492,15 +656,15 @@ regroupent 21 % des clients, concentrent 35 % des minutes-clients perdues. 31 % 
 pointe du soir, qui ne représente que 17 % de la journée : le réseau souffre de surcharges.</li>
 <li><b>La pointe du soir est résidentielle et les pertes sont ciblables.</b> Les ménages consomment 32,6 % de leur énergie
 entre 18 h et 22 h et leur demande augmente de 0,29 kWh par °C et par jour ; les commerces ne consomment que 10,2 % en
-heures creuses. 20 compteurs présentent une chute de plus de 70 % sans explication (5,2 % de suspects avec les pannes),
-représentant environ 41,5 MWh non facturés, soit 5,2 M FCFA depuis leur détection.</li>
+heures creuses. 20 compteurs présentent une chute de plus de 70 % sans explication (26 suspects avec les 6 pannes, soit 5,2 %),
+représentant environ 41,5 MWh non facturés, soit 5,2 M FCFA entre le début de chaque fraude et la fin de 2025 (en moyenne six mois d'exposition).</li>
 </ol>
 <h2>Trois recommandations concrètes</h2>
-<table>
+<table data-t="Recommandations chiffrées">
 <tr><th>Recommandation</th><th>Justification chiffrée</th><th>Gain attendu / indicateur de suivi</th></tr>
 <tr><td><b>1. Tarif incitatif heures creuses pour les commerces</b> (froid, recharge, préparation la nuit)</td><td>10,2 % de leur consommation en HC contre 20,6 % en moyenne ; 614 MWh consommés l'après-midi et en pointe</td><td>Déplacer 5 points vers les HC = 52 MWh retirés des heures chargées ; suivi : Part HC (objectif 25 %)</td></tr>
-<tr><td><b>2. Programme de maintenance préventive dans les 5 zones au SAIDI le plus élevé</b> (lignes MT, transformateurs)</td><td>35 % des minutes-clients sur 21 % des clients ; causes dominantes : défaut ligne MT (25 %), intempéries (21 %), surcharge (18 %)</td><td>Réduire de moitié leurs coupures ramène le SAIDI de 886 à environ 733 min (−17 %) ; suivi : SAIDI, SAIFI par zone</td></tr>
-<tr><td><b>3. Campagne de contrôle des 20 compteurs suspects</b>, en tournées par zone (Godomey, Ouando, Tokpota…)</td><td>Détection validée à 100 % de précision ; chute de 78 à 92 % ; 41,5 MWh et 5,2 M FCFA déjà perdus</td><td>Récupération de 5 à 6 M FCFA par an et effet dissuasif ; suivi : taux de suspects (objectif ≤ 2 %)</td></tr>
+<tr><td><b>2. Programme de maintenance préventive dans les 5 zones au SAIDI le plus élevé</b> (réseau moyenne tension, transformateurs)</td><td>35 % des minutes-clients sur 21 % des clients ; SAIDI de 1 308 à 2 112 min dans ces zones contre 886 en moyenne ; 31 % des coupures en pointe du soir</td><td>Réduire de moitié leurs coupures ramène le SAIDI de 886 à environ 733 min (−17 %) ; suivi : SAIDI, SAIFI par zone</td></tr>
+<tr><td><b>3. Campagne de contrôle des 20 compteurs suspects</b>, en tournées par zone (Godomey, Ouando, Tokpota…)</td><td>Détection validée à 100 % de précision ; chute de 78 à 92 % ; 41,5 MWh et 5,2 M FCFA perdus en 2025, en moyenne sur six mois d'exposition</td><td>Récupération d'environ 10 à 11 M FCFA par an (85 MWh : 5,2 M FCFA pour six mois, doublés sur douze) et effet dissuasif ; suivi : taux de suspects (objectif ≤ 2 %)</td></tr>
 </table>
 
 <!-- ===================================================================== 10 -->
@@ -520,12 +684,18 @@ intelligents : méthodes de mesure différentes, comparabilité imparfaite.</li>
 mensuels, moins pour l'analyse fine d'une demi-heure. Le seuil de pic (10 × P95) laisse passer 3 % des aberrantes, celles qui restent dans la plage normale du compteur.</li>
 <li><b>SAIDI/SAIFI.</b> Calculés sur 500 clients et 14 à 29 clients par zone : dénominateurs faibles, indicateurs
 volatils par zone ; pas d'exclusion des coupures brèves (&lt; 3 min) ni des jours d'événements majeurs (norme IEEE 1366).</li>
+<li><b>Causes de coupure simulées.</b> Dans le générateur, la cause de chaque coupure est tirée au hasard : elle n'a aucun lien avec
+la météo (12 coupures sur 455 seulement ont lieu un jour de pluie) ni avec l'état du réseau. La répartition par cause
+(défaut de ligne, intempéries, délestage...) illustre le tableau de bord mais ne permet <b>aucune conclusion</b> ; nous ne l'utilisons pas
+pour justifier les recommandations.</li>
+<li><b>Alertes Redis et éviction.</b> Avec <code>volatile-lru</code>, les alertes (qui ont un TTL) pourraient être évincées avant 24 h si la mémoire
+était saturée (voir 4.2). Le risque est nul à l'échelle du projet, à surveiller en production.</li>
 <li><b>Fraîcheur.</b> Les vues matérialisées reflètent le dernier chargement : la supervision instantanée reste du ressort
 de Redis.</li>
 </ul>
 
 <!-- ===================================================================== 11 -->
-<h1 class="saut">11. Questions de réflexion</h1>
+<h1>11. Questions de réflexion</h1>
 <h3>Pourquoi Cassandra interdit-il les jointures, alors que l'entrepôt en a besoin ?</h3>
 <p>Cassandra est une base distribuée dont les données sont réparties par hachage de la clé de partition sur tous les nœuds.
 Une jointure obligerait à rapatrier et confronter des partitions situées sur des nœuds différents (scatter-gather, échange
@@ -593,8 +763,23 @@ reprise sur erreur des écritures Cassandra, maîtrise des journaux de transacti
 naturels sont l'ingestion en flux continu (Kafka, Spark Structured Streaming), un cluster Cassandra multi-nœuds avec facteur
 de réplication 3, un modèle de détection d'anomalies et l'orchestration de l'ETL (Airflow).</p>
 
+<h1>Bibliographie et sources</h1>
+<ul class="biblio">
+<li>Kimball R., Ross M., <i>The Data Warehouse Toolkit : The Definitive Guide to Dimensional Modeling</i>, 3<sup>e</sup> éd., Wiley, 2013
+(table de faits, flocon, dimensions à évolution lente de type 2).</li>
+<li>Carpenter J., Hewitt E., <i>Cassandra : The Definitive Guide</i>, 3<sup>e</sup> éd., O'Reilly, 2020 (clés de partition, clustering, TTL, TWCS).</li>
+<li>Chebotko A., Kashlev A., Lu S., « A Big Data Modeling Methodology for Apache Cassandra », <i>IEEE International Congress on Big Data</i>, 2015
+(modélisation guidée par les requêtes).</li>
+<li>IEEE Std 1366-2012, <i>IEEE Guide for Electric Power Distribution Reliability Indices</i> (définition du SAIDI et du SAIFI).</li>
+<li>Documentation Apache Cassandra 4.1 : <i>cassandra.apache.org/doc/4.1</i>.</li>
+<li>Documentation Redis (types de données, expiration, politiques d'éviction) : <i>redis.io/docs</i>.</li>
+<li>Documentation PostgreSQL 15 (partitionnement déclaratif, vues matérialisées, fonctions de fenêtre) : <i>postgresql.org/docs/15</i>.</li>
+<li>Documentation Metabase (API, tableaux de bord, paramètres) : <i>metabase.com/docs</i>.</li>
+<li>Énoncé du projet « SmartGrid Analytics », cours de Système informatique et Big Data Analytics, IMSP, 2026.</li>
+</ul>
+
 <!-- ===================================================================== ANNEXE -->
-<h1>Annexe - Dépôt, reproduction et livrables</h1>
+<h1>Annexe A - Dépôt, reproduction et livrables</h1>
 <pre>smartgrid/
 ├── docker-compose.yml              Cassandra · Redis · PostgreSQL · Metabase (profil bi)
 ├── README.md                       installation et exécution pas à pas
@@ -610,8 +795,9 @@ de réplication 3, un modèle de détection d'anomalies et l'orchestration de l'
 ├── sql/olap/q1..q6_*.sql           requêtes OLAP et EXPLAIN ANALYZE
 ├── etl/                            config · extraction · transformation · chargement · qualite · etl_main
 ├── metabase/setup_metabase.py      construction des tableaux de bord · export/ (JSON)
+├── powerbi/MODELE_POWERBI.md       modèle Power BI : relations, hiérarchies, mesures DAX
 ├── docs/                           schémas (Graphviz)
-└── rapport/                        rapport, note de synthèse, qualite/, captures/, figures/</pre>
+└── rapport/                        rapport, note de synthèse, qualite/, captures/, figures/, build.py</pre>
 <pre>docker compose up -d cassandra redis postgres
 python data/generer_donnees.py --compteurs 500
 docker exec -i sg-cassandra cqlsh &lt; cassandra/01_schema.cql && python cassandra/charger_cassandra.py
@@ -619,12 +805,17 @@ psql -h localhost -p 5434 -U smartgrid -f sql/staging/01_staging.sql -f sql/dw/0
 python etl/etl_main.py --jusqua 2025-06-30 && python etl/etl_main.py
 psql ... -f sql/dw/03_marts.sql -f sql/dw/04_kpi_objectifs.sql
 docker compose --profile bi up -d metabase && python metabase/setup_metabase.py</pre>
-<table>
+<table data-t="Livrables et emplacements">
 <tr><th>Livrable</th><th>Emplacement</th></tr>
 <tr><td>A - Modèle Cassandra, scripts CQL et Redis, captures Q1-Q4</td><td><code>cassandra/</code>, <code>redis/</code>, <code>rapport/captures/A*</code></td></tr>
 <tr><td>B - Schéma, dictionnaire, DDL partitionné, SCD2</td><td><code>docs/modele_dw.*</code>, <code>sql/dw/01_ddl_dw.sql</code>, section 5</td></tr>
 <tr><td>C - Scripts ETL, etl_log, rapport qualité</td><td><code>etl/</code>, <code>dw.etl_log</code>, <code>rapport/qualite/</code></td></tr>
-<tr><td>D - Fiches KPI, requêtes OLAP, restitution, note de synthèse</td><td>section 7.2, <code>sql/olap/</code>, <code>metabase/export/</code>, <code>rapport/Note_de_synthese_DG.pdf</code></td></tr>
+<tr><td>D - Fiches KPI, requêtes OLAP, restitution, note de synthèse</td><td>section 7.2, <code>sql/olap/</code>, <code>metabase/export/</code>, <code>powerbi/</code>, <code>rapport/Note_de_synthese_DG.pdf</code></td></tr>
 </table>
+
+<h1 class="saut">Annexe B - Dictionnaire de données de l'entrepôt</h1>
+<p>Schéma <code>dw</code> : types, nullité, clés et description de chaque colonne. PK = clé primaire, FK = clé étrangère vers la table indiquée.
+Les partitions mensuelles de <code>fait_consommation</code> ont la même structure que la table mère.</p>
+<!--DICTIONNAIRE-->
 </body>
 </html>

@@ -15,12 +15,12 @@
         "query_average_duration": null,
         "download_perms": "none"
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 0,
-      "id": 100,
+      "id": 163,
       "parameter_mappings": [],
       "card_id": null,
-      "entity_id": "RZzyoS3P_3fbnIbUdN9dA",
+      "entity_id": "pCs1zqoW-TCs_Aq9GoPbS",
       "visualization_settings": {
         "virtual_card": {
           "name": null,
@@ -33,8 +33,8 @@
         "dashcard.background": false
       },
       "size_y": 2,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 0
     },
     {
@@ -80,13 +80,13 @@
         "name": "Consommation 2025 (MWh)",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:01.760872Z",
+        "last_used_at": "2026-12-13T22:50:06.01318Z",
         "type": "question",
         "dimensions": null,
-        "query_average_duration": 457,
+        "query_average_duration": 470,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:01.760872Z",
+        "updated_at": "2026-12-13T22:50:06.01318Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -101,13 +101,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 94,
+        "id": 148,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "scalar",
         "archived_directly": false,
-        "entity_id": "8KklqiEvXZDh-J0lDQWm8",
+        "entity_id": "Vm3PDbCAD9gS-wWawrlzd",
         "collection_preview": true,
         "visualization_settings": {
           "scalar.suffix": " MWh",
@@ -116,21 +116,21 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:01.760872Z",
+        "created_at": "2026-12-13T22:50:06.01318Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 0,
-      "id": 101,
+      "id": 164,
       "parameter_mappings": [],
-      "card_id": 94,
-      "entity_id": "k7kE_suuKhrNQqfRLKGk5",
+      "card_id": 148,
+      "entity_id": "rIX9DlH-sDX_iCDBMe9JC",
       "visualization_settings": {
         "card.title": "6 115 MWh consommés (objectif 6 000)"
       },
       "size_y": 3,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 2
     },
     {
@@ -176,13 +176,13 @@
         "name": "Variation N / N-1",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:01.82147Z",
+        "last_used_at": "2026-12-13T22:50:06.080785Z",
         "type": "question",
         "dimensions": null,
-        "query_average_duration": 509,
+        "query_average_duration": 464,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:01.82147Z",
+        "updated_at": "2026-12-13T22:50:06.080785Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -197,13 +197,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 95,
+        "id": 149,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "scalar",
         "archived_directly": false,
-        "entity_id": "3ih_CmL-wweWsroGu7lJH",
+        "entity_id": "i1-FMRoN2xNcxYJciq0OK",
         "collection_preview": true,
         "visualization_settings": {
           "scalar.suffix": " %",
@@ -213,21 +213,21 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:01.82147Z",
+        "created_at": "2026-12-13T22:50:06.080785Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 4,
-      "id": 102,
+      "id": 165,
       "parameter_mappings": [],
-      "card_id": 95,
-      "entity_id": "O_dn10kInBnpSHVbSwbMr",
+      "card_id": 149,
+      "entity_id": "nvSBtMJmTYUSPQlPyyWuk",
       "visualization_settings": {
         "card.title": "+3,0 % vs 2024 : sous l'objectif de +4 %"
       },
       "size_y": 3,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 2
     },
     {
@@ -273,13 +273,13 @@
         "name": "Chiffre d'affaires estimé",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:01.902566Z",
+        "last_used_at": "2026-12-13T22:50:06.15478Z",
         "type": "question",
         "dimensions": null,
-        "query_average_duration": 453,
+        "query_average_duration": 433,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:01.902566Z",
+        "updated_at": "2026-12-13T22:50:06.15478Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -294,13 +294,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 96,
+        "id": 150,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "scalar",
         "archived_directly": false,
-        "entity_id": "CKvVerUGXkPiWZTEBLl8g",
+        "entity_id": "9LjfirdTjg181xApCDZbI",
         "collection_preview": true,
         "visualization_settings": {
           "scalar.suffix": " M FCFA",
@@ -309,21 +309,21 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:01.902566Z",
+        "created_at": "2026-12-13T22:50:06.15478Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 8,
-      "id": 103,
+      "id": 166,
       "parameter_mappings": [],
-      "card_id": 96,
-      "entity_id": "KbJywk58Ec8sTKmU2X-KN",
+      "card_id": 150,
+      "entity_id": "agWVmECw2Bs9p0-ep5OZ2",
       "visualization_settings": {
         "card.title": "690 M FCFA de CA estimé (objectif 680)"
       },
       "size_y": 3,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 2
     },
     {
@@ -447,13 +447,13 @@
         "name": "Tableau des KPI",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:01.963999Z",
+        "last_used_at": "2026-12-13T22:50:06.230211Z",
         "type": "question",
         "dimensions": null,
-        "query_average_duration": 652,
+        "query_average_duration": 630,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:01.963999Z",
+        "updated_at": "2026-12-13T22:50:06.230211Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -468,13 +468,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 97,
+        "id": 151,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "table",
         "archived_directly": false,
-        "entity_id": "qPjFv8EQ03q9U4Sd3sr69",
+        "entity_id": "mySLkSHV1DcqsIlxp3V0m",
         "collection_preview": true,
         "visualization_settings": {
           "table.column_formatting": [
@@ -513,21 +513,21 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:01.963999Z",
+        "created_at": "2026-12-13T22:50:06.230211Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 12,
-      "id": 104,
+      "id": 167,
       "parameter_mappings": [],
-      "card_id": 97,
-      "entity_id": "LKCqj4JLMHwEBo0gmqXqG",
+      "card_id": 151,
+      "entity_id": "4pTA2nC5UBcqSPuQ5mYJA",
       "visualization_settings": {
         "card.title": "SAIDI 886 min/client et 5,2 % de compteurs suspects : priorités rouges"
       },
       "size_y": 7,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 2
     },
     {
@@ -599,13 +599,13 @@
         "name": "Évolution mensuelle N / N-1",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.027226Z",
+        "last_used_at": "2026-12-13T22:50:06.306223Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.027226Z",
+        "updated_at": "2026-12-13T22:50:06.306223Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -628,13 +628,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 98,
+        "id": 152,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "line",
         "archived_directly": false,
-        "entity_id": "FJhadzS1vOkRh5rBybEj3",
+        "entity_id": "WJmvIcVbhgp3FrH8oirXd",
         "collection_preview": true,
         "visualization_settings": {
           "graph.y_axis.title_text": "MWh",
@@ -663,16 +663,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.027226Z",
+        "created_at": "2026-12-13T22:50:06.306223Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 0,
-      "id": 105,
+      "id": 168,
       "parameter_mappings": [
         {
           "parameter_id": "p_region",
-          "card_id": 98,
+          "card_id": 152,
           "target": [
             "variable",
             [
@@ -682,14 +682,14 @@
           ]
         }
       ],
-      "card_id": 98,
-      "entity_id": "RobgvQW8iRDJxaG0ahS5q",
+      "card_id": 152,
+      "entity_id": "6jsttjvqNjIynM1A1-Ny0",
       "visualization_settings": {
         "card.title": "Chaque mois de 2025 dépasse 2024 : croissance régulière de la demande"
       },
       "size_y": 6,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 5
     },
     {
@@ -815,13 +815,13 @@
         "name": "Carte des zones",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.099333Z",
+        "last_used_at": "2026-12-13T22:50:06.384941Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.099333Z",
+        "updated_at": "2026-12-13T22:50:06.384941Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -844,13 +844,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 99,
+        "id": 153,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "map",
         "archived_directly": false,
-        "entity_id": "sfOU6sg9c1H72wtgX6V25",
+        "entity_id": "VL732uPGtcqwAb7k5d0tN",
         "collection_preview": true,
         "visualization_settings": {
           "map.type": "pin",
@@ -864,16 +864,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.099333Z",
+        "created_at": "2026-12-13T22:50:06.384941Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 12,
-      "id": 106,
+      "id": 169,
       "parameter_mappings": [
         {
           "parameter_id": "p_region",
-          "card_id": 99,
+          "card_id": 153,
           "target": [
             "variable",
             [
@@ -883,14 +883,14 @@
           ]
         }
       ],
-      "card_id": 99,
-      "entity_id": "v4yZ8ffQjqVP28X7olnpk",
+      "card_id": 153,
+      "entity_id": "c7B9U7Q6aofNjJc-4YqXw",
       "visualization_settings": {
         "card.title": "Carte des 25 zones desservies (consommation et CA par zone)"
       },
       "size_y": 8,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 9
     },
     {
@@ -962,13 +962,13 @@
         "name": "CA estimé par région et segment",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.164573Z",
+        "last_used_at": "2026-12-13T22:50:06.457858Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.164573Z",
+        "updated_at": "2026-12-13T22:50:06.457858Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -997,13 +997,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 100,
+        "id": 154,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "bar",
         "archived_directly": false,
-        "entity_id": "lWLRM6e0aSFPWes5-AV9i",
+        "entity_id": "ugKaIstx-OLeGGr8PlMRf",
         "collection_preview": true,
         "visualization_settings": {
           "graph.dimensions": [
@@ -1017,13 +1017,13 @@
               "color": "#1F77B4"
             },
             "Commerce": {
-              "color": "#F28E2B"
+              "color": "#9467BD"
             },
             "Administration": {
-              "color": "#59A14F"
+              "color": "#17BECF"
             },
             "Industrie": {
-              "color": "#9C755F"
+              "color": "#7F7F7F"
             }
           },
           "graph.metrics": [
@@ -1033,16 +1033,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.164573Z",
+        "created_at": "2026-12-13T22:50:06.457858Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:02.395848Z",
+      "updated_at": "2026-12-13T22:50:06.693614Z",
       "col": 0,
-      "id": 107,
+      "id": 170,
       "parameter_mappings": [
         {
           "parameter_id": "p_region",
-          "card_id": 100,
+          "card_id": 154,
           "target": [
             "variable",
             [
@@ -1053,7 +1053,7 @@
         },
         {
           "parameter_id": "p_segment",
-          "card_id": 100,
+          "card_id": 154,
           "target": [
             "variable",
             [
@@ -1063,14 +1063,14 @@
           ]
         }
       ],
-      "card_id": 100,
-      "entity_id": "hi_pwqJb_MukQR567xo6D",
+      "card_id": 154,
+      "entity_id": "MpNWr1V98yXXLdzX9rHqE",
       "visualization_settings": {
         "card.title": "Le Littoral génère 35 % du chiffre d'affaires"
       },
       "size_y": 6,
-      "dashboard_id": 11,
-      "created_at": "2026-12-12T21:06:02.395848Z",
+      "dashboard_id": 20,
+      "created_at": "2026-12-13T22:50:06.693614Z",
       "row": 11
     }
   ],
@@ -1079,8 +1079,8 @@
     "email": "admin@smartgrid.local",
     "first_name": "Cellule",
     "is_data_analyst": false,
-    "last_login": "2026-12-12T21:05:58.937558Z",
-    "is_qbnewb": true,
+    "last_login": "2026-12-13T22:50:04.453954Z",
+    "is_qbnewb": false,
     "is_superuser": true,
     "id": 1,
     "last_name": "Data",
@@ -1095,32 +1095,32 @@
   "enable_embedding": false,
   "collection_id": null,
   "show_in_getting_started": false,
-  "name": "1. Vue stratégique - Direction générale",
+  "name": "1. Vue stratégique : la demande progresse de 3,0 %, la qualité de service est au rouge",
   "is_remote_synced": false,
   "width": "full",
-  "public_uuid_prefix": "b3615c7e",
+  "public_uuid_prefix": "007298fe",
   "caveats": null,
   "collection_authority_level": null,
   "creator_id": 1,
   "can_restore": false,
   "moderation_reviews": [],
-  "updated_at": "2026-12-12T21:06:04.140169Z",
+  "updated_at": "2026-12-13T22:50:14.96742Z",
   "made_public_by_id": 1,
   "embedding_params": null,
   "cache_ttl": null,
   "last_used_param_values": {},
-  "id": 11,
-  "last_viewed_at": "2026-12-12T21:06:02.284212Z",
+  "id": 20,
+  "last_viewed_at": "2026-12-13T22:50:06.57013Z",
   "position": null,
   "archived_directly": false,
-  "entity_id": "Tu_HIwlvXlWW31VsUeYp3",
+  "entity_id": "7gEaPKdONOp85YQjKJG-z",
   "param_fields": {},
   "last-edit-info": {
     "id": 1,
     "email": "admin@smartgrid.local",
     "first_name": "Cellule",
     "last_name": "Data",
-    "timestamp": "2026-12-12T21:06:02.505771Z"
+    "timestamp": "2026-12-13T22:50:06.890894Z"
   },
   "collection": {
     "metabase.collections.models.collection.root/is-root?": true,
@@ -1168,8 +1168,8 @@
     }
   ],
   "auto_apply_filters": true,
-  "created_at": "2026-12-12T21:06:02.284212Z",
-  "public_uuid": "b3615c7e-289e-4c37-b1a2-a6701265975c",
+  "created_at": "2026-12-13T22:50:06.57013Z",
+  "public_uuid": "007298fe-db92-4869-a160-a17f61c677cd",
   "points_of_interest": null,
   "can_delete": false
 }

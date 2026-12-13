@@ -31,7 +31,10 @@ EXPORT = Path(__file__).resolve().parent / "export"
 SESSION = {"id": None}
 
 VERT, ORANGE, ROUGE, BLEU = "#2E9E5B", "#F2A33A", "#E05252", "#1F4E79"
-COUL_SEG = {"Ménage": "#1F77B4", "Commerce": "#F28E2B", "Administration": "#59A14F", "Industrie": "#9C755F"}
+# Une couleur fixe par segment, dans tous les tableaux de bord ; aucune ne reprend vert/orange/rouge (statuts)
+COUL_SEG = {"Ménage": "#1F77B4", "Commerce": "#9467BD", "Administration": "#17BECF", "Industrie": "#7F7F7F"}
+COUL_TRANCHE = {"Nuit": "#34495E", "Matin": "#F5CD79", "Après-midi": "#F19066",
+                "Pointe soir": "#CF6A87", "Soirée": "#786FA6"}
 
 
 # ---------------------------------------------------------------------------
@@ -158,7 +161,7 @@ def carte(db: int, nom: str, sql: str, display: str, viz: dict | None = None,
 
 def tableau_de_bord(nom: str, desc: str, params: list[dict], cases: list[dict]) -> dict:
     for d in api("GET", "/api/dashboard") or []:
-        if d["name"] == nom:
+        if d["name"][:8] == nom[:8]:          # même numéro de vue : on remplace
             api("DELETE", f"/api/dashboard/{d['id']}")
     tb = api("POST", "/api/dashboard", {"name": nom, "description": desc})
     dashcards = []
@@ -264,7 +267,7 @@ def main():
         tags=["region", "segment"])
 
     t1 = tableau_de_bord(
-        "1. Vue stratégique - Direction générale",
+        f"1. Vue stratégique : la demande progresse de {fr(v['var'], 1)} %, la qualité de service est au rouge",
         "Pilotage annuel : KPI et objectifs, tendance N/N-1, répartition géographique du chiffre d'affaires.",
         [p_region, p_segment], [
             texte(f"## SmartGrid 2025 : la demande progresse (+{fr(v['var'], 1)} %), mais "
@@ -301,7 +304,8 @@ def main():
         FROM mart.mv_profil_horaire WHERE TRUE {S}
         GROUP BY segment, tranche, ordre_tranche ORDER BY segment, ordre_tranche""", "bar",
         {"graph.dimensions": ["Segment", "Tranche"], "graph.metrics": ["MWh"],
-         "stackable.stack_type": "normalized", "graph.y_axis.title_text": "Part de la consommation"},
+         "stackable.stack_type": "normalized", "graph.y_axis.title_text": "Part de la consommation",
+         "series_settings": {t: {"color": c} for t, c in COUL_TRANCHE.items()}},
         tags=["segment"])
     meteo = carte(db, "Effet météo sur les ménages", f"""
         SELECT temperature_moy AS "Température moyenne du jour (°C)",
@@ -323,29 +327,35 @@ def main():
         {"table.column_formatting": [{"columns": ["SAIDI"], "type": "range", "colors": ["#FFFFFF", ROUGE],
                                       "min_type": None, "max_type": None}]}, tags=["region"])
     cibles = carte(db, "Segments à cibler", f"""
-        SELECT segment AS "Segment", part_hc_pct AS "Part heures creuses (%)",
-               part_pointe_soir_pct AS "Part pointe du soir (%)"
-        FROM mart.v_pointe_segment WHERE TRUE {S} ORDER BY 2""", "bar",
-        {"graph.dimensions": ["Segment"], "graph.metrics": ["Part heures creuses (%)", "Part pointe du soir (%)"],
-         "series_settings": {"Part heures creuses (%)": {"color": "#4E79A7"},
-                             "Part pointe du soir (%)": {"color": ORANGE}}}, tags=["segment"])
+        SELECT 'Part heures creuses (%)' AS "Indicateur", segment AS "Segment", part_hc_pct AS "Valeur"
+        FROM mart.v_pointe_segment WHERE TRUE {S}
+        UNION ALL
+        SELECT 'Part pointe du soir (%)', segment, part_pointe_soir_pct
+        FROM mart.v_pointe_segment WHERE TRUE {S}
+        ORDER BY 1, 2""", "bar",
+        {"graph.dimensions": ["Indicateur", "Segment"], "graph.metrics": ["Valeur"],
+         "graph.y_axis.title_text": "% de la consommation du segment",
+         "series_settings": {s_: {"color": c} for s_, c in COUL_SEG.items()}}, tags=["segment"])
     top = ", ".join(z for z, _ in v["top_saidi"][:3])
     t2 = tableau_de_bord(
-        "2. Vue tactique - Commercial et technique",
+        "2. Vue tactique : la pointe du soir est résidentielle, cinq zones concentrent les coupures",
         "Profil de charge, effet météo, qualité de service par zone et segments à cibler.",
         [p_region, p_segment], [
-            texte("## Où et quand se forme la demande, et où le réseau est-il fragile ?", 0, 0, 24, 1),
-            {"card": profil, "row": 1, "col": 0, "w": 12, "h": 6, "tags": ["segment"], "viz": {"card.title":
+            texte(f"## Les ménages font la pointe du soir ({fr(v['men_pointe'], 1)} % de leur énergie entre 18 h et 22 h) "
+                  f"et les coupures se concentrent à {v['top_saidi'][0][0]}, {v['top_saidi'][1][0]} et "
+                  f"{v['top_saidi'][2][0]} : trois leviers, offre heures creuses, maintenance et pilotage de la pointe",
+                  0, 0, 24, 2),
+            {"card": profil, "row": 2, "col": 0, "w": 12, "h": 6, "tags": ["segment"], "viz": {"card.title":
              f"Les ménages consomment {fr(v['men_fp'], 1)}× leur moyenne de 18 h à 22 h : ils font la pointe du soir"}},
-            {"card": tranches, "row": 1, "col": 12, "w": 12, "h": 6, "tags": ["segment"], "viz": {"card.title":
+            {"card": tranches, "row": 2, "col": 12, "w": 12, "h": 6, "tags": ["segment"], "viz": {"card.title":
              f"La pointe du soir représente {fr(v['men_pointe'], 1)} % de la consommation des ménages"}},
-            {"card": meteo, "row": 7, "col": 0, "w": 12, "h": 6, "tags": ["region"], "viz": {"card.title":
+            {"card": meteo, "row": 8, "col": 0, "w": 12, "h": 6, "tags": ["region"], "viz": {"card.title":
              f"+{fr(v['slope'], 2)} kWh par ménage et par °C : la chaleur pilote la demande résidentielle (r = {fr(v['corr'], 2)})"}},
-            {"card": cibles, "row": 7, "col": 12, "w": 12, "h": 6, "tags": ["segment"], "viz": {"card.title":
+            {"card": cibles, "row": 8, "col": 12, "w": 12, "h": 6, "tags": ["segment"], "viz": {"card.title":
              f"Les commerces ne consomment que {fr(v['com_hc'], 1)} % en heures creuses : cible n°1 d'une offre HC"}},
-            {"card": saidi, "row": 13, "col": 0, "w": 10, "h": 7, "tags": ["region"], "viz": {"card.title":
+            {"card": saidi, "row": 14, "col": 0, "w": 10, "h": 7, "tags": ["region"], "viz": {"card.title":
              f"{top} : les zones au SAIDI le plus élevé"}},
-            {"card": classement, "row": 13, "col": 10, "w": 14, "h": 7, "tags": ["region"], "viz": {"card.title":
+            {"card": classement, "row": 14, "col": 10, "w": 14, "h": 7, "tags": ["region"], "viz": {"card.title":
              "Classement SAIDI / SAIFI des zones : priorités de maintenance préventive"}},
         ])
 
@@ -359,7 +369,7 @@ def main():
         {}, tags=["region", "zone"])
     liste = carte(db, "Liste des compteurs suspects", f"""
         SELECT id_compteur, nom_client AS "Client", segment AS "Segment", quartier AS "Zone",
-               premiere_detection AS "1re détection", baisse_pct AS "Baisse %",
+               to_char(premiere_detection, 'DD/MM/YYYY') AS "1re détection", baisse_pct AS "Baisse %",
                nb_semaines_alerte AS "Semaines en alerte", categorie AS "Catégorie"
         FROM mart.v_compteurs_suspects
         WHERE categorie <> 'Suspension (expliquée)' {R} {Z}
@@ -407,7 +417,7 @@ def main():
             "id": "p_compteur", "source": {"type": "column", "id": "id_compteur", "name": "id_compteur"},
             "target": {"type": "parameter", "id": "p_compteur"}}}}}}}
     t3 = tableau_de_bord(
-        "3. Vue opérationnelle - Contrôle des pertes",
+        f"3. Vue opérationnelle : {v['nb_fraude']} compteurs à contrôler en priorité",
         "Ciblage des contrôles terrain : compteurs suspects, historique et courbe de charge (drill-through).",
         [p_region, p_zone, p_cpt, p_jour], [
             texte(f"## {v['nb_fraude']} compteurs à contrôler en priorité : chute de consommation > 70 % "
@@ -418,12 +428,18 @@ def main():
             {"card": liste, "row": 2, "col": 5, "w": 19, "h": 7, "tags": ["region", "zone"],
              "viz": {"card.title": "Compteurs suspects, du plus prioritaire au moins prioritaire", **clic}},
             {"card": par_zone, "row": 6, "col": 0, "w": 5, "h": 9, "tags": ["region", "zone"], "viz": {"card.title":
-             f"{v['zone_susp'][0]} : {v['zone_susp'][1]} fraudes probables chacune"}},
+             f"{v['zone_susp'][0]} : {v['zone_susp'][1]} fraudes chacune"}},
             {"card": hebdo, "row": 9, "col": 5, "w": 9, "h": 6, "tags": ["compteur"], "viz": {"card.title":
              "Historique hebdomadaire : la rupture de consommation est nette"}},
             {"card": courbe, "row": 9, "col": 14, "w": 10, "h": 6, "tags": ["compteur", "jour"], "viz": {"card.title":
              "Courbe de charge à la demi-heure : jour choisi vs 4 semaines avant"}},
         ])
+
+    # =================== Formats français ====================================
+    api("PUT", "/api/setting/site-locale", {"value": "fr"})
+    api("PUT", "/api/setting/custom-formatting", {"value": {
+        "type/Number": {"number_separators": ", "},
+        "type/Temporal": {"date_style": "DD/MM/YYYY", "date_separator": "/", "time_style": "HH:mm"}}})
 
     # =================== Partage public + export ==============================
     api("PUT", "/api/setting/enable-public-sharing", {"value": True})

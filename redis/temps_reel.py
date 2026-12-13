@@ -7,7 +7,7 @@ Rejoue chronologiquement le flux d'une journée (mesures lues dans Cassandra
 du flux temps réel des compteurs. Structures alimentées :
 
   compteur:{id}:derniere      HASH   dernière mesure (horodatage, kwh, tension, zone, segment)
-  alerte:surconso:{id}        STRING alerte JSON, durée de vie 24 h (SET ... EX 86400)
+  alerte:surconso:{id}        STRING alerte JSON, valable 24 h À PARTIR DE L'ALERTE (SET ... EXAT)
   alertes:index               SET    index des compteurs en alerte (nettoyé si TTL expiré)
   classement:conso:{jour}     ZSET   cumul kWh du jour par compteur (ZINCRBY) -> top 10
   coupures:en_cours:{zone}    STRING compteur INCR (début de coupure) / DECR (retour tension)
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time as horloge
 from datetime import date, datetime, time
 from pathlib import Path
 
@@ -88,9 +89,14 @@ def main():
             elif row.type_evenement == "RETOUR_TENSION":
                 pipe.decr(f"coupures:en_cours:{row.code_zone}")
             elif row.type_evenement == "ALERTE_SURCONSO":
+                # Échéance = heure de l'alerte + 24 h (EXAT), et non « maintenant + 24 h » :
+                # dans un rejeu, l'alerte est plus ancienne que l'instant courant ; on
+                # convertit donc l'horloge simulée en horloge réelle (instant du rejeu = maintenant).
+                age_s = (instant - t).total_seconds()
+                echeance = int(horloge.time() + TTL_ALERTE - age_s)
                 pipe.set(f"alerte:surconso:{row.id_compteur}", json.dumps({
                     "horodatage": t.strftime("%Y-%m-%d %H:%M"), "zone": row.code_zone,
-                    "detail": row.cause}, ensure_ascii=False), ex=TTL_ALERTE)
+                    "detail": row.cause}, ensure_ascii=False), exat=echeance)
                 pipe.sadd("alertes:index", row.id_compteur)
             nb_e += 1
         if len(pipe) > 5000:

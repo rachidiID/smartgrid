@@ -309,8 +309,9 @@ def generer_meteo(jours: pd.DatetimeIndex) -> pd.DataFrame:
 
 
 def generer_coupures(jours: pd.DatetimeIndex, df_cpt: pd.DataFrame, meteo: pd.DataFrame):
-    """Coupures par zone : processus de Poisson, plus fréquentes le soir et
-    les jours de pluie ; durée lognormale (médiane 50 min)."""
+    """Coupures par zone : processus de Poisson, plus fréquentes le soir ;
+    durée lognormale (médiane 50 min). La cause est tirée au hasard : elle n'est
+    liée ni à la météo ni à l'état du réseau (voir les limites du rapport)."""
     debut_annee = datetime(ANNEE, 1, 1)
     pluie_jour = (meteo.groupby(["code_region", "date"])["precipitations_mm"].sum() > 2)
     events, k = [], 0
@@ -323,7 +324,8 @@ def generer_coupures(jours: pd.DatetimeIndex, df_cpt: pd.DataFrame, meteo: pd.Da
             continue
         n_evt = rng.poisson(lam)
         for _ in range(n_evt):
-            # Les jours de pluie ont 3x plus de chances d'être tirés
+            # Tentative de biais vers les jours de pluie : effet quasi nul en pratique
+            # (12 coupures sur 455 un jour de pluie), à ne pas présenter comme une loi.
             j = rng.integers(len(jours))
             if not pluie_jour.get((code_reg, jours[j].date().isoformat()), False) and rng.random() < 0.45:
                 j = rng.integers(len(jours))

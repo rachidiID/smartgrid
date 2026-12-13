@@ -99,9 +99,11 @@ sql/dw/                     01 DDL entrepôt (flocon, partitions, SCD2, etl_log)
 sql/olap/                   Q1 ROLLUP, Q2 CUBE, Q3 CORR, Q4 RANK, Q5 fenêtre glissante, Q6 EXPLAIN ANALYZE
 etl/                        config, extraction, transformation, chargement, qualite, etl_main (orchestrateur)
 metabase/                   setup_metabase.py, export/ (JSON des tableaux de bord et questions)
+powerbi/                    MODELE_POWERBI.md : relations, hiérarchies et mesures DAX (modèle à construire sous Windows)
 docs/                       schémas Graphviz (architecture, modèle en flocon)
 rapport/                    Rapport_SmartGrid_Analytics.pdf/.docx, Note_de_synthese_DG.pdf,
-                            qualite/ (rapports ETL), captures/ (résultats), figures/
+                            qualite/ (rapports ETL), captures/ (résultats), figures/,
+                            build.py (génère les PDF et le DOCX à partir du HTML source)
 ```
 
 ## 5. Choix notables
@@ -112,9 +114,25 @@ rapport/                    Rapport_SmartGrid_Analytics.pdf/.docx, Note_de_synth
   partitionnée par mois ; SCD2 sur `dim_compteur` (statut) et `dim_tarif` (prix).
 - **ETL** : fenêtre incrémentale lue dans `etl_log`, traitement mensuel, interpolation des trous de 6 h maximum,
   détection des aberrantes, chargement idempotent (DELETE + COPY), 10 contrôles qualité.
-- **Power BI → Metabase** (Debian) : les mesures DAX sont transposées en SQL dans le schéma `mart`.
+- **Metabase et Power BI** : le développement a eu lieu sous Debian, où Power BI Desktop n'existe pas ; les tableaux de bord
+  livrés sont ceux de Metabase. Le modèle Power BI (relations, hiérarchies, mesures DAX) est décrit dans
+  `powerbi/MODELE_POWERBI.md` et se construit sous Windows à partir d'une sauvegarde de l'entrepôt.
+- **Versions figées** : les images Docker sont référencées par leur empreinte (digest) dans `docker-compose.yml`
+  et les bibliothèques Python par leur version dans `requirements.txt`.
 
-## 6. Arrêt et nettoyage
+## 6. Sauvegarde de l'entrepôt et génération du rapport
+
+```bash
+# Sauvegarde des schémas dw et mart (pour Power BI sous Windows) : restauration avec pg_restore
+docker exec sg-postgres pg_dump -U smartgrid -d smartgrid -n dw -n mart -Fc -f /tmp/smartgrid_dw.dump
+docker cp sg-postgres:/tmp/smartgrid_dw.dump .
+
+# Régénération du rapport (PDF, DOCX) et de la note de synthèse
+pip install -r rapport/requirements-rapport.txt     # + google-chrome, poppler-utils, libreoffice
+python rapport/build.py
+```
+
+## 7. Arrêt et nettoyage
 
 ```bash
 docker compose --profile bi down        # arrêt, données conservées dans les volumes

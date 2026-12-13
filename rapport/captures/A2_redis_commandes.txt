@@ -1,5 +1,6 @@
 Flux rejoué jusqu'au 21/01/2025 20:30 : 20,862 mesures, 7 événements
-Clés Redis : 508 | mémoire utilisée : 1.72M
+Clés Redis : 508 | mémoire utilisée : 1.37M
+
 
 # SmartGrid Analytics - Partie A : script de commandes Redis
 
@@ -11,7 +12,7 @@ Clés Redis : 508 | mémoire utilisée : 1.72M
 redis> DBSIZE
    508
 redis> INFO keyspace
-   db0 = {'keys': 508, 'expires': 2, 'avg_ttl': 88940484, 'subexpiry': 0}
+   db0 = {'keys': 508, 'expires': 2, 'avg_ttl': 107331118, 'subexpiry': 0}
 
 # --- 1. Dernière mesure de chaque compteur (HASH) -------------------
 
@@ -41,6 +42,10 @@ redis> SCAN 0 MATCH alerte:surconso:* COUNT 1000
    2) 1) alerte:surconso:CPT00328
 
 # Création manuelle d'une alerte de 24 h (86 400 s) : Redis l'efface seul à expiration
+
+# Ici l'alerte vient d'arriver : il lui reste donc 24 h. Pour une alerte plus ancienne (cas du rejeu
+
+# temps_reel.py), l'échéance se calcule depuis l'heure de l'alerte : SET ... EXAT <heure d'alerte + 24 h>
 redis> SET alerte:surconso:CPT00007 "{\"horodatage\": \"2025-01-21 20:30\", \"detail\": \"démo\"}" EX 86400
    True
 redis> TTL alerte:surconso:CPT00007
@@ -81,11 +86,11 @@ redis> ZSCORE classement:conso:2025-01-21 CPT00001
 
 # Le classement du jour expire automatiquement (48 h)
 redis> TTL classement:conso:2025-01-21
-   172800
+   172792
 
 # --- 4. Nombre de coupures en cours par zone (INCR / DECR) ----------
 redis> SMEMBERS coupures:zones
-   {'PAR-ZON', 'ABC-COC', 'COT-AGL', 'PNO-DJA'}
+   {'PAR-ZON', 'COT-AGL', 'PNO-DJA', 'ABC-COC'}
 redis> MGET coupures:en_cours:COT-AKP coupures:en_cours:COT-CAD coupures:en_cours:COT-FID coupures:en_cours:COT-GBE coupures:en_cours:COT-GAN coupures:en_cours:COT-ZOG coupures:en_cours:COT-AGL coupures:en_cours:COT-HVI coupures:en_cours:COT-STR coupures:en_cours:COT-VED
    1) (nil)
    2) (nil)
@@ -127,3 +132,15 @@ redis> GET coupures:en_cours:COT-GAN
    1
 redis> DECR coupures:en_cours:COT-GAN
    0
+
+# --- 6. Mémoire et éviction ---
+
+# volatile-lru n'évince que des clés munies d'un TTL : cela protège l'état des compteurs (sans TTL)
+
+# mais PAS les alertes ni le classement, qui ont un TTL. On surveille donc evicted_keys.
+redis> CONFIG GET maxmemory
+   maxmemory = 268435456
+redis> CONFIG GET maxmemory-policy
+   maxmemory-policy = volatile-lru
+redis> INFO keyspace
+   db0 = {'keys': 509, 'expires': 2, 'avg_ttl': 107331118, 'subexpiry': 0}

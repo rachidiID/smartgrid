@@ -20,6 +20,8 @@ HGET compteur:CPT00001:derniere kwh
 SMEMBERS alertes:index
 SCAN 0 MATCH alerte:surconso:* COUNT 1000
 # Création manuelle d'une alerte de 24 h (86 400 s) : Redis l'efface seul à expiration
+# Ici l'alerte vient d'arriver : il lui reste donc 24 h. Pour une alerte plus ancienne (cas du rejeu
+# temps_reel.py), l'échéance se calcule depuis l'heure de l'alerte : SET ... EXAT <heure d'alerte + 24 h>
 SET alerte:surconso:CPT00007 "{\"horodatage\": \"2025-01-21 20:30\", \"detail\": \"démo\"}" EX 86400
 TTL alerte:surconso:CPT00007
 GET alerte:surconso:CPT00007
@@ -50,3 +52,10 @@ INCR coupures:en_cours:COT-GAN
 DECR coupures:en_cours:COT-GAN
 GET coupures:en_cours:COT-GAN
 DECR coupures:en_cours:COT-GAN
+
+# --- 6. Mémoire et éviction ---
+# volatile-lru n'évince que des clés munies d'un TTL : cela protège l'état des compteurs (sans TTL)
+# mais PAS les alertes ni le classement, qui ont un TTL. On surveille donc evicted_keys.
+CONFIG GET maxmemory
+CONFIG GET maxmemory-policy
+INFO keyspace

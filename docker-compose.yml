@@ -14,7 +14,7 @@ services:
 
   # --- Couche 1 : Sources opérationnelles NoSQL ---------------------------
   cassandra:
-    image: cassandra:4.1
+    image: cassandra:4.1@sha256:bd831e795776ac75bf993529c4edd83424c29fb7ba578e44c4ffd65c57d0e2e0   # 4.1.12
     container_name: sg-cassandra
     environment:
       CASSANDRA_CLUSTER_NAME: smartgrid-cluster
@@ -38,7 +38,7 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe   # 7.4.12
     container_name: sg-redis
     command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
     ports:
@@ -56,7 +56,7 @@ services:
 
   # --- Couches 2, 3, 4 : Staging, Entrepôt, Datamarts ---------------------
   postgres:
-    image: postgres:15
+    image: postgres:15@sha256:1aac5b49cefd627f02816141ca4ad012d6cc19460dfe02a9b5168a105be3fc53   # 15.19
     container_name: sg-postgres
     environment:
       POSTGRES_USER: smartgrid
@@ -91,7 +91,7 @@ services:
 
   # --- Couche 5 : Restitution ---------------------------------------------
   metabase:
-    image: metabase/metabase:latest
+    image: metabase/metabase:v0.65.9.4@sha256:01a2ae58116243d53aec7989cc51f8d650582ea4c8a9104320f9e3ad2201a031
     container_name: sg-metabase
     depends_on:
       postgres:

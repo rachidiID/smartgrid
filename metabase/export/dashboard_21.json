@@ -15,12 +15,12 @@
         "query_average_duration": null,
         "download_perms": "none"
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 0,
-      "id": 108,
+      "id": 171,
       "parameter_mappings": [],
       "card_id": null,
-      "entity_id": "HK4NhT6qqUzsqgFdtlnS4",
+      "entity_id": "Vno2XPoydRf7DU_DKqtWn",
       "visualization_settings": {
         "virtual_card": {
           "name": null,
@@ -29,12 +29,12 @@
           "dataset_query": {},
           "archived": false
         },
-        "text": "## Où et quand se forme la demande, et où le réseau est-il fragile ?",
+        "text": "## Les ménages font la pointe du soir (32,6 % de leur énergie entre 18 h et 22 h) et les coupures se concentrent à Djassin, Akassato et Akpakpa : trois leviers, offre heures creuses, maintenance et pilotage de la pointe",
         "dashcard.background": false
       },
-      "size_y": 1,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
+      "size_y": 2,
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
       "row": 0
     },
     {
@@ -106,13 +106,13 @@
         "name": "Profil de charge par segment",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.604645Z",
+        "last_used_at": "2026-12-13T22:50:07.035539Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.604645Z",
+        "updated_at": "2026-12-13T22:50:07.035539Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -135,13 +135,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 101,
+        "id": 155,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "line",
         "archived_directly": false,
-        "entity_id": "xPOdVbUV6AtPLkTS3cOFJ",
+        "entity_id": "ppgT4TTTcQX51KbGJkAMu",
         "collection_preview": true,
         "visualization_settings": {
           "graph.dimensions": [
@@ -154,13 +154,13 @@
               "color": "#1F77B4"
             },
             "Commerce": {
-              "color": "#F28E2B"
+              "color": "#9467BD"
             },
             "Administration": {
-              "color": "#59A14F"
+              "color": "#17BECF"
             },
             "Industrie": {
-              "color": "#9C755F"
+              "color": "#7F7F7F"
             }
           },
           "graph.metrics": [
@@ -170,16 +170,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.604645Z",
+        "created_at": "2026-12-13T22:50:07.035539Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 0,
-      "id": 109,
+      "id": 172,
       "parameter_mappings": [
         {
           "parameter_id": "p_segment",
-          "card_id": 101,
+          "card_id": 155,
           "target": [
             "variable",
             [
@@ -189,15 +189,15 @@
           ]
         }
       ],
-      "card_id": 101,
-      "entity_id": "xj24rPMfy3-nBaT0QTs34",
+      "card_id": 155,
+      "entity_id": "lIPq3WMsgwKZq7RziqWSM",
       "visualization_settings": {
         "card.title": "Les ménages consomment 2,0× leur moyenne de 18 h à 22 h : ils font la pointe du soir"
       },
       "size_y": 6,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
-      "row": 1
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
+      "row": 2
     },
     {
       "size_x": 12,
@@ -268,13 +268,13 @@
         "name": "Répartition par tranche horaire",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.679439Z",
+        "last_used_at": "2026-12-13T22:50:07.1041Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.679439Z",
+        "updated_at": "2026-12-13T22:50:07.1041Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -297,13 +297,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 102,
+        "id": 156,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "bar",
         "archived_directly": false,
-        "entity_id": "Mb_0S_n5jX3k9ERlUWpIV",
+        "entity_id": "IoBgPJ33PChaztk1Yep-u",
         "collection_preview": true,
         "visualization_settings": {
           "graph.dimensions": [
@@ -312,6 +312,23 @@
           ],
           "stackable.stack_type": "normalized",
           "graph.y_axis.title_text": "Part de la consommation",
+          "series_settings": {
+            "Nuit": {
+              "color": "#34495E"
+            },
+            "Matin": {
+              "color": "#F5CD79"
+            },
+            "Après-midi": {
+              "color": "#F19066"
+            },
+            "Pointe soir": {
+              "color": "#CF6A87"
+            },
+            "Soirée": {
+              "color": "#786FA6"
+            }
+          },
           "graph.metrics": [
             "MWh"
           ]
@@ -319,16 +336,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.679439Z",
+        "created_at": "2026-12-13T22:50:07.1041Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 12,
-      "id": 110,
+      "id": 173,
       "parameter_mappings": [
         {
           "parameter_id": "p_segment",
-          "card_id": 102,
+          "card_id": 156,
           "target": [
             "variable",
             [
@@ -338,15 +355,15 @@
           ]
         }
       ],
-      "card_id": 102,
-      "entity_id": "gjDmCZmFJ7B45MC5nLVA9",
+      "card_id": 156,
+      "entity_id": "AT0T8sO2235_svA3-MRkH",
       "visualization_settings": {
         "card.title": "La pointe du soir représente 32,6 % de la consommation des ménages"
       },
       "size_y": 6,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
-      "row": 1
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
+      "row": 2
     },
     {
       "size_x": 12,
@@ -417,13 +434,13 @@
         "name": "Effet météo sur les ménages",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.751638Z",
+        "last_used_at": "2026-12-13T22:50:07.182379Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.751638Z",
+        "updated_at": "2026-12-13T22:50:07.182379Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -446,13 +463,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 103,
+        "id": 157,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "scatter",
         "archived_directly": false,
-        "entity_id": "__jq_ShI3PCMXU14A3wHr",
+        "entity_id": "e22-kaGGYLyM-m9dzDDeb",
         "collection_preview": true,
         "visualization_settings": {
           "graph.dimensions": [
@@ -466,16 +483,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.751638Z",
+        "created_at": "2026-12-13T22:50:07.182379Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 0,
-      "id": 111,
+      "id": 174,
       "parameter_mappings": [
         {
           "parameter_id": "p_region",
-          "card_id": 103,
+          "card_id": 157,
           "target": [
             "variable",
             [
@@ -485,15 +502,15 @@
           ]
         }
       ],
-      "card_id": 103,
-      "entity_id": "0dWmdIyMoLiOEhCs3gsKV",
+      "card_id": 157,
+      "entity_id": "6zT4kVizb-Ivz6SWQ86dl",
       "visualization_settings": {
         "card.title": "+0,29 kWh par ménage et par °C : la chaleur pilote la demande résidentielle (r = 0,74)"
       },
       "size_y": 6,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
-      "row": 7
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
+      "row": 8
     },
     {
       "size_x": 12,
@@ -512,6 +529,19 @@
         "table_id": null,
         "result_metadata": [
           {
+            "name": "Indicateur",
+            "database_type": "text",
+            "base_type": "type/Text",
+            "display_name": "Indicateur",
+            "field_ref": [
+              "field",
+              "Indicateur",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
             "name": "Segment",
             "database_type": "varchar",
             "base_type": "type/Text",
@@ -525,26 +555,13 @@
             ]
           },
           {
-            "name": "Part heures creuses (%)",
+            "name": "Valeur",
             "database_type": "numeric",
             "base_type": "type/Decimal",
-            "display_name": "Part heures creuses (%)",
+            "display_name": "Valeur",
             "field_ref": [
               "field",
-              "Part heures creuses (%)",
-              {
-                "base-type": "type/Decimal"
-              }
-            ]
-          },
-          {
-            "name": "Part pointe du soir (%)",
-            "database_type": "numeric",
-            "base_type": "type/Decimal",
-            "display_name": "Part pointe du soir (%)",
-            "field_ref": [
-              "field",
-              "Part pointe du soir (%)",
+              "Valeur",
               {
                 "base-type": "type/Decimal"
               }
@@ -564,13 +581,13 @@
         "name": "Segments à cibler",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.992091Z",
+        "last_used_at": "2026-12-13T22:50:07.394634Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.992091Z",
+        "updated_at": "2026-12-13T22:50:07.394634Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -586,51 +603,58 @@
                 }
               ],
               "lib/type": "mbql.stage/native",
-              "native": "SELECT segment AS \"Segment\", part_hc_pct AS \"Part heures creuses (%)\",\n               part_pointe_soir_pct AS \"Part pointe du soir (%)\"\n        FROM mart.v_pointe_segment WHERE TRUE [[AND segment = {{segment}}]] ORDER BY 2"
+              "native": "SELECT 'Part heures creuses (%)' AS \"Indicateur\", segment AS \"Segment\", part_hc_pct AS \"Valeur\"\n        FROM mart.v_pointe_segment WHERE TRUE [[AND segment = {{segment}}]]\n        UNION ALL\n        SELECT 'Part pointe du soir (%)', segment, part_pointe_soir_pct\n        FROM mart.v_pointe_segment WHERE TRUE [[AND segment = {{segment}}]]\n        ORDER BY 1, 2"
             }
           ],
           "lib/type": "mbql/query",
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 106,
+        "id": 160,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "bar",
         "archived_directly": false,
-        "entity_id": "B1_vOk5WB5ubOqhwOaav_",
+        "entity_id": "MfXPY_pJgut-puE7_B9gu",
         "collection_preview": true,
         "visualization_settings": {
           "graph.dimensions": [
+            "Indicateur",
             "Segment"
           ],
+          "graph.y_axis.title_text": "% de la consommation du segment",
           "series_settings": {
-            "Part heures creuses (%)": {
-              "color": "#4E79A7"
+            "Ménage": {
+              "color": "#1F77B4"
             },
-            "Part pointe du soir (%)": {
-              "color": "#F2A33A"
+            "Commerce": {
+              "color": "#9467BD"
+            },
+            "Administration": {
+              "color": "#17BECF"
+            },
+            "Industrie": {
+              "color": "#7F7F7F"
             }
           },
           "graph.metrics": [
-            "Part heures creuses (%)",
-            "Part pointe du soir (%)"
+            "Valeur"
           ]
         },
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.992091Z",
+        "created_at": "2026-12-13T22:50:07.394634Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 12,
-      "id": 112,
+      "id": 175,
       "parameter_mappings": [
         {
           "parameter_id": "p_segment",
-          "card_id": 106,
+          "card_id": 160,
           "target": [
             "variable",
             [
@@ -640,15 +664,15 @@
           ]
         }
       ],
-      "card_id": 106,
-      "entity_id": "ECrP3bdDuyl4cOAW0Ot9N",
+      "card_id": 160,
+      "entity_id": "VSPzgvURdEIRGXt2-g7Db",
       "visualization_settings": {
         "card.title": "Les commerces ne consomment que 10,2 % en heures creuses : cible n°1 d'une offre HC"
       },
       "size_y": 6,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
-      "row": 7
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
+      "row": 8
     },
     {
       "size_x": 10,
@@ -706,13 +730,13 @@
         "name": "SAIDI par zone",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.824105Z",
+        "last_used_at": "2026-12-13T22:50:07.252103Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.824105Z",
+        "updated_at": "2026-12-13T22:50:07.252103Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -735,13 +759,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 104,
+        "id": 158,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "row",
         "archived_directly": false,
-        "entity_id": "7ZWRu8WSOYInqHXeNH-yd",
+        "entity_id": "4BD2jVZg9oaE6z9qdX8u3",
         "collection_preview": true,
         "visualization_settings": {
           "graph.dimensions": [
@@ -759,16 +783,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.824105Z",
+        "created_at": "2026-12-13T22:50:07.252103Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 0,
-      "id": 113,
+      "id": 176,
       "parameter_mappings": [
         {
           "parameter_id": "p_region",
-          "card_id": 104,
+          "card_id": 158,
           "target": [
             "variable",
             [
@@ -778,15 +802,15 @@
           ]
         }
       ],
-      "card_id": 104,
-      "entity_id": "4y63maQqJZbRBvu_cGGX-",
+      "card_id": 158,
+      "entity_id": "xojb4TFEDMaZkwRyA_yaK",
       "visualization_settings": {
         "card.title": "Djassin, Akassato, Akpakpa : les zones au SAIDI le plus élevé"
       },
       "size_y": 7,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
-      "row": 13
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
+      "row": 14
     },
     {
       "size_x": 14,
@@ -922,13 +946,13 @@
         "name": "Classement des zones (qualité de service)",
         "public_uuid_prefix": null,
         "document_id": null,
-        "last_used_at": "2026-12-12T21:06:02.895734Z",
+        "last_used_at": "2026-12-13T22:50:07.326899Z",
         "type": "question",
         "dimensions": null,
         "query_average_duration": null,
         "creator_id": 1,
         "moderation_reviews": [],
-        "updated_at": "2026-12-12T21:06:02.895734Z",
+        "updated_at": "2026-12-13T22:50:07.326899Z",
         "made_public_by_id": null,
         "embedding_params": null,
         "cache_ttl": null,
@@ -951,13 +975,13 @@
           "database": 2
         },
         "dimension_mappings": null,
-        "id": 105,
+        "id": 159,
         "legacy_query": null,
         "parameter_mappings": [],
         "metabot_conversation_id": null,
         "display": "table",
         "archived_directly": false,
-        "entity_id": "YtoSF2Pvee6GWCZNs6_6D",
+        "entity_id": "uNdZQbztQTY2Obz_ZYzXZ",
         "collection_preview": true,
         "visualization_settings": {
           "table.column_formatting": [
@@ -978,16 +1002,16 @@
         "metabase_version": "v0.65.9.4 (1a29285)",
         "parameters": [],
         "dashboard_id": null,
-        "created_at": "2026-12-12T21:06:02.895734Z",
+        "created_at": "2026-12-13T22:50:07.326899Z",
         "public_uuid": null
       },
-      "updated_at": "2026-12-12T21:06:03.238736Z",
+      "updated_at": "2026-12-13T22:50:07.586659Z",
       "col": 10,
-      "id": 114,
+      "id": 177,
       "parameter_mappings": [
         {
           "parameter_id": "p_region",
-          "card_id": 105,
+          "card_id": 159,
           "target": [
             "variable",
             [
@@ -997,15 +1021,15 @@
           ]
         }
       ],
-      "card_id": 105,
-      "entity_id": "j5XDpT6OUIrceEx_mRCsV",
+      "card_id": 159,
+      "entity_id": "VRIybhNShqlR15R7vzCzx",
       "visualization_settings": {
         "card.title": "Classement SAIDI / SAIFI des zones : priorités de maintenance préventive"
       },
       "size_y": 7,
-      "dashboard_id": 12,
-      "created_at": "2026-12-12T21:06:03.238736Z",
-      "row": 13
+      "dashboard_id": 21,
+      "created_at": "2026-12-13T22:50:07.586659Z",
+      "row": 14
     }
   ],
   "embedding_type": null,
@@ -1013,8 +1037,8 @@
     "email": "admin@smartgrid.local",
     "first_name": "Cellule",
     "is_data_analyst": false,
-    "last_login": "2026-12-12T21:05:58.937558Z",
-    "is_qbnewb": true,
+    "last_login": "2026-12-13T22:50:04.453954Z",
+    "is_qbnewb": false,
     "is_superuser": true,
     "id": 1,
     "last_name": "Data",
@@ -1029,32 +1053,32 @@
   "enable_embedding": false,
   "collection_id": null,
   "show_in_getting_started": false,
-  "name": "2. Vue tactique - Commercial et technique",
+  "name": "2. Vue tactique : la pointe du soir est résidentielle, cinq zones concentrent les coupures",
   "is_remote_synced": false,
   "width": "full",
-  "public_uuid_prefix": "68ce239b",
+  "public_uuid_prefix": "803a274a",
   "caveats": null,
   "collection_authority_level": null,
   "creator_id": 1,
   "can_restore": false,
   "moderation_reviews": [],
-  "updated_at": "2026-12-12T21:06:04.251787Z",
+  "updated_at": "2026-12-13T22:50:15.095883Z",
   "made_public_by_id": 1,
   "embedding_params": null,
   "cache_ttl": null,
   "last_used_param_values": {},
-  "id": 12,
-  "last_viewed_at": "2026-12-12T21:06:03.095848Z",
+  "id": 21,
+  "last_viewed_at": "2026-12-13T22:50:07.492684Z",
   "position": null,
   "archived_directly": false,
-  "entity_id": "0ofadfRhuonF2boRyWPI5",
+  "entity_id": "BsEZ68yWdLYb9v-7w0955",
   "param_fields": {},
   "last-edit-info": {
     "id": 1,
     "email": "admin@smartgrid.local",
     "first_name": "Cellule",
     "last_name": "Data",
-    "timestamp": "2026-12-12T21:06:03.359098Z"
+    "timestamp": "2026-12-13T22:50:07.721939Z"
   },
   "collection": {
     "metabase.collections.models.collection.root/is-root?": true,
@@ -1102,8 +1126,8 @@
     }
   ],
   "auto_apply_filters": true,
-  "created_at": "2026-12-12T21:06:03.095848Z",
-  "public_uuid": "68ce239b-3f12-48f3-a433-391a5f19c0b0",
+  "created_at": "2026-12-13T22:50:07.492684Z",
+  "public_uuid": "803a274a-ae19-4c66-9853-e3aa905e9744",
   "points_of_interest": null,
   "can_delete": false
 }
