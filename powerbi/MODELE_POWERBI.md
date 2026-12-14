@@ -1,7 +1,8 @@
 # Modèle Power BI - SmartGrid Analytics
 
-Ce document décrit le modèle sémantique demandé par le sujet (relations, hiérarchies, mesures DAX).
-Il se construit avec **Power BI Desktop sous Windows** à partir de la même base que Metabase.
+> Ce document est la spécification de départ. Le modèle livré (`SmartGrid_Analytics.pbix`, `SmartGrid.pbip`) passe par les
+> vues du schéma `pbi` et importe la table de faits complète : voir `generer_pbip.py`, `restaurer_entrepot.ps1` et
+> `../sql/dw/05_powerbi.sql`, qui font foi.
 
 ## 1. Récupérer les données
 

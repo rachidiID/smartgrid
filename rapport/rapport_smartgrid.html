@@ -85,7 +85,7 @@
       <div class="theme">SmartGrid Analytics : du stockage NoSQL des compteurs intelligents à l'informatique décisionnelle<br>
       <span style="font-weight:normal">Cassandra, Redis, PostgreSQL, ETL Python, Metabase</span></div></td></tr>
   <tr style="height:44mm"><td class="trait"><div class="sou">Réalisé par :</div>
-      <div class="nom">IDONIYI Adébissi Rachidi</div><div class="nom">AKLESSO Kossi Bakpessi</div>
+      <div class="nom">IDONIYI Adébissi Rachidi</div><div class="nom">BAKPESSI Aklesso Kossi</div>
       <div class="ital">IMSP-BENIN, Master 2 Data Science</div></td></tr>
   <tr style="height:34mm"><td class="trait"><div class="sou">Sous la supervision de :</div>
       <div class="nom">Mme Elvire HOUSSOU</div></td></tr>
@@ -119,7 +119,7 @@ strictement le monde opérationnel (NoSQL) du monde analytique (entrepôt relati
 <tr><td>Utiliser Redis pour le temps réel</td><td>Hash (dernière mesure), clés à TTL 24 h (alertes), Sorted Set (top 10), INCR/DECR (coupures en cours)</td></tr>
 <tr><td>Concevoir un entrepôt en flocon</td><td>3 faits, 9 dimensions, Dim_Date/Dim_Temps générées, Dim_Météo par région/date/heure</td></tr>
 <tr><td>ETL incrémental avec contrôles qualité</td><td>Modules extraction/transformation/chargement/qualité, <code>etl_log</code>, rapport qualité automatique</td></tr>
-<tr><td>Démarche décisionnelle</td><td>Besoins par décideur, 8 fiches KPI avec objectifs et seuils, 6 requêtes OLAP, 3 tableaux de bord</td></tr>
+<tr><td>Démarche décisionnelle</td><td>Besoins par décideur, 8 fiches KPI avec objectifs et seuils, 6 requêtes OLAP, 3 tableaux de bord dans Power BI et dans Metabase</td></tr>
 <tr><td>Optimiser et argumenter</td><td>Partitions mensuelles, index, 6 vues matérialisées, mesures EXPLAIN ANALYZE, comparaison NoSQL / relationnel</td></tr>
 </table>
 
@@ -132,7 +132,7 @@ strictement le monde opérationnel (NoSQL) du monde analytique (entrepôt relati
 <tr><td>2. Staging</td><td>Copie brute des données extraites, sans transformation</td><td>PostgreSQL 15, schéma <code>staging</code> (tables UNLOGGED)</td></tr>
 <tr><td>3. Entrepôt</td><td>Données historisées, nettoyées, intégrées, modèle en flocon</td><td>PostgreSQL 15, schéma <code>dw</code></td></tr>
 <tr><td>4. Datamarts / sémantique</td><td>Agrégats par domaine (Commercial, Technique, Pertes), KPI et objectifs</td><td>Schéma <code>mart</code> : 6 vues matérialisées + vues métier</td></tr>
-<tr><td>5. Restitution</td><td>Tableaux de bord stratégique, tactique, opérationnel</td><td>Metabase pour les tableaux de bord livrés ; Power BI Desktop pour le modèle sémantique (section 7.3)</td></tr>
+<tr><td>5. Restitution</td><td>Tableaux de bord stratégique, tactique, opérationnel</td><td>Power BI Desktop (modèle sémantique et rapport) ; Metabase</td></tr>
 </table>
 <h2>Environnement et contraintes</h2>
 <p>Le projet a été réalisé sur un seul poste portable. Toute l'infrastructure est conteneurisée dans un unique
@@ -155,8 +155,8 @@ pas saturer la mémoire pendant les chargements.</li>
 temporisation croissante</b>, pratique standard en production. Les journaux WAL de PostgreSQL ont été plafonnés
 (<code>max_wal_size = 256 Mo</code>).</li>
 <li><b>Un entrepôt, deux outils de restitution</b> : le développement a eu lieu sous Debian, où Power BI Desktop n'existe pas.
-Les tableaux de bord ont donc été construits dans Metabase. Le modèle Power BI (relations, hiérarchies, mesures DAX) est décrit
-en section 7.3 et dans <code>powerbi/</code>, et se reconstruit sous Windows à partir d'une sauvegarde de l'entrepôt.</li>
+Les tableaux de bord ont d'abord été construits dans Metabase, puis dans Power BI sur un second poste sous Windows, à partir
+d'une sauvegarde de l'entrepôt (sections 7.3 et 8).</li>
 </ul>
 <p>Les images sont figées par leur empreinte (<i>digest</i>) dans <code>docker-compose.yml</code> et les bibliothèques Python par
 leur version dans <code>requirements.txt</code>, pour que l'environnement se reconstruise à l'identique.</p>
@@ -474,42 +474,29 @@ et 6 pannes déclarées), soit 5,2 % des 500 compteurs. La liste de contrôle te
 <p class="petit">Cible mensuelle = cible annuelle ÷ 12 pour les indicateurs cumulés (consommation, SAIDI, SAIFI, chiffre d'affaires) ;
 elle est identique à la cible annuelle pour les taux et les ratios. Objectifs et seuils sont stockés dans <code>mart.kpi_objectifs</code>.</p>
 
-<h2>7.3 Modèle sémantique : Power BI et Metabase</h2>
-<p>Le sujet demande un modèle Power BI avec relations, hiérarchies et mesures DAX. Nous l'avons défini une fois, à partir des
-mêmes tables que celles lues par Metabase (schémas <code>dw</code> et <code>mart</code>), et décrit dans
-<code>powerbi/MODELE_POWERBI.md</code> : connexion PostgreSQL, tables à importer, relations, hiérarchies, table de dates et
-mesures. Ce fichier permet de reconstruire le .pbix sous Windows à partir de la sauvegarde <code>smartgrid_dw.dump</code>
-(<code>pg_dump -Fc</code> des schémas <code>dw</code> et <code>mart</code>). Les trois tableaux de bord livrés sont ceux de Metabase
-(export JSON dans <code>metabase/export/</code>), qui lit directement les mêmes vues.</p>
-<table data-t="Modèle Power BI : relations entre les tables">
-<tr><th>Table</th><th>Dimension liée</th><th>Cardinalité</th><th>Clé de jointure</th></tr>
-<tr><td><code>fait_consommation</code></td><td><code>dim_client</code></td><td>plusieurs vers un</td><td><code>id_client_sk</code></td></tr>
-<tr><td><code>fait_consommation</code></td><td><code>dim_date</code></td><td>plusieurs vers un</td><td><code>id_date</code></td></tr>
-<tr><td><code>fait_consommation</code></td><td><code>dim_meteo</code></td><td>plusieurs vers un</td><td><code>id_meteo</code></td></tr>
-<tr><td><code>fait_consommation</code></td><td><code>dim_temps</code></td><td>plusieurs vers un</td><td><code>id_temps</code></td></tr>
-<tr><td><code>fait_consommation</code></td><td><code>dim_compteur</code></td><td>plusieurs vers un</td><td><code>sk_compteur</code></td></tr>
-<tr><td><code>fait_consommation</code></td><td><code>dim_tarif</code></td><td>plusieurs vers un</td><td><code>sk_tarif</code></td></tr>
-<tr><td><code>fait_facturation_mensuelle</code></td><td><code>dim_client</code></td><td>plusieurs vers un</td><td><code>id_client_sk</code></td></tr>
-<tr><td><code>fait_facturation_mensuelle</code></td><td><code>dim_date</code></td><td>plusieurs vers un</td><td><code>id_date</code></td></tr>
-<tr><td><code>fait_incidents</code></td><td><code>dim_date</code></td><td>plusieurs vers un</td><td><code>id_date</code></td></tr>
-<tr><td><code>fait_incidents</code></td><td><code>dim_meteo</code></td><td>plusieurs vers un</td><td><code>id_meteo</code></td></tr>
-<tr><td><code>fait_incidents</code></td><td><code>dim_temps</code></td><td>plusieurs vers un</td><td><code>id_temps</code></td></tr>
-<tr><td><code>fait_incidents</code></td><td><code>dim_zone</code></td><td>plusieurs vers un</td><td><code>id_zone</code></td></tr>
-<tr><td><code>dim_client</code></td><td><code>dim_type_client</code></td><td>plusieurs vers un</td><td><code>id_type_client</code></td></tr>
-<tr><td><code>dim_client</code></td><td><code>dim_zone</code></td><td>plusieurs vers un</td><td><code>id_zone</code></td></tr>
-<tr><td><code>dim_zone</code></td><td><code>dim_region</code></td><td>plusieurs vers un</td><td><code>id_region</code></td></tr>
-</table>
-<p><b>Hiérarchies</b> : Calendrier (Année → Trimestre → Mois → Jour, colonnes de <code>dim_date</code>), Géographie
-(Région → Commune → Zone) et Clientèle (Segment → Client). <code>dim_date</code> sert de table de dates. Les cinq mesures DAX demandées
-et leur équivalent SQL, utilisé par Metabase, sont les suivantes :</p>
+<h2>7.3 Modèle sémantique : Power BI</h2>
+<p>Sous Windows, l'entrepôt est restauré dans PostgreSQL 18 par le script <code>powerbi/restaurer_entrepot.ps1</code>. Power BI
+ne lit jamais directement <code>dw</code> ou <code>mart</code> : il passe par des vues dédiées (schéma <code>pbi</code>,
+<code>sql/dw/05_powerbi.sql</code>), qui rendent visibles les vues matérialisées, convertissent les montants et les kWh dans un
+type sûr à l'import et recopient la région et le segment là où une hiérarchie en a besoin. Le modèle importe la table de faits
+complète (8,76 M de mesures) : il compte 19 tables, 22 relations et 60 mesures DAX. Le projet est généré par
+<code>powerbi/generer_pbip.py</code> au format texte PBIP, donc relisible et versionné, et livré aussi en
+<code>SmartGrid_Analytics.pbix</code>.</p>
+<figure><img src="../powerbi/captures/E3_modele.png" alt="Modèle Power BI"><figcaption>Figure 3 - Modèle sémantique dans Power BI Desktop : dimensions, faits, datamarts et table des mesures</figcaption></figure>
+<p><b>Hiérarchies</b> : Calendrier (Année → Trimestre → Mois → Jour), Géographie (Région → Commune → Quartier), Clientèle
+(Segment → Client) et Détail temporel (Semaine → Jour → Demi-heure). <code>Dim_Date</code> est marquée comme table de dates.
+Les cinq mesures DAX demandées, telles qu'elles sont écrites dans le modèle, et leur équivalent SQL sont les suivantes :</p>
 <table data-t="Mesures DAX et équivalents SQL">
-<tr><th>Mesure DAX du sujet</th><th>Équivalent SQL (vues <code>mart</code>)</th></tr>
-<tr><td><code>Conso MWh = DIVIDE(SUM(kwh), 1000)</code></td><td><code>round(sum(kwh) / 1000, 2)</code> dans v_kpi_mensuel / v_kpi_annuel</td></tr>
-<tr><td><code>Conso N-1 = CALCULATE([Conso MWh], SAMEPERIODLASTYEAR(Dim_Date[date]))</code></td><td>jointure <code>n1.annee = c.annee - 1 AND n1.mois = c.mois</code> sur la facturation 2024</td></tr>
+<tr><th>Mesure DAX</th><th>Équivalent SQL (vues <code>mart</code>)</th></tr>
+<tr><td><code>Conso MWh = COALESCE([Conso Compteurs MWh], [Conso Facturée MWh])</code> (la facturation de l'ancien système fournit 2024)</td><td><code>round(sum(kwh) / 1000, 2)</code> dans v_kpi_mensuel / v_kpi_annuel</td></tr>
+<tr><td><code>Conso N-1 = CALCULATE([Conso MWh], SAMEPERIODLASTYEAR(Dim_Date[date_complete]))</code></td><td>jointure <code>n1.annee = c.annee - 1 AND n1.mois = c.mois</code> sur la facturation 2024</td></tr>
 <tr><td><code>Variation % = DIVIDE([Conso MWh] - [Conso N-1], [Conso N-1])</code></td><td><code>(c.kwh - n1.kwh) / nullif(n1.kwh, 0) * 100</code></td></tr>
-<tr><td><code>Part HC % = DIVIDE(CALCULATE([Conso MWh], est_heure_pleine = FALSE()), [Conso MWh])</code></td><td><code>sum(kwh) FILTER (WHERE NOT est_heure_pleine) / sum(kwh)</code></td></tr>
-<tr><td><code>SAIDI = DIVIDE(SUMX(Fait_Incidents, duree × clients), DISTINCTCOUNT(id_client))</code></td><td><code>sum(minutes_clients) / (SELECT count(*) FROM dw.dim_client)</code></td></tr>
+<tr><td><code>Part HC % = DIVIDE(CALCULATE([Conso MWh], Dim_Temps[est_heure_pleine] = FALSE()), [Conso MWh])</code></td><td><code>sum(kwh) FILTER (WHERE NOT est_heure_pleine) / sum(kwh)</code></td></tr>
+<tr><td><code>SAIDI = DIVIDE(SUMX(Fait_Incidents, [duree_minutes] * [nb_clients_impactes]), [Nb clients])</code></td><td><code>sum(minutes_clients) / (SELECT count(*) FROM dw.dim_client)</code></td></tr>
 </table>
+<p><b>Contrôle DAX = SQL</b> : une page du rapport calcule les 8 indicateurs deux fois, par le moteur DAX et par l'entrepôt.
+Les 8 valeurs concordent à la précision affichée (6 115 MWh, +3,04 %, SAIDI 885,8 min, 690,1 M FCFA), et le chiffre
+d'affaires recalculé à partir de <code>Dim_Tarif</code> (SCD 2) ne s'écarte pas de celui de l'entrepôt.</p>
 <p>Les six vues matérialisées forment les datamarts : <code>mv_conso_jour_client</code> (socle : 8,76 M → 182 500 lignes),
 <code>mv_conso_mensuelle_zone</code> (Commercial), <code>mv_profil_horaire</code>, <code>mv_qualite_service_zone</code>
 (Technique), <code>mv_meteo_conso_jour</code> et <code>mv_suspects_hebdo</code> (Contrôle des pertes). L'ETL les rafraîchit
@@ -610,17 +597,18 @@ classique entre fraîcheur et performance, parfaitement adapté à un pilotage q
 
 <!-- ===================================================================== 8 -->
 <h1>8. Tableaux de bord</h1>
-<p>Les trois tableaux de bord sont construits par script (<code>metabase/setup_metabase.py</code>) via l'API de Metabase ;
-le script est rejouable et exporte les définitions en JSON (<code>metabase/export/</code>). Règles respectées : 5 à 7
-visuels par page, KPI en haut à gauche, filtres cohérents entre pages (Région, Segment ; Zone et Compteur pour la vue
-opérationnelle), et <b>titres formulés comme des messages</b>, calculés à partir des données.</p>
-<figure><img src="captures/D_dashboard_1.png" alt="Vue stratégique"><figcaption>Figure 3 - Vue stratégique (direction générale) : KPI et objectifs avec code couleur, évolution N / N-1, CA par région et segment, carte des zones</figcaption></figure>
-<figure><img src="captures/D_dashboard_2.png" alt="Vue tactique"><figcaption>Figure 4 - Vue tactique (commercial et technique) : profil de charge normalisé, répartition par tranche, effet météo, segments à cibler, SAIDI par zone</figcaption></figure>
-<figure><img src="captures/D_dashboard_3.png" alt="Vue opérationnelle"><figcaption>Figure 5 - Vue opérationnelle (contrôle des pertes) : liste priorisée des compteurs suspects ; un clic sur un compteur met à jour son historique hebdomadaire et sa courbe de charge à la demi-heure (drill-through)</figcaption></figure>
-<p>Exemple de lecture de la vue opérationnelle : le compteur CPT00031 (ménage de Zopah, Abomey-Calavi) consommait environ
-60 kWh par semaine jusqu'à fin avril, puis tombe brutalement à 6 kWh et y reste ; sa courbe de charge du 6 mai garde la
-forme d'une journée normale mais à un niveau dix fois plus bas, signature typique d'un contournement partiel du compteur
-plutôt que d'une panne (qui donnerait une courbe plate à zéro).</p>
+<p>Le rapport Power BI comporte une vue par niveau de décision, avec une rangée de KPI en haut, des filtres (Région, Segment,
+Mois ou Zone selon la page), des <b>titres formulés comme des messages</b> calculés à partir des données, des infobulles de
+détail sur les zones et les segments et une page d'extraction (drill-through) par compteur. Les mêmes trois vues existent dans
+Metabase, construites par script (<code>metabase/setup_metabase.py</code>, export JSON dans <code>metabase/export/</code>).</p>
+<figure><img src="../powerbi/captures/E7_page_strategique.png" alt="Vue stratégique"><figcaption>Figure 4 - Vue stratégique (direction générale) : KPI et objectifs avec code couleur, évolution N / N-1, CA par région et segment, carte des zones</figcaption></figure>
+<figure><img src="../powerbi/captures/E8_page_tactique.png" alt="Vue tactique"><figcaption>Figure 5 - Vue tactique (commercial et technique) : profil de charge normalisé, répartition par tranche, effet météo, classement des zones par SAIDI</figcaption></figure>
+<figure><img src="../powerbi/captures/E9_page_operationnelle.png" alt="Vue opérationnelle"><figcaption>Figure 6 - Vue opérationnelle (contrôle des pertes) : 20 fraudes probables et 6 pannes déclarées, par zone, avec leur courbe de charge</figcaption></figure>
+<figure><img src="../powerbi/captures/E10_drillthrough.png" alt="Détail d'un compteur"><figcaption>Figure 7 - Drill-through sur un compteur : fiche, historique des statuts (SCD 2), consommation de la semaine à la demi-heure</figcaption></figure>
+<p>Exemple de lecture : le compteur CPT00031 (ménage de Zopah, Abomey-Calavi) consommait environ 60 kWh par semaine jusqu'à
+fin avril, puis tombe brutalement à 6 kWh et y reste. Pendant la chute il reste 11 % de sa consommation habituelle, avec une
+courbe de charge qui n'est pas nulle : cela évoque un contournement partiel du compteur plutôt qu'une panne (qui donnerait une
+courbe plate à zéro).</p>
 
 <!-- ===================================================================== 9 -->
 <h1>9. De l'analyse à la décision : constats et recommandations</h1>

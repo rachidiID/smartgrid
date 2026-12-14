@@ -2,7 +2,7 @@
 
 **Du stockage NoSQL des compteurs intelligents à l'informatique décisionnelle**
 Projet du cours *Système informatique et Big Data Analytics*, Master 2 Data Science, IMSP.
-Groupe : **IDONIYI Adébissi Rachidi**, **AKLESSO Kossi Bakpessi**.
+Groupe : **IDONIYI Adébissi Rachidi**, **BAKPESSI Aklesso Kossi**.
 
 Chaîne décisionnelle complète : compteurs simulés (option B, Bénin) → **Cassandra** + **Redis** →
 **ETL Python incrémental** → **PostgreSQL** (staging, entrepôt en flocon, datamarts) → **Metabase**.
@@ -99,7 +99,8 @@ sql/dw/                     01 DDL entrepôt (flocon, partitions, SCD2, etl_log)
 sql/olap/                   Q1 ROLLUP, Q2 CUBE, Q3 CORR, Q4 RANK, Q5 fenêtre glissante, Q6 EXPLAIN ANALYZE
 etl/                        config, extraction, transformation, chargement, qualite, etl_main (orchestrateur)
 metabase/                   setup_metabase.py, export/ (JSON des tableaux de bord et questions)
-powerbi/                    MODELE_POWERBI.md : relations, hiérarchies et mesures DAX (modèle à construire sous Windows)
+powerbi/                    SmartGrid_Analytics.pbix, projet PBIP (modèle + rapport), generer_pbip.py,
+                            restaurer_entrepot.ps1, captures/, MODELE_POWERBI.md
 docs/                       schémas Graphviz (architecture, modèle en flocon)
 rapport/                    Rapport_SmartGrid_Analytics.pdf/.docx, Note_de_synthese_DG.pdf,
                             qualite/ (rapports ETL), captures/ (résultats), figures/,
@@ -114,9 +115,8 @@ rapport/                    Rapport_SmartGrid_Analytics.pdf/.docx, Note_de_synth
   partitionnée par mois ; SCD2 sur `dim_compteur` (statut) et `dim_tarif` (prix).
 - **ETL** : fenêtre incrémentale lue dans `etl_log`, traitement mensuel, interpolation des trous de 6 h maximum,
   détection des aberrantes, chargement idempotent (DELETE + COPY), 10 contrôles qualité.
-- **Metabase et Power BI** : le développement a eu lieu sous Debian, où Power BI Desktop n'existe pas ; les tableaux de bord
-  livrés sont ceux de Metabase. Le modèle Power BI (relations, hiérarchies, mesures DAX) est décrit dans
-  `powerbi/MODELE_POWERBI.md` et se construit sous Windows à partir d'une sauvegarde de l'entrepôt.
+- **Power BI et Metabase** : les tableaux de bord existent dans les deux outils. Power BI Desktop (Windows) lit les vues
+  du schéma `pbi` (`sql/dw/05_powerbi.sql`) après restauration de l'entrepôt avec `powerbi/restaurer_entrepot.ps1`.
 - **Versions figées** : les images Docker sont référencées par leur empreinte (digest) dans `docker-compose.yml`
   et les bibliothèques Python par leur version dans `requirements.txt`.
 
