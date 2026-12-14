@@ -21,7 +21,7 @@ Chaîne décisionnelle complète : compteurs simulés (option B, Bénin) → **C
 - Docker et Docker Compose v2
 - Python 3.11 et `venv`
 - Environ 3 Go de disque libre et 4 Go de RAM disponibles
-- Optionnel : client `psql`, Google Chrome (captures et PDF), Graphviz (`dot`)
+- Optionnel : client `psql`
 
 ## 2. Installation
 
@@ -101,10 +101,9 @@ etl/                        config, extraction, transformation, chargement, qual
 metabase/                   setup_metabase.py, export/ (JSON des tableaux de bord et questions)
 powerbi/                    SmartGrid_Analytics.pbix, projet PBIP (modèle + rapport), generer_pbip.py,
                             restaurer_entrepot.ps1, captures/, MODELE_POWERBI.md
-docs/                       schémas Graphviz (architecture, modèle en flocon)
+docs/                       schémas de l'architecture et du modèle en flocon
 rapport/                    Rapport_SmartGrid_Analytics.pdf/.docx, Note_de_synthese_DG.pdf,
-                            qualite/ (rapports ETL), captures/ (résultats), figures/,
-                            build.py (génère les PDF et le DOCX à partir du HTML source)
+                            qualite/ (rapports ETL), captures/ (résultats)
 ```
 
 ## 5. Choix notables
@@ -120,16 +119,12 @@ rapport/                    Rapport_SmartGrid_Analytics.pdf/.docx, Note_de_synth
 - **Versions figées** : les images Docker sont référencées par leur empreinte (digest) dans `docker-compose.yml`
   et les bibliothèques Python par leur version dans `requirements.txt`.
 
-## 6. Sauvegarde de l'entrepôt et génération du rapport
+## 6. Sauvegarde de l'entrepôt
 
 ```bash
 # Sauvegarde des schémas dw et mart (pour Power BI sous Windows) : restauration avec pg_restore
 docker exec sg-postgres pg_dump -U smartgrid -d smartgrid -n dw -n mart -Fc -f /tmp/smartgrid_dw.dump
 docker cp sg-postgres:/tmp/smartgrid_dw.dump .
-
-# Régénération du rapport (PDF, DOCX) et de la note de synthèse
-pip install -r rapport/requirements-rapport.txt     # + google-chrome, poppler-utils, libreoffice
-python rapport/build.py
 ```
 
 ## 7. Arrêt et nettoyage

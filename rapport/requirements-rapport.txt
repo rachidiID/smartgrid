@@ -1,6 +1,0 @@
-# Outils de génération du rapport (rapport/build.py)
-lxml==6.2.1
-pillow==13.0.0
-python-docx==1.2.0
-pypdf==7.3.1
-reportlab==5.1.3
