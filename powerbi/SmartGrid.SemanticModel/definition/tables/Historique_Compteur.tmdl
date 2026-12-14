@@ -1,0 +1,52 @@
+table Historique_Compteur
+	lineageTag: c293eae9-9b32-59dd-9a34-e7928f0238d4
+
+	column id_compteur
+		dataType: string
+		lineageTag: 8e4083f9-fabe-5de7-bec1-4b3df1e63dc6
+		summarizeBy: none
+		sourceColumn: id_compteur
+
+	column statut
+		dataType: string
+		lineageTag: 9110c62a-e0e9-52a5-b00d-5fd3e940daeb
+		summarizeBy: none
+		sourceColumn: statut
+
+	column motif_changement
+		dataType: string
+		lineageTag: 61e44650-6a90-58be-9c3d-24653256cc8b
+		summarizeBy: none
+		sourceColumn: motif_changement
+
+	column date_debut
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: f8c2c203-e774-5f82-9ba9-281e5316584f
+		summarizeBy: none
+		sourceColumn: date_debut
+
+	column date_fin
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: ad04aeda-a6e3-5e7c-a0f9-6bdf532f5dee
+		summarizeBy: none
+		sourceColumn: date_fin
+
+	column est_courant
+		dataType: boolean
+		lineageTag: 27846489-a995-59c8-9408-d02aad7be904
+		summarizeBy: none
+		sourceColumn: est_courant
+
+	partition Historique_Compteur = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="historique_compteur"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_compteur", "statut", "motif_changement", "date_debut", "date_fin", "est_courant"})
+				in
+				    Colonnes

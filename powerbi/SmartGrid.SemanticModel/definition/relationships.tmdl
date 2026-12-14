@@ -1,0 +1,88 @@
+relationship 0550a055-a12a-5aac-8cda-0977f6fccc6c
+	fromColumn: Fait_Consommation.id_date
+	toColumn: Dim_Date.id_date
+
+relationship 95c50c1a-7dc2-5043-8d9f-c4f013b3d4d7
+	fromColumn: Fait_Consommation.id_temps
+	toColumn: Dim_Temps.id_temps
+
+relationship a0c2682c-5451-59cd-b0ce-cbc9caf30e45
+	fromColumn: Fait_Consommation.id_client_sk
+	toColumn: Dim_Client.id_client_sk
+
+relationship 2851843e-5178-5607-b208-2a2ba082fc2d
+	fromColumn: Fait_Consommation.sk_compteur
+	toColumn: Dim_Compteur.sk_compteur
+
+relationship cff9d542-1d52-5840-bcb2-62e9aa2828a8
+	fromColumn: Fait_Consommation.sk_tarif
+	toColumn: Dim_Tarif.sk_tarif
+
+relationship a1e9f44d-841b-5059-9391-a5a47700f6fe
+	fromColumn: Fait_Facturation.id_date
+	toColumn: Dim_Date.id_date
+
+relationship 1005540c-c12a-5b7a-bb07-079c1edd8dc3
+	fromColumn: Fait_Facturation.id_client_sk
+	toColumn: Dim_Client.id_client_sk
+
+relationship c3340a84-a12f-5518-aa15-6931c44a254a
+	fromColumn: Dim_Client.id_zone
+	toColumn: Dim_Zone.id_zone
+
+relationship 77484a10-e7ca-50e3-9760-1c3623c9e1e0
+	fromColumn: Dim_Client.id_type_client
+	toColumn: Dim_TypeClient.id_type_client
+
+relationship aa1baf4d-647e-521d-af2d-f2208bb8f4cb
+	fromColumn: Dim_Zone.id_region
+	toColumn: Dim_Region.id_region
+
+relationship aa768837-0988-5869-81a3-67a66a650b1f
+	fromColumn: Fait_Incidents.id_date
+	toColumn: Dim_Date.id_date
+
+relationship e34137c3-f94b-56c9-8934-1a1a481fba6a
+	fromColumn: Fait_Incidents.id_temps
+	toColumn: Dim_Temps.id_temps
+
+relationship 9489be6b-d889-5700-90ef-e1d7f79ecb66
+	fromColumn: Fait_Incidents.id_zone
+	toColumn: Dim_Zone.id_zone
+
+relationship 283c9603-136f-5ac1-8578-563f60d4f2e4
+	fromColumn: Fait_Incidents.id_meteo
+	toColumn: Dim_Meteo.id_meteo
+
+relationship ab3c838c-0db0-57d0-a384-1ff55338f286
+	fromColumn: Profil_Horaire.segment
+	toColumn: Dim_TypeClient.segment
+
+relationship cc486e11-21e3-5468-b99d-a26778f209c6
+	fromColumn: Profil_Horaire.id_temps
+	toColumn: Dim_Temps.id_temps
+
+relationship fe70f4ff-f3e2-5a2e-abd5-ec3a98c61bbb
+	fromColumn: Meteo_Conso.date_complete
+	toColumn: Dim_Date.date_complete
+
+relationship a4a9e832-27d1-5406-b197-b0eaeb85ad2a
+	fromColumn: Meteo_Conso.nom_region
+	toColumn: Dim_Region.nom_region
+
+relationship 9f7ca6e7-128f-5751-b79f-7f3c86af1806
+	fromColumn: Meteo_Conso.segment
+	toColumn: Dim_TypeClient.segment
+
+relationship 9ff59757-9866-5aa2-bf0e-606fed3366e1
+	fromColumn: Suspects.id_client_sk
+	toColumn: Dim_Client.id_client_sk
+
+relationship 5849fdfe-482a-5c78-a5c4-9d55835822e6
+	fromColumn: Courbe_Suspects.id_compteur
+	toColumn: Suspects.id_compteur
+
+relationship 0204fb98-0942-53bd-b9bc-680d0a422065
+	fromColumn: Historique_Compteur.id_compteur
+	toColumn: Suspects.id_compteur
+

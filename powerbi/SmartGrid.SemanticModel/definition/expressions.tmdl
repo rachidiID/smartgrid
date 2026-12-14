@@ -1,0 +1,6 @@
+expression Serveur = "localhost:5434" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bcb3d7d8-ef66-51c0-845f-04c6056d2067
+
+expression Base = "smartgrid" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f3e7c052-dcb3-5099-8bbf-8aa479b40c8e
+

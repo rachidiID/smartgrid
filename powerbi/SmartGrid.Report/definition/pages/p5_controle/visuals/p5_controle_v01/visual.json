@@ -1,0 +1,194 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p5_controle_v01",
+  "position": {
+    "x": 140,
+    "y": 100,
+    "z": 100,
+    "width": 1000,
+    "height": 340,
+    "tabOrder": 100
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Objectifs"
+                    }
+                  },
+                  "Property": "libelle"
+                }
+              },
+              "queryRef": "KPI_Objectifs.libelle",
+              "nativeQueryRef": "libelle",
+              "displayName": "Indicateur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Objectifs"
+                    }
+                  },
+                  "Property": "unite"
+                }
+              },
+              "queryRef": "KPI_Objectifs.unite",
+              "nativeQueryRef": "unite",
+              "displayName": "Unité"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Valeur KPI"
+                }
+              },
+              "queryRef": "_Mesures.Valeur KPI",
+              "nativeQueryRef": "Valeur KPI",
+              "displayName": "Power BI (DAX)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Valeur entrepôt (SQL)"
+                }
+              },
+              "queryRef": "_Mesures.Valeur entrepôt (SQL)",
+              "nativeQueryRef": "Valeur entrepôt (SQL)",
+              "displayName": "Entrepôt (SQL)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Écart DAX - SQL"
+                }
+              },
+              "queryRef": "_Mesures.Écart DAX - SQL",
+              "nativeQueryRef": "Écart DAX - SQL",
+              "displayName": "Écart"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KPI_Objectifs"
+                  }
+                },
+                "Property": "libelle"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les 8 indicateurs calculés deux fois, par deux moteurs différents'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Les 8 indicateurs calculés deux fois, par deux moteurs différents'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="nuit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#10243E"/><stop offset="1" stop-color="#1F4E79"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF2F7"/><stop offset="1" stop-color="#F7F9FB"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#page)"/>
+  <rect width="1280" height="64" fill="url(#nuit)"/>
+  <rect y="64" width="1280" height="4" fill="#E8833A"/>
+  <!-- éclair : rappel du réseau électrique -->
+  <circle cx="1240" cy="32" r="20" fill="#FFFFFF" fill-opacity="0.10"/>
+  <path d="M1244 18 L1231 35 L1239 35 L1235 47 L1249 29 L1241 29 Z" fill="#F2A541"/>
+  <circle cx="1160" cy="-20" r="90" fill="#FFFFFF" fill-opacity="0.04"/>
+</svg>

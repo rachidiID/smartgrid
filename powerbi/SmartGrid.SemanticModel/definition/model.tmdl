@@ -1,0 +1,26 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Dim_Date
+ref table Dim_Temps
+ref table Dim_Region
+ref table Dim_Zone
+ref table Dim_TypeClient
+ref table Dim_Client
+ref table Dim_Meteo
+ref table Dim_Tarif
+ref table Dim_Compteur
+ref table Fait_Consommation
+ref table Fait_Facturation
+ref table Fait_Incidents
+ref table Profil_Horaire
+ref table Meteo_Conso
+ref table KPI_Objectifs
+ref table Suspects
+ref table Courbe_Suspects
+ref table Historique_Compteur
+ref table _Mesures

@@ -1,0 +1,78 @@
+table Suspects
+	lineageTag: e233430b-81d9-52fb-9966-e3c26c0f0b34
+
+	column id_compteur
+		dataType: string
+		lineageTag: d4fe8e8a-8c8b-58f4-af75-97373a2ebd5b
+		summarizeBy: none
+		sourceColumn: id_compteur
+
+	column id_client_sk
+		dataType: int64
+		isHidden
+		lineageTag: 833a3b5e-267e-5962-a90a-69ff53e7d41f
+		summarizeBy: none
+		sourceColumn: id_client_sk
+
+	column nom_client
+		dataType: string
+		lineageTag: f96d9b4d-2aaa-5917-b2d0-7b70dd3c5db4
+		summarizeBy: none
+		sourceColumn: nom_client
+
+	column segment
+		dataType: string
+		lineageTag: 591ef382-e0b5-59a4-a868-2e8519605ffe
+		summarizeBy: none
+		sourceColumn: segment
+
+	column quartier
+		dataType: string
+		lineageTag: 065b7866-1ad1-5d17-96c8-b2977d8c100e
+		summarizeBy: none
+		sourceColumn: quartier
+
+	column premiere_detection
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 1544b9f5-2e8b-564f-a41b-e9ec0a5b52e7
+		summarizeBy: none
+		sourceColumn: premiere_detection
+
+	column baisse_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1bb49e91-cb38-5d33-a07e-f96e251a9347
+		summarizeBy: none
+		sourceColumn: baisse_pct
+
+	column nb_semaines_alerte
+		dataType: int64
+		lineageTag: 75f95e87-1315-58fb-83cd-3aba838b8b46
+		summarizeBy: none
+		sourceColumn: nb_semaines_alerte
+
+	column categorie
+		dataType: string
+		lineageTag: 2edf48c9-a845-55fd-83d1-d65f3c54ef96
+		summarizeBy: none
+		sourceColumn: categorie
+
+	column priorite
+		dataType: int64
+		isHidden
+		lineageTag: 016fb05b-7ca0-50b7-9cfa-00543791b10c
+		summarizeBy: none
+		sourceColumn: priorite
+
+	partition Suspects = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="suspects"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_compteur", "id_client_sk", "nom_client", "segment", "quartier", "premiere_detection", "baisse_pct", "nb_semaines_alerte", "categorie", "priorite"})
+				in
+				    Colonnes

@@ -1,0 +1,78 @@
+table KPI_Objectifs
+	lineageTag: 70e27d0a-0dcd-59ae-af55-1a63ef510280
+
+	column code_kpi
+		dataType: string
+		lineageTag: d457db67-242c-5693-bc6f-33cd661819f4
+		summarizeBy: none
+		sourceColumn: code_kpi
+
+	column libelle
+		dataType: string
+		lineageTag: 9adcd9f5-f885-5552-9afa-bfeacb3b18c0
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: ordre
+
+	column unite
+		dataType: string
+		lineageTag: 45f7149e-0dbb-524c-85ea-2f96f4ad9944
+		summarizeBy: none
+		sourceColumn: unite
+
+	column sens
+		dataType: string
+		lineageTag: 514092ff-f950-5cd3-b5b3-358defb0fb5f
+		summarizeBy: none
+		sourceColumn: sens
+
+	column objectif
+		dataType: double
+		lineageTag: ba77117c-81fb-5f20-8584-07001408d590
+		summarizeBy: none
+		sourceColumn: objectif
+
+	column seuil_orange
+		dataType: double
+		lineageTag: 47d36f45-af7f-5396-8431-bfa3d935d694
+		summarizeBy: none
+		sourceColumn: seuil_orange
+
+	column proprietaire
+		dataType: string
+		lineageTag: 830acaba-bcdf-58de-997d-e38700a44048
+		summarizeBy: none
+		sourceColumn: proprietaire
+
+	column valeur_sql
+		dataType: double
+		isHidden
+		lineageTag: 4abc54af-99fd-54d3-8b5b-af5748a1024c
+		summarizeBy: none
+		sourceColumn: valeur_sql
+
+	column decimales
+		dataType: int64
+		isHidden
+		lineageTag: e64a2e72-6bae-5bf2-9eaf-9a9e4e642887
+		summarizeBy: none
+		sourceColumn: decimales
+
+	column ordre
+		dataType: int64
+		isHidden
+		lineageTag: eee4b6be-4c20-5ca2-a20e-283ae158f7f8
+		summarizeBy: none
+		sourceColumn: ordre
+
+	partition KPI_Objectifs = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="kpi_objectifs"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"code_kpi", "libelle", "unite", "sens", "objectif", "seuil_orange", "proprietaire", "valeur_sql", "decimales", "ordre"})
+				in
+				    Colonnes

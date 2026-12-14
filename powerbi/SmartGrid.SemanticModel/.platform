@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SmartGrid"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "78513f4b-06e0-45ee-bbc5-f9ac13292473"
+  }
+}

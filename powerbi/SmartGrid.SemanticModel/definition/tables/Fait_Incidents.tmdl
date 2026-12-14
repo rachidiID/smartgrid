@@ -1,0 +1,73 @@
+table Fait_Incidents
+	lineageTag: 52a044eb-cd71-586c-8fb2-aa8e8a0d2c58
+
+	column id_incident
+		dataType: int64
+		isHidden
+		lineageTag: 37a7336b-8e68-59a4-96a0-3e9c5ce2edc8
+		summarizeBy: none
+		sourceColumn: id_incident
+
+	column id_date
+		dataType: int64
+		isHidden
+		lineageTag: 615437d6-f18e-571a-9ab3-948c0fef9955
+		summarizeBy: none
+		sourceColumn: id_date
+
+	column id_temps
+		dataType: int64
+		isHidden
+		lineageTag: 868b549b-d802-582b-8a74-70cf731a549d
+		summarizeBy: none
+		sourceColumn: id_temps
+
+	column id_zone
+		dataType: int64
+		isHidden
+		lineageTag: d513df9a-096d-5460-96fa-a83d9ae947c5
+		summarizeBy: none
+		sourceColumn: id_zone
+
+	column id_meteo
+		dataType: int64
+		isHidden
+		lineageTag: 1c4bd0f7-848c-5254-b5c1-057b264e0434
+		summarizeBy: none
+		sourceColumn: id_meteo
+
+	column duree_minutes
+		dataType: int64
+		lineageTag: 37499ef1-26f9-5416-b562-300d98173f56
+		summarizeBy: none
+		sourceColumn: duree_minutes
+
+	column nb_clients_impactes
+		dataType: int64
+		lineageTag: 44ba1fc4-5dc6-5950-b0b8-63e9420c5141
+		summarizeBy: none
+		sourceColumn: nb_clients_impactes
+
+	column minutes_clients
+		dataType: int64
+		lineageTag: 4562f2ef-0186-5656-8473-8e983f67e9d8
+		summarizeBy: none
+		sourceColumn: minutes_clients
+
+	column cause
+		dataType: string
+		lineageTag: ad6fc39a-097e-5c8d-9acb-4672c278b248
+		summarizeBy: none
+		sourceColumn: cause
+
+	partition Fait_Incidents = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="incidents"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_incident", "id_date", "id_temps", "id_zone", "id_meteo", "duree_minutes", "nb_clients_impactes", "minutes_clients", "cause"})
+				in
+				    Colonnes

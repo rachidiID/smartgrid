@@ -1,0 +1,199 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p4_detail_v02",
+  "position": {
+    "x": 16,
+    "y": 126,
+    "z": 200,
+    "width": 760,
+    "height": 100,
+    "tabOrder": 200
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "id_compteur"
+                }
+              },
+              "queryRef": "Suspects.id_compteur",
+              "nativeQueryRef": "id_compteur",
+              "displayName": "Compteur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "nom_client"
+                }
+              },
+              "queryRef": "Suspects.nom_client",
+              "nativeQueryRef": "nom_client",
+              "displayName": "Client"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "Suspects.segment",
+              "nativeQueryRef": "segment",
+              "displayName": "Segment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "quartier"
+                }
+              },
+              "queryRef": "Suspects.quartier",
+              "nativeQueryRef": "quartier",
+              "displayName": "Zone"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "premiere_detection"
+                }
+              },
+              "queryRef": "Suspects.premiere_detection",
+              "nativeQueryRef": "premiere_detection",
+              "displayName": "1re détection"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "baisse_pct"
+                }
+              },
+              "queryRef": "Suspects.baisse_pct",
+              "nativeQueryRef": "baisse_pct",
+              "displayName": "Baisse %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "categorie"
+                }
+              },
+              "queryRef": "Suspects.categorie",
+              "nativeQueryRef": "categorie",
+              "displayName": "Catégorie"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fiche du compteur'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fiche du compteur'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

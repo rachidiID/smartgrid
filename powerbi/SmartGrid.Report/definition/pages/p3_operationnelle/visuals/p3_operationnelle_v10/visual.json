@@ -1,0 +1,318 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p3_operationnelle_v10",
+  "position": {
+    "x": 274,
+    "y": 126,
+    "z": 1000,
+    "width": 990,
+    "height": 308,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "id_compteur"
+                }
+              },
+              "queryRef": "Suspects.id_compteur",
+              "nativeQueryRef": "id_compteur",
+              "displayName": "Compteur"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "nom_client"
+                }
+              },
+              "queryRef": "Suspects.nom_client",
+              "nativeQueryRef": "nom_client",
+              "displayName": "Client"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "Suspects.segment",
+              "nativeQueryRef": "segment",
+              "displayName": "Segment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "quartier"
+                }
+              },
+              "queryRef": "Suspects.quartier",
+              "nativeQueryRef": "quartier",
+              "displayName": "Zone"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "premiere_detection"
+                }
+              },
+              "queryRef": "Suspects.premiere_detection",
+              "nativeQueryRef": "premiere_detection",
+              "displayName": "1re détection"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "baisse_pct"
+                }
+              },
+              "queryRef": "Suspects.baisse_pct",
+              "nativeQueryRef": "baisse_pct",
+              "displayName": "Baisse %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "nb_semaines_alerte"
+                }
+              },
+              "queryRef": "Suspects.nb_semaines_alerte",
+              "nativeQueryRef": "nb_semaines_alerte",
+              "displayName": "Semaines en alerte"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Suspects"
+                    }
+                  },
+                  "Property": "categorie"
+                }
+              },
+              "queryRef": "Suspects.categorie",
+              "nativeQueryRef": "categorie",
+              "displayName": "Catégorie"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Suspects"
+                  }
+                },
+                "Property": "categorie"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Suspects"
+                  }
+                },
+                "Property": "baisse_pct"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Suspects"
+                            }
+                          },
+                          "Property": "baisse_pct"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FFF1F1'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F29A9A'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Suspects.baisse_pct"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Titre suspects"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Titre suspects'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

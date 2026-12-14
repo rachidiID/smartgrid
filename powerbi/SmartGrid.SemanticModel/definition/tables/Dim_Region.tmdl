@@ -1,0 +1,39 @@
+table Dim_Region
+	lineageTag: 5c115d19-d273-52ef-b813-c8e0537c6520
+
+	column id_region
+		dataType: int64
+		isHidden
+		lineageTag: 838cfe26-a5db-5f00-b0cb-8c883e66876f
+		summarizeBy: none
+		sourceColumn: id_region
+
+	column nom_region
+		dataType: string
+		lineageTag: 7f0ba533-16ea-5a3b-a559-4f8207da5e72
+		summarizeBy: none
+		sourceColumn: nom_region
+
+	column chef_lieu
+		dataType: string
+		lineageTag: 852f837c-ef59-5ca0-97e3-dde464b2df0b
+		summarizeBy: none
+		sourceColumn: chef_lieu
+
+	column climat
+		dataType: string
+		lineageTag: 6d529b66-24b7-5a7b-ace9-25bfef0b8196
+		summarizeBy: none
+		sourceColumn: climat
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_region"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_region", "nom_region", "chef_lieu", "climat"})
+				in
+				    Colonnes

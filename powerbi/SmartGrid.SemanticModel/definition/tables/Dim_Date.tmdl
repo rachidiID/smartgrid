@@ -1,0 +1,143 @@
+table Dim_Date
+	lineageTag: 12b198ba-9636-5815-b78a-03773ffecb00
+	dataCategory: Time
+
+	column id_date
+		dataType: int64
+		isHidden
+		lineageTag: 44115973-e339-595c-a0ae-fd60d044fe79
+		summarizeBy: none
+		sourceColumn: id_date
+
+	column date_complete
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 6caf60c1-db10-5324-938d-7bf638902780
+		summarizeBy: none
+		sourceColumn: date_complete
+
+	column jour
+		dataType: int64
+		lineageTag: 6c6ce7a8-3449-5317-8f83-d80bdef56b8b
+		summarizeBy: none
+		sourceColumn: jour
+
+	column nom_jour
+		dataType: string
+		lineageTag: 8f94fd72-ee99-54a2-8848-0e8d8e1d4f97
+		summarizeBy: none
+		sourceColumn: nom_jour
+
+	column semaine_iso
+		dataType: int64
+		lineageTag: 5098ae3a-45ea-53e1-81f4-a5ed63818d50
+		summarizeBy: none
+		sourceColumn: semaine_iso
+
+	column debut_semaine
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: fd8f4a70-0a7a-5c80-ba28-e3a1779f8e25
+		summarizeBy: none
+		sourceColumn: debut_semaine
+
+	column mois
+		dataType: int64
+		lineageTag: 348bb00e-7030-5ed1-bc33-fc48500bdc0f
+		summarizeBy: none
+		sourceColumn: mois
+
+	column nom_mois
+		dataType: string
+		lineageTag: b12c2597-f110-5981-ad28-78aec829c3ab
+		summarizeBy: none
+		sourceColumn: nom_mois
+		sortByColumn: mois
+
+	column annee_mois
+		dataType: string
+		lineageTag: 49911890-44dc-5207-86f1-c372fd336b9b
+		summarizeBy: none
+		sourceColumn: annee_mois
+
+	column trimestre
+		dataType: int64
+		lineageTag: a7479bb1-b558-5d74-9f25-e72717c505c6
+		summarizeBy: none
+		sourceColumn: trimestre
+
+	column libelle_trimestre
+		dataType: string
+		lineageTag: bb3dcf45-53e7-591f-8d93-50df29af0852
+		summarizeBy: none
+		sourceColumn: libelle_trimestre
+		sortByColumn: trimestre
+
+	column semestre
+		dataType: int64
+		lineageTag: c919dd5d-c464-54d6-afc1-b63e9e33ab58
+		summarizeBy: none
+		sourceColumn: semestre
+
+	column annee
+		dataType: int64
+		lineageTag: 54665f3a-c6eb-5563-9b7f-899a3abe6937
+		summarizeBy: none
+		sourceColumn: annee
+
+	column jour_ouvre
+		dataType: boolean
+		lineageTag: 18fc7163-3765-5652-a080-bfd34e4fcc96
+		summarizeBy: none
+		sourceColumn: jour_ouvre
+
+	column jour_ferie
+		dataType: boolean
+		lineageTag: 9a64d60e-775e-5622-9699-ffdb6a0f92c7
+		summarizeBy: none
+		sourceColumn: jour_ferie
+
+	column saison
+		dataType: string
+		lineageTag: 62863d5e-6847-5754-9062-e3968eb2dedb
+		summarizeBy: none
+		sourceColumn: saison
+
+	column mois_court
+		dataType: string
+		lineageTag: 8dba3eec-2d55-5fc5-8f8e-0294a74fa91b
+		summarizeBy: none
+		sourceColumn: mois_court
+		sortByColumn: mois
+
+	hierarchy Calendrier
+		lineageTag: c8c9308e-02c3-5dd6-acee-f92dbf2df59f
+
+		level Année
+			lineageTag: 246434d4-aaeb-5354-915f-b25db41c4637
+			column: annee
+
+		level Trimestre
+			lineageTag: bfb77268-d29f-5244-a53d-ba0badd69082
+			column: libelle_trimestre
+
+		level Mois
+			lineageTag: 1c9368d2-06c8-5143-94c2-a9f7a6c10931
+			column: nom_mois
+
+		level Jour
+			lineageTag: b9d907d3-35d7-5c54-95ce-a9714e5dd9d0
+			column: jour
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_date"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_date", "date_complete", "jour", "nom_jour", "semaine_iso", "debut_semaine", "mois", "nom_mois", "annee_mois", "trimestre", "libelle_trimestre", "semestre", "annee", "jour_ouvre", "jour_ferie", "saison", "mois_court"})
+				in
+				    Colonnes

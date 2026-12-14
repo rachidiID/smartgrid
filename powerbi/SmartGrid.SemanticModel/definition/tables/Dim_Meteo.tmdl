@@ -1,0 +1,45 @@
+table Dim_Meteo
+	lineageTag: 1510a9aa-3486-5967-9167-4b52f7c00c61
+
+	column id_meteo
+		dataType: int64
+		isHidden
+		lineageTag: 3b06583a-c551-5fec-8bfe-c14d9cf479bf
+		summarizeBy: none
+		sourceColumn: id_meteo
+
+	column temperature
+		dataType: double
+		lineageTag: e6aa7737-454a-5059-88d0-663e7a75064b
+		summarizeBy: none
+		sourceColumn: temperature
+
+	column precipitations_mm
+		dataType: double
+		lineageTag: 39570b1a-86c9-5016-b838-8ae5566c9723
+		summarizeBy: none
+		sourceColumn: precipitations_mm
+
+	column classe_temperature
+		dataType: string
+		lineageTag: 3f9129f6-8219-56f0-bfea-22ab91e3c7ed
+		summarizeBy: none
+		sourceColumn: classe_temperature
+
+	column categorie
+		dataType: string
+		lineageTag: 93e0577e-0930-5135-b9d8-72273119171d
+		summarizeBy: none
+		sourceColumn: categorie
+
+	partition Dim_Meteo = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_meteo"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_meteo", "temperature", "precipitations_mm", "classe_temperature", "categorie"})
+				in
+				    Colonnes

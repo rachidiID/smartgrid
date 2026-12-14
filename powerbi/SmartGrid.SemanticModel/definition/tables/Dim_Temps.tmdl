@@ -1,0 +1,67 @@
+table Dim_Temps
+	lineageTag: ff38e0a6-dba6-53aa-a4cf-41c4fcde388a
+
+	column id_temps
+		dataType: int64
+		isHidden
+		lineageTag: 555d2992-25bb-5c97-8f4e-1bcb465b7987
+		summarizeBy: none
+		sourceColumn: id_temps
+
+	column heure_libelle
+		dataType: string
+		lineageTag: 335ec4c7-68e6-5288-912a-65a3a0c8e77a
+		summarizeBy: none
+		sourceColumn: heure_libelle
+		sortByColumn: id_temps
+
+	column heure_decimale
+		dataType: double
+		formatString: 0" h"
+		lineageTag: 2b9e61ed-51a3-5c8b-b4ec-8a501c428dcc
+		summarizeBy: none
+		sourceColumn: heure_decimale
+
+	column heure
+		dataType: int64
+		lineageTag: 7dc6dcac-bdb8-5500-afb3-454a0ff0e375
+		summarizeBy: none
+		sourceColumn: heure
+
+	column tranche
+		dataType: string
+		lineageTag: b701140f-d99c-54c6-94a6-96eac51ec33e
+		summarizeBy: none
+		sourceColumn: tranche
+		sortByColumn: ordre_tranche
+
+	column ordre_tranche
+		dataType: int64
+		isHidden
+		lineageTag: 80a0d104-e594-5aef-a152-b09de7c0bf25
+		summarizeBy: none
+		sourceColumn: ordre_tranche
+
+	column est_heure_pleine
+		dataType: boolean
+		lineageTag: cb79ce9c-9e56-50cd-ab59-bc5bfc57281d
+		summarizeBy: none
+		sourceColumn: est_heure_pleine
+
+	column est_pointe
+		dataType: boolean
+		lineageTag: 241bdfef-c3cd-599a-a5d4-2fd0f7e13484
+		summarizeBy: none
+		sourceColumn: est_pointe
+
+	partition Dim_Temps = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_temps"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_temps", "heure_libelle", "heure_decimale", "heure", "tranche", "ordre_tranche", "est_heure_pleine", "est_pointe"})
+				in
+				    Colonnes

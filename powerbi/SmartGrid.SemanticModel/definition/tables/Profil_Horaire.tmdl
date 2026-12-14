@@ -1,0 +1,51 @@
+table Profil_Horaire
+	lineageTag: 27ba22cc-cd66-566f-8163-e37e5c8dd7ee
+
+	column segment
+		dataType: string
+		lineageTag: 78d707a8-1ae9-5276-afc9-0cd8c1f8adcd
+		summarizeBy: none
+		sourceColumn: segment
+
+	column saison
+		dataType: string
+		lineageTag: 48dbd68b-a5ac-5544-85d3-7a897de894a8
+		summarizeBy: none
+		sourceColumn: saison
+
+	column type_jour
+		dataType: string
+		lineageTag: 749e1bea-40de-5d12-acb4-02354e99cf4d
+		summarizeBy: none
+		sourceColumn: type_jour
+
+	column id_temps
+		dataType: int64
+		isHidden
+		lineageTag: e427e9e9-35c8-5e96-aaf5-5375ef80fa22
+		summarizeBy: none
+		sourceColumn: id_temps
+
+	column kwh_total
+		dataType: double
+		lineageTag: 2c773f11-2d0d-5c79-97b7-f72e462a78ae
+		summarizeBy: none
+		sourceColumn: kwh_total
+
+	column nb_mesures
+		dataType: int64
+		lineageTag: 2a8e427b-ca81-5c2d-8dcf-5f134ff863bc
+		summarizeBy: none
+		sourceColumn: nb_mesures
+
+	partition Profil_Horaire = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="profil_horaire"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"segment", "saison", "type_jour", "id_temps", "kwh_total", "nb_mesures"})
+				in
+				    Colonnes

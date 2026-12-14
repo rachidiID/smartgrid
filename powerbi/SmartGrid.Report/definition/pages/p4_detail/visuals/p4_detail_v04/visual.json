@@ -1,0 +1,209 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p4_detail_v04",
+  "position": {
+    "x": 16,
+    "y": 234,
+    "z": 400,
+    "width": 1248,
+    "height": 236,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "active": true,
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Courbe_Suspects"
+                    }
+                  },
+                  "Property": "debut_semaine"
+                }
+              },
+              "queryRef": "Courbe_Suspects.debut_semaine",
+              "nativeQueryRef": "debut_semaine",
+              "displayName": "Semaine"
+            },
+            {
+              "active": false,
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Courbe_Suspects"
+                    }
+                  },
+                  "Property": "date_complete"
+                }
+              },
+              "queryRef": "Courbe_Suspects.date_complete",
+              "nativeQueryRef": "date_complete",
+              "displayName": "Jour"
+            },
+            {
+              "active": false,
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Courbe_Suspects"
+                    }
+                  },
+                  "Property": "heure_libelle"
+                }
+              },
+              "queryRef": "Courbe_Suspects.heure_libelle",
+              "nativeQueryRef": "heure_libelle",
+              "displayName": "Demi-heure"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "kWh suspects"
+                }
+              },
+              "queryRef": "_Mesures.kWh suspects",
+              "nativeQueryRef": "kWh suspects",
+              "displayName": "kWh"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Courbe_Suspects"
+                  }
+                },
+                "Property": "debut_semaine"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D64545'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Consommation : utiliser les flèches pour descendre semaine > jour > demi-heure'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Consommation : utiliser les flèches pour descendre semaine > jour > demi-heure'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

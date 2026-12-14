@@ -1,0 +1,65 @@
+table Dim_Tarif
+	lineageTag: 3171b967-686c-5f9c-ae0c-385d1a728ab3
+
+	column sk_tarif
+		dataType: int64
+		isHidden
+		lineageTag: f8124b7b-ffa6-574b-9cee-a73caabc530f
+		summarizeBy: none
+		sourceColumn: sk_tarif
+
+	column code_tarif
+		dataType: string
+		lineageTag: 886bbd35-05ed-5714-bd85-7b1214d14f05
+		summarizeBy: none
+		sourceColumn: code_tarif
+
+	column libelle
+		dataType: string
+		lineageTag: 6d54a417-5779-5a8e-aea9-7a5f7d48135a
+		summarizeBy: none
+		sourceColumn: libelle
+
+	column prix_kwh_hp
+		dataType: double
+		lineageTag: e925d3be-e1a9-5567-a89c-d36e441011c1
+		summarizeBy: none
+		sourceColumn: prix_kwh_hp
+
+	column prix_kwh_hc
+		dataType: double
+		lineageTag: 8fcbf2b5-1404-55c9-ad8c-53f3aadb98d2
+		summarizeBy: none
+		sourceColumn: prix_kwh_hc
+
+	column date_debut
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: cbdb07a2-eb75-5e98-b8bb-f968f0ba6746
+		summarizeBy: none
+		sourceColumn: date_debut
+
+	column date_fin
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: b49ef109-cba9-5936-b53a-67d9f8cc7729
+		summarizeBy: none
+		sourceColumn: date_fin
+
+	column est_courant
+		dataType: boolean
+		lineageTag: 224c8576-24f3-5416-b4e6-83c5da2d4374
+		summarizeBy: none
+		sourceColumn: est_courant
+
+	partition Dim_Tarif = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_tarif"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"sk_tarif", "code_tarif", "libelle", "prix_kwh_hp", "prix_kwh_hc", "date_debut", "date_fin", "est_courant"})
+				in
+				    Colonnes

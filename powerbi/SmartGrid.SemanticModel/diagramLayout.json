@@ -1,0 +1,256 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Region",
+          "nodeLineageTag": "5c115d19-d273-52ef-b813-c8e0537c6520",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 300
+          },
+          "nodeIndex": "Dim_Zone",
+          "nodeLineageTag": "9324405c-3026-5351-9eab-3af8f10429f5",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 300,
+            "y": 0
+          },
+          "nodeIndex": "Dim_TypeClient",
+          "nodeLineageTag": "e6308ec0-864f-5e89-a4e2-dc7b0629b6ad",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 300,
+            "y": 300
+          },
+          "nodeIndex": "Dim_Client",
+          "nodeLineageTag": "ae5890f4-2590-5b46-8d44-982557d7d42d",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 660,
+            "y": 300
+          },
+          "nodeIndex": "Fait_Consommation",
+          "nodeLineageTag": "b6f61cf6-8c26-5258-a159-9affaf45314a",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 660,
+            "y": 20
+          },
+          "nodeIndex": "Fait_Facturation",
+          "nodeLineageTag": "df51e1b8-2d4e-5d7a-8df9-0adeec9ad03a",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 660,
+            "y": 620
+          },
+          "nodeIndex": "Fait_Incidents",
+          "nodeLineageTag": "52a044eb-cd71-586c-8fb2-aa8e8a0d2c58",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1000,
+            "y": 120
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "12b198ba-9636-5815-b78a-03773ffecb00",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1000,
+            "y": 460
+          },
+          "nodeIndex": "Dim_Temps",
+          "nodeLineageTag": "ff38e0a6-dba6-53aa-a4cf-41c4fcde388a",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 660,
+            "y": 900
+          },
+          "nodeIndex": "Dim_Tarif",
+          "nodeLineageTag": "3171b967-686c-5f9c-ae0c-385d1a728ab3",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 640
+          },
+          "nodeIndex": "Dim_Compteur",
+          "nodeLineageTag": "07a31cb2-b119-5e65-aa76-f799303c1613",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1000,
+            "y": 800
+          },
+          "nodeIndex": "Dim_Meteo",
+          "nodeLineageTag": "1510a9aa-3486-5967-9167-4b52f7c00c61",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1340,
+            "y": 420
+          },
+          "nodeIndex": "Profil_Horaire",
+          "nodeLineageTag": "27ba22cc-cd66-566f-8163-e37e5c8dd7ee",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1340,
+            "y": 120
+          },
+          "nodeIndex": "Meteo_Conso",
+          "nodeLineageTag": "3dcd6757-0bda-54ea-a2d0-8916d1e93057",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 640
+          },
+          "nodeIndex": "Suspects",
+          "nodeLineageTag": "e233430b-81d9-52fb-9966-e3c26c0f0b34",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 960
+          },
+          "nodeIndex": "Courbe_Suspects",
+          "nodeLineageTag": "93dfa8fc-5852-5e1d-8e0f-a8e57cee0bda",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 340,
+            "y": 960
+          },
+          "nodeIndex": "Historique_Compteur",
+          "nodeLineageTag": "c293eae9-9b32-59dd-9a34-e7928f0238d4",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1680,
+            "y": 120
+          },
+          "nodeIndex": "KPI_Objectifs",
+          "nodeLineageTag": "70e27d0a-0dcd-59ae-af55-1a63ef510280",
+          "size": {
+            "height": 260,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 55,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

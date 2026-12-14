@@ -1,0 +1,61 @@
+table Fait_Consommation
+	lineageTag: b6f61cf6-8c26-5258-a159-9affaf45314a
+
+	column id_date
+		dataType: int64
+		isHidden
+		lineageTag: 730a0096-e926-5c29-9916-a4380988ef7d
+		summarizeBy: none
+		sourceColumn: id_date
+
+	column id_temps
+		dataType: int64
+		isHidden
+		lineageTag: 971f56d7-9677-56c2-b37f-725918463e76
+		summarizeBy: none
+		sourceColumn: id_temps
+
+	column id_client_sk
+		dataType: int64
+		isHidden
+		lineageTag: 884ed953-dda0-5aab-a6fd-62598e84d698
+		summarizeBy: none
+		sourceColumn: id_client_sk
+
+	column sk_compteur
+		dataType: int64
+		isHidden
+		lineageTag: 26318f9b-2e93-53ad-8385-7624b7d5cc87
+		summarizeBy: none
+		sourceColumn: sk_compteur
+
+	column sk_tarif
+		dataType: int64
+		isHidden
+		lineageTag: f1466d8a-3088-5c9c-8dc8-ab62e531ee2d
+		summarizeBy: none
+		sourceColumn: sk_tarif
+
+	column kwh
+		dataType: double
+		lineageTag: f67ea2b1-51da-5a15-9d4e-22c83dccfab9
+		summarizeBy: none
+		sourceColumn: kwh
+
+	column montant_estime
+		dataType: double
+		lineageTag: 527c475e-52ed-5974-83c3-e584c20b61af
+		summarizeBy: none
+		sourceColumn: montant_estime
+
+	partition Fait_Consommation = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="fait_consommation"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_date", "id_temps", "id_client_sk", "sk_compteur", "sk_tarif", "kwh", "montant_estime"})
+				in
+				    Colonnes

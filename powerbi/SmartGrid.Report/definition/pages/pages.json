@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "p1_strategique",
+    "p2_tactique",
+    "p3_operationnelle",
+    "p4_detail",
+    "p5_controle",
+    "t_zone",
+    "t_segment"
+  ],
+  "activePageName": "p1_strategique"
+}

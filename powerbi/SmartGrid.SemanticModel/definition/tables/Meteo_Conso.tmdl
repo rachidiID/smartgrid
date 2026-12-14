@@ -1,0 +1,51 @@
+table Meteo_Conso
+	lineageTag: 3dcd6757-0bda-54ea-a2d0-8916d1e93057
+
+	column date_complete
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 4b6b9460-3d7b-54b3-9f13-f27ea9fdacc6
+		summarizeBy: none
+		sourceColumn: date_complete
+
+	column nom_region
+		dataType: string
+		lineageTag: 53d4fb00-49df-5433-b861-26cdcb6fd4ed
+		summarizeBy: none
+		sourceColumn: nom_region
+
+	column segment
+		dataType: string
+		lineageTag: c02a139c-4efb-5850-b276-93252b95163b
+		summarizeBy: none
+		sourceColumn: segment
+
+	column temperature_moy
+		dataType: double
+		lineageTag: 09c7fb68-eab7-5904-8a1f-4e22ca86c46c
+		summarizeBy: none
+		sourceColumn: temperature_moy
+
+	column nb_clients
+		dataType: int64
+		lineageTag: 0b31de94-e837-58ba-8411-647040c69e0f
+		summarizeBy: none
+		sourceColumn: nb_clients
+
+	column kwh
+		dataType: double
+		lineageTag: aa46d1e2-1a37-5fea-b2a9-c3478721bb04
+		summarizeBy: none
+		sourceColumn: kwh
+
+	partition Meteo_Conso = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="meteo_conso"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"date_complete", "nom_region", "segment", "temperature_moy", "nb_clients", "kwh"})
+				in
+				    Colonnes

@@ -1,0 +1,505 @@
+table _Mesures
+	lineageTag: 268e0c24-2e2a-56db-9188-d47b76bb2aba
+
+	/// Énergie mesurée par les compteurs intelligents (2025)
+	measure 'Conso Compteurs MWh' = DIVIDE ( SUM ( Fait_Consommation[kwh] ), 1000 )
+		formatString: #,0.0
+		displayFolder: 1. Consommation
+		lineageTag: d3bfc734-ed7a-5e7a-907f-fc21e2d7227f
+
+	/// Énergie facturée par l'ancien système (2024)
+	measure 'Conso Facturée MWh' = DIVIDE ( SUM ( Fait_Facturation[kwh_facture] ), 1000 )
+		formatString: #,0.0
+		displayFolder: 1. Consommation
+		lineageTag: 5166dfd1-6892-56e6-b180-11da19a72128
+
+	/// Consommation totale, en MWh
+	measure 'Conso MWh' =
+			// Compteurs intelligents quand ils existent, sinon facturation de l'ancien système :
+			// sans cela, la consommation 2024 serait vide et la variation incalculable
+			COALESCE ( [Conso Compteurs MWh], [Conso Facturée MWh] )
+		formatString: #,0.0
+		displayFolder: 1. Consommation
+		lineageTag: cf60e2d5-5458-5f0f-8bc7-a433a2cf8364
+
+	/// Consommation de la même période de l'année précédente, en MWh
+	measure 'Conso N-1' =
+			// Formule du sujet : même période, un an plus tôt (Dim_Date est marquée table de dates)
+			CALCULATE ( [Conso MWh], SAMEPERIODLASTYEAR ( Dim_Date[date_complete] ) )
+		formatString: #,0.0
+		displayFolder: 1. Consommation
+		lineageTag: dc7b116b-a82d-5c0e-9e2b-d923dfcf78d9
+
+	/// Croissance de la demande par rapport à l'année précédente
+	measure 'Variation %' = DIVIDE ( [Conso MWh] - [Conso N-1], [Conso N-1] )
+		formatString: +0.00 %;-0.00 %;0.00 %
+		displayFolder: 1. Consommation
+		lineageTag: a0702cf5-007c-5186-94a9-039b5be82489
+
+	/// Chiffre d'affaires estimé avec le tarif en vigueur à la date de consommation (SCD 2)
+	measure 'CA M FCFA' = DIVIDE ( SUM ( Fait_Consommation[montant_estime] ), 1000000 )
+		formatString: #,0.0
+		displayFolder: 1. Consommation
+		lineageTag: c931e1a7-4741-5840-89c0-c48e33211cd9
+
+	/// 1 = pas de pointe marquée
+	measure 'Facteur de pointe' =
+			// Charge moyenne des 8 demi-heures de pointe / charge moyenne des 48 demi-heures
+			DIVIDE (
+			    DIVIDE ( CALCULATE ( SUM ( Fait_Consommation[kwh] ), Dim_Temps[est_pointe] = TRUE () ), 8 ),
+			    DIVIDE ( SUM ( Fait_Consommation[kwh] ), 48 )
+			)
+		formatString: 0.000
+		displayFolder: 1. Consommation
+		lineageTag: 1563edb9-9389-5d78-b114-11bcd9f47430
+
+	/// Part de l'énergie consommée en heures creuses
+	measure 'Part HC %' =
+			// Formule du sujet : énergie des heures creuses / énergie totale
+			DIVIDE (
+			    CALCULATE ( [Conso MWh], Dim_Temps[est_heure_pleine] = FALSE () ),
+			    [Conso MWh]
+			)
+		formatString: 0.00 %
+		displayFolder: 1. Consommation
+		lineageTag: 05d3497b-06d4-5682-b901-77d941c6b6ff
+
+	/// Clients desservis : dénominateur du SAIDI et du SAIFI
+	measure 'Nb clients' =
+			// Une coupure touche une zone, pas un segment : le filtre Segment est ignoré
+			CALCULATE ( DISTINCTCOUNT ( Dim_Client[id_client] ), REMOVEFILTERS ( Dim_TypeClient ) )
+		formatString: #,0
+		displayFolder: 2. Qualité de service
+		lineageTag: 7f12e08f-54f3-5992-869c-35568f4380c4
+
+	/// Durée moyenne de coupure subie par client, en minutes
+	measure SAIDI =
+			// Formule du sujet : somme (durée x clients impactés) / nombre de clients
+			DIVIDE (
+			    SUMX ( Fait_Incidents, Fait_Incidents[duree_minutes] * Fait_Incidents[nb_clients_impactes] ),
+			    [Nb clients]
+			)
+		formatString: #,0.0
+		displayFolder: 2. Qualité de service
+		lineageTag: 3c5c668d-2699-5ea3-ac8f-e83cd8add9b1
+
+	/// Nombre moyen de coupures subies par client
+	measure SAIFI = DIVIDE ( SUM ( Fait_Incidents[nb_clients_impactes] ), [Nb clients] )
+		formatString: 0.00
+		displayFolder: 2. Qualité de service
+		lineageTag: 5c7643a4-e9c0-5a06-8b87-2b5ab933687f
+
+	/// Nombre d'incidents réseau
+	measure 'Nb coupures' = COUNTROWS ( Fait_Incidents ) + 0
+		formatString: #,0
+		displayFolder: 2. Qualité de service
+		lineageTag: b6ec9279-47fc-5255-97dd-d88b915563c3
+
+	/// Durée moyenne d'un incident
+	measure 'Durée moyenne coupure min' = AVERAGE ( Fait_Incidents[duree_minutes] )
+		formatString: #,0.0
+		displayFolder: 2. Qualité de service
+		lineageTag: c29e159d-23bf-5e95-8736-e40128c64590
+
+	/// Part des compteurs en chute de plus de 70 % hors suspension déclarée
+	measure 'Taux suspects %' = DIVIDE ( COUNTROWS ( Suspects ), DISTINCTCOUNT ( Dim_Client[id_client] ) )
+		formatString: 0.00 %
+		displayFolder: 3. Contrôle des pertes
+		lineageTag: 207de710-b95d-5322-a0e0-00d27cca3095
+
+	/// Chute inexpliquée : à contrôler sur le terrain
+	measure 'Fraudes probables' = CALCULATE ( COUNTROWS ( Suspects ), Suspects[priorite] = 1 ) + 0
+		formatString: #,0
+		displayFolder: 3. Contrôle des pertes
+		lineageTag: 75a3ab9f-7cae-5ac3-bc3d-44d8b681ad42
+
+	/// Chute expliquée par un compteur en panne
+	measure 'Pannes déclarées' = CALCULATE ( COUNTROWS ( Suspects ), Suspects[priorite] = 2 ) + 0
+		formatString: #,0
+		displayFolder: 3. Contrôle des pertes
+		lineageTag: 10831d25-6ae9-522b-a478-2cd00c85178d
+
+	/// Énergie des compteurs suspects sélectionnés
+	measure 'kWh suspects' = SUM ( Courbe_Suspects[kwh] )
+		formatString: #,0.0
+		displayFolder: 3. Contrôle des pertes
+		lineageTag: f317636b-8b51-5493-b35f-c0e5a84bb765
+
+	/// Courbe de charge à la demi-heure
+	measure 'kWh moyen 30 min' = AVERAGE ( Courbe_Suspects[kwh] )
+		formatString: 0.000
+		displayFolder: 3. Contrôle des pertes
+		lineageTag: 14159985-d469-5725-917b-930f83f33ad3
+
+	/// kWh moyen par compteur et par demi-heure
+	measure 'Charge moyenne 30 min' = DIVIDE ( SUM ( Profil_Horaire[kwh_total] ), SUM ( Profil_Horaire[nb_mesures] ) )
+		formatString: 0.000
+		displayFolder: 4. Profils et météo
+		lineageTag: 061d7f39-1c5f-5f67-9270-f12fd5acdd14
+
+	/// Forme de la courbe de charge, indépendamment du volume
+	measure 'Indice de charge' =
+			// 1 = charge moyenne du segment : compare des segments de tailles très différentes
+			DIVIDE (
+			    [Charge moyenne 30 min],
+			    CALCULATE ( [Charge moyenne 30 min], REMOVEFILTERS ( Dim_Temps ) )
+			)
+		formatString: 0.00
+		displayFolder: 4. Profils et météo
+		lineageTag: 08c9695b-6cb0-596a-9388-b95f3541f11f
+
+	/// Énergie par tranche horaire
+	measure 'Profil MWh' = DIVIDE ( SUM ( Profil_Horaire[kwh_total] ), 1000 )
+		formatString: #,0.0
+		displayFolder: 4. Profils et météo
+		lineageTag: 5b05f561-1fca-505b-b0bb-0f49afe8a580
+
+	/// Température moyenne du jour (°C)
+	measure 'Température moyenne' = AVERAGE ( Meteo_Conso[temperature_moy] )
+		formatString: 0.0
+		displayFolder: 4. Profils et météo
+		lineageTag: 6dc81710-d5e1-5da6-9781-3b39b62f9c7d
+
+	/// Consommation quotidienne moyenne d'un client
+	measure 'kWh par client et jour' = DIVIDE ( SUM ( Meteo_Conso[kwh] ), SUM ( Meteo_Conso[nb_clients] ) )
+		formatString: 0.00
+		displayFolder: 4. Profils et météo
+		lineageTag: 35115b62-a713-579f-95f5-ac1e55cfa0ab
+
+	/// Les objectifs de volume sont fixés pour le réseau entier et l'année entière
+	measure 'Périmètre filtré' =
+			// VRAI si la page porte sur une partie du réseau ou de l'année
+			ISFILTERED ( Dim_Region[nom_region] )
+			    || ISFILTERED ( Dim_Zone[quartier] )
+			    || ISFILTERED ( Dim_TypeClient[segment] )
+			    || ISFILTERED ( Dim_Date[nom_mois] )
+			    || ISFILTERED ( Dim_Date[mois_court] )
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: e9638d62-5b83-5838-bb10-73942b3f1eb8
+
+	/// Valeur réalisée de l'indicateur de la ligne
+	measure 'Valeur KPI' =
+			// Une seule mesure pour les 8 lignes du tableau : la ligne courante choisit le calcul
+			SWITCH (
+			    SELECTEDVALUE ( KPI_Objectifs[code_kpi] ),
+			    "conso_mwh", [Conso MWh],
+			    "variation_n1_pct", [Variation %] * 100,
+			    "facteur_pointe", [Facteur de pointe],
+			    "part_hc_pct", [Part HC %] * 100,
+			    "saidi_min_client", [SAIDI],
+			    "saifi_coupures_client", [SAIFI],
+			    "taux_suspects_pct", [Taux suspects %] * 100,
+			    "ca_millions_fcfa", [CA M FCFA]
+			)
+		formatString: #,0.00
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: bb72c16a-170f-56f8-b229-6544596cbae9
+
+	/// Cible fixée avec la direction
+	measure 'Objectif KPI' = SELECTEDVALUE ( KPI_Objectifs[objectif] )
+		formatString: #,0.##
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: eed9704f-14c8-5d9d-a6b3-c046073cc489
+
+	/// Vert, Orange, Rouge ou n/a
+	measure 'Statut KPI' =
+			// Même règle que la vue SQL mart.v_kpi_tableau
+			VAR v = [Valeur KPI]
+			VAR o = [Objectif KPI]
+			VAR s = SELECTEDVALUE ( KPI_Objectifs[seuil_orange] )
+			VAR hausse = SELECTEDVALUE ( KPI_Objectifs[sens] ) = "hausse"
+			// Un volume (MWh, FCFA) filtré ne se compare pas à l'objectif du réseau entier
+			VAR volume = SELECTEDVALUE ( KPI_Objectifs[code_kpi] ) IN { "conso_mwh", "ca_millions_fcfa" }
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( o ) || ISBLANK ( v ), BLANK (),
+			        volume && [Périmètre filtré], "n/a",
+			        ( hausse && v >= o ) || ( NOT hausse && v <= o ), "Vert",
+			        ( hausse && v >= s ) || ( NOT hausse && v <= s ), "Orange",
+			        "Rouge"
+			    )
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: 50e50fd5-d5f6-50a0-a25c-d9860e1a13d7
+
+	/// Couleur associée au statut
+	measure 'Couleur statut' = SWITCH ( [Statut KPI], "Vert", "#2E9E6B", "Orange", "#F2A541", "Rouge", "#D64545", "#8A94A6" )
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: 758646b7-9172-5a5c-9563-a8c96816567c
+
+	/// 100 % ou plus = objectif atteint
+	measure 'Atteinte KPI %' =
+			IF (
+			    [Statut KPI] <> "n/a",
+			    IF (
+			        SELECTEDVALUE ( KPI_Objectifs[sens] ) = "hausse",
+			        DIVIDE ( [Valeur KPI], [Objectif KPI] ),
+			        DIVIDE ( [Objectif KPI], [Valeur KPI] )
+			    )
+			)
+		formatString: 0 %
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: 9a0ac749-9c8f-5eee-a81e-3b3bc6430ff1
+
+	/// Phrase affichée sous chaque carte
+	measure 'Sous-titre KPI' =
+			VAR o = [Objectif KPI]
+			VAR cible = FORMAT ( o, IF ( o = INT ( o ), "#,0", "#,0.00" ), "fr-FR" )
+			RETURN
+			    SWITCH (
+			        [Statut KPI],
+			        "Vert", "✔ objectif " & cible & " atteint",
+			        "Orange", "▲ proche de l'objectif " & cible,
+			        "Rouge", "✖ loin de l'objectif " & cible,
+			        "Sélection partielle : objectif réseau non comparable"
+			    )
+		displayFolder: 5. Objectifs et statuts
+		lineageTag: 14cca40f-2ee5-5adf-b378-e83749fe33db
+
+	measure 'Sous-titre Conso' = CALCULATE ( [Sous-titre KPI], KPI_Objectifs[code_kpi] = "conso_mwh" )
+		displayFolder: 6. Habillage
+		lineageTag: 5156fa75-2dff-5890-9026-6b531931b307
+
+	measure 'Couleur Conso' = CALCULATE ( [Couleur statut], KPI_Objectifs[code_kpi] = "conso_mwh" )
+		displayFolder: 6. Habillage
+		lineageTag: 4fea09a2-5ba0-5330-ae47-29bf8ad975c9
+
+	measure 'Sous-titre Variation' = CALCULATE ( [Sous-titre KPI], KPI_Objectifs[code_kpi] = "variation_n1_pct" )
+		displayFolder: 6. Habillage
+		lineageTag: f3cc408d-e50e-5048-a128-4fdedeade584
+
+	measure 'Couleur Variation' = CALCULATE ( [Couleur statut], KPI_Objectifs[code_kpi] = "variation_n1_pct" )
+		displayFolder: 6. Habillage
+		lineageTag: a8871587-7560-5b23-8234-2396f55dafc4
+
+	measure 'Sous-titre CA' = CALCULATE ( [Sous-titre KPI], KPI_Objectifs[code_kpi] = "ca_millions_fcfa" )
+		displayFolder: 6. Habillage
+		lineageTag: 557dc8d7-1b34-5f03-8474-05018ad88b25
+
+	measure 'Couleur CA' = CALCULATE ( [Couleur statut], KPI_Objectifs[code_kpi] = "ca_millions_fcfa" )
+		displayFolder: 6. Habillage
+		lineageTag: e4b09eee-31fb-592d-ac71-e1c0d00632cd
+
+	measure 'Sous-titre SAIDI' = CALCULATE ( [Sous-titre KPI], KPI_Objectifs[code_kpi] = "saidi_min_client" )
+		displayFolder: 6. Habillage
+		lineageTag: 72b6d2f7-ffc4-5548-88ba-fae129ed0825
+
+	measure 'Couleur SAIDI' = CALCULATE ( [Couleur statut], KPI_Objectifs[code_kpi] = "saidi_min_client" )
+		displayFolder: 6. Habillage
+		lineageTag: eb329de9-f056-5942-8d6e-1fef0e80910f
+
+	measure 'Sous-titre Suspects' = CALCULATE ( [Sous-titre KPI], KPI_Objectifs[code_kpi] = "taux_suspects_pct" )
+		displayFolder: 6. Habillage
+		lineageTag: be290ea4-0398-56a1-95dd-1380560b4570
+
+	measure 'Couleur Suspects' = CALCULATE ( [Couleur statut], KPI_Objectifs[code_kpi] = "taux_suspects_pct" )
+		displayFolder: 6. Habillage
+		lineageTag: c1cdb668-96a4-5558-8be5-b37c2355d5d1
+
+	measure Périmètre =
+			VAR r = IF ( ISFILTERED ( Dim_Region[nom_region] ),
+			             CONCATENATEX ( VALUES ( Dim_Region[nom_region] ), Dim_Region[nom_region], ", " ),
+			             "Tout le réseau" )
+			VAR z = IF ( ISFILTERED ( Dim_Zone[quartier] ),
+			             " · " & CONCATENATEX ( VALUES ( Dim_Zone[quartier] ), Dim_Zone[quartier], ", " ), "" )
+			VAR s = IF ( ISFILTERED ( Dim_TypeClient[segment] ),
+			             " · " & CONCATENATEX ( VALUES ( Dim_TypeClient[segment] ), Dim_TypeClient[segment], ", " ), "" )
+			VAR mo = IF ( ISFILTERED ( Dim_Date[nom_mois] ),
+			             " · " & CONCATENATEX ( VALUES ( Dim_Date[nom_mois] ), Dim_Date[nom_mois], ", " ), "" )
+			RETURN r & z & s & mo
+		displayFolder: 6. Habillage
+		lineageTag: 1d478563-2d52-5042-9cf9-4ea7797db561
+
+	measure 'Message stratégique' =
+			VAR rouges =
+			    COUNTROWS ( FILTER ( ALL ( KPI_Objectifs[code_kpi] ), [Statut KPI] = "Rouge" ) ) + 0
+			RETURN
+			    [Périmètre] & " · demande " & FORMAT ( [Variation %], "+0.0 %;-0.0 %", "fr-FR" )
+			        & " vs 2024 · " & rouges & " indicateur(s) sur 8 au rouge" 
+		displayFolder: 6. Habillage
+		lineageTag: ddac2c19-acb0-5319-944a-879ebfcfae60
+
+	measure 'Message tactique' =
+			VAR top3 =
+			    CONCATENATEX (
+			        TOPN ( 3, VALUES ( Dim_Zone[quartier] ), [SAIDI], DESC ),
+			        Dim_Zone[quartier], ", ", [SAIDI], DESC
+			    )
+			RETURN [Périmètre] & " · coupures les plus longues : " & top3
+		displayFolder: 6. Habillage
+		lineageTag: e275d251-bef3-50c4-95af-39982694a82b
+
+	measure 'Message opérationnel' =
+			[Périmètre] & " · " & [Fraudes probables] & " compteur(s) à contrôler en priorité et "
+			    & [Pannes déclarées] & " panne(s) déclarée(s) · clic sur une ligne pour filtrer, clic droit > Extraire" 
+		displayFolder: 6. Habillage
+		lineageTag: 58d98a23-9d3b-5ab4-831a-ec9342c5972d
+
+	measure 'Message détail' =
+			IF (
+			    HASONEVALUE ( Suspects[id_compteur] ),
+			    SELECTEDVALUE ( Suspects[id_compteur] ) & " · " & SELECTEDVALUE ( Suspects[nom_client] )
+			        & " · " & SELECTEDVALUE ( Suspects[quartier] )
+			        & " · chute de " & FORMAT ( SELECTEDVALUE ( Suspects[baisse_pct] ), "0.0", "fr-FR" ) & " %",
+			    "Ouvrir cette page par un clic droit sur un compteur (Extraire)"
+			)
+		displayFolder: 6. Habillage
+		lineageTag: f8e53d08-efe9-56bc-9855-7356ca0263ca
+
+	measure 'Titre évolution' =
+			VAR mois = VALUES ( Dim_Date[mois_court] )
+			VAR n = COUNTROWS ( FILTER ( mois, [Conso MWh] > [Conso N-1] ) ) + 0
+			RETURN "La consommation dépasse 2024 sur " & n & " mois sur " & COUNTROWS ( mois ) & " (MWh)" 
+		displayFolder: 6. Habillage
+		lineageTag: 6c3cd24a-1dc2-5a17-b763-3c2703044a28
+
+	measure 'Titre CA' =
+			VAR top1 = TOPN ( 1, ALLSELECTED ( Dim_Region[nom_region] ), [CA M FCFA] )
+			VAR part =
+			    DIVIDE ( CALCULATE ( [CA M FCFA], top1 ), CALCULATE ( [CA M FCFA], ALLSELECTED ( Dim_Region[nom_region] ) ) )
+			VAR nb = COUNTROWS ( ALLSELECTED ( Dim_Region[nom_region] ) )
+			RETURN
+			    // une seule région filtrée : « en tête : 100 % » n'aurait aucun sens, on donne le montant
+			    IF (
+			        nb = 1,
+			        SELECTEDVALUE ( Dim_Region[nom_region] ) & " : "
+			            & FORMAT ( [CA M FCFA], "0.0", "fr-FR" ) & " M FCFA de chiffre d'affaires",
+			        CONCATENATEX ( top1, Dim_Region[nom_region] ) & " en tête : "
+			            & FORMAT ( part, "0 %", "fr-FR" ) & " du chiffre d'affaires (M FCFA)"
+			    )
+		displayFolder: 6. Habillage
+		lineageTag: 08de35ff-544b-57d0-bd0a-eab32f8b5879
+
+	measure 'Titre pointe' =
+			VAR f =
+			    CALCULATE (
+			        DIVIDE (
+			            CALCULATE ( [Charge moyenne 30 min], Dim_Temps[tranche] = "Pointe soir" ),
+			            CALCULATE ( [Charge moyenne 30 min], REMOVEFILTERS ( Dim_Temps ) )
+			        ),
+			        Dim_TypeClient[segment] = "Ménage"
+			    )
+			RETURN "De 18 h à 22 h, les ménages consomment " & FORMAT ( f, "0.0", "fr-FR" ) & " fois leur moyenne" 
+		displayFolder: 6. Habillage
+		lineageTag: 0b410fc3-ef02-56e4-b494-3c3fb2aad566
+
+	measure 'Titre tranches' =
+			VAR part =
+			    CALCULATE (
+			        DIVIDE ( CALCULATE ( [Profil MWh], Dim_Temps[tranche] = "Pointe soir" ), [Profil MWh] ),
+			        Dim_TypeClient[segment] = "Ménage"
+			    )
+			RETURN "La pointe du soir pèse " & FORMAT ( part, "0 %", "fr-FR" ) & " de l'énergie des ménages" 
+		displayFolder: 6. Habillage
+		lineageTag: 288ac605-af6b-56f2-9091-f7a892bc9ab2
+
+	measure 'Titre météo' =
+			// Droite de régression sur les points (jour, région) des ménages
+			VAR points =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            SUMMARIZE ( Meteo_Conso, Meteo_Conso[date_complete], Meteo_Conso[nom_region] ),
+			            "@x", [Température moyenne],
+			            "@y", [kWh par client et jour]
+			        ),
+			        Dim_TypeClient[segment] = "Ménage"
+			    )
+			VAR mx = AVERAGEX ( points, [@x] )
+			VAR my = AVERAGEX ( points, [@y] )
+			VAR sxy = SUMX ( points, ( [@x] - mx ) * ( [@y] - my ) )
+			VAR sxx = SUMX ( points, ( [@x] - mx ) * ( [@x] - mx ) )
+			VAR syy = SUMX ( points, ( [@y] - my ) * ( [@y] - my ) )
+			RETURN
+			    "Ménages : " & FORMAT ( DIVIDE ( sxy, sxx ), "+0.00;-0.00", "fr-FR" ) & " kWh par jour et par °C (r = "
+			        & FORMAT ( DIVIDE ( sxy, SQRT ( sxx * syy ) ), "0.00", "fr-FR" ) & ")" 
+		displayFolder: 6. Habillage
+		lineageTag: ed7ed260-dc0a-5722-a9d1-8540009d3c22
+
+	measure 'Titre SAIDI' =
+			VAR top1 = TOPN ( 1, VALUES ( Dim_Zone[quartier] ), [SAIDI], DESC )
+			RETURN
+			    CONCATENATEX ( top1, Dim_Zone[quartier] ) & " : " & FORMAT ( CALCULATE ( [SAIDI], top1 ), "#,0", "fr-FR" )
+			        & " min de coupure par client, priorité de maintenance" 
+		displayFolder: 6. Habillage
+		lineageTag: a373beca-fa56-5323-a8a7-d62e512bcb4f
+
+	measure 'Titre suspects' =
+			[Fraudes probables] & " fraudes probables et " & [Pannes déclarées]
+			    & " pannes, fraudes d'abord, puis par baisse décroissante" 
+		displayFolder: 6. Habillage
+		lineageTag: 229f1b87-d673-5d58-81f6-4bfc4a2b52c7
+
+	measure 'Titre courbe' =
+			VAR avant = CALCULATE ( [kWh moyen 30 min], Courbe_Suspects[periode] = "Avant la chute" )
+			VAR pendant = CALCULATE ( [kWh moyen 30 min], Courbe_Suspects[periode] = "Pendant la chute" )
+			RETURN "Pendant la chute, il reste " & FORMAT ( DIVIDE ( pendant, avant ), "0 %", "fr-FR" )
+			    & " de la consommation habituelle" 
+		displayFolder: 6. Habillage
+		lineageTag: 9355798b-ab48-5253-8962-1bf5ff2aeddd
+
+	measure 'Titre hebdo' =
+			IF (
+			    HASONEVALUE ( Suspects[id_compteur] ),
+			    SELECTEDVALUE ( Suspects[id_compteur] ) & " : consommation hebdomadaire (kWh)",
+			    "Cumul des compteurs suspects (cliquer sur une ligne pour en isoler un)"
+			)
+		displayFolder: 6. Habillage
+		lineageTag: ca4c5ec7-442a-5b26-94f0-6f14c31d2fe6
+
+	measure 'Titre infobulle zone' = SELECTEDVALUE ( Dim_Zone[quartier], "Plusieurs zones" ) & " · " & SELECTEDVALUE ( Dim_Zone[nom_region], "" )
+		displayFolder: 6. Habillage
+		lineageTag: 93dd29ce-e4e3-5d81-ab5f-c4fb4ca626e9
+
+	measure 'Titre infobulle segment' =
+			SELECTEDVALUE ( Dim_TypeClient[segment], "Tous les segments" )
+			    & " · " & SELECTEDVALUE ( Dim_Region[nom_region], "Tout le réseau" )
+		displayFolder: 6. Habillage
+		lineageTag: 26669dfd-e9bc-587d-9560-fa7b43179220
+
+	/// Valeur calculée par la vue SQL mart.v_kpi_annuel
+	measure 'Valeur entrepôt (SQL)' = SELECTEDVALUE ( KPI_Objectifs[valeur_sql] )
+		formatString: #,0.00
+		displayFolder: 7. Contrôle DAX = SQL
+		lineageTag: a2142e55-31ac-57f3-94a3-2da9b0b3703a
+
+	/// 0 = le modèle Power BI reproduit exactement l'entrepôt
+	measure 'Écart DAX - SQL' =
+			// Comparaison à la précision de la vue SQL (1 à 3 décimales selon l'indicateur)
+			ROUND ( [Valeur KPI], SELECTEDVALUE ( KPI_Objectifs[decimales] ) ) - [Valeur entrepôt (SQL)]
+		formatString: #,0.000
+		displayFolder: 7. Contrôle DAX = SQL
+		lineageTag: b1bfb362-ee4f-51b0-b768-66c8cdbfedb1
+
+	measure 'Indicateurs conformes' =
+			VAR ok =
+			    COUNTROWS ( FILTER ( ALL ( KPI_Objectifs[code_kpi] ), ABS ( [Écart DAX - SQL] ) < 0.0005 ) ) + 0
+			RETURN ok & " / " & COUNTROWS ( ALL ( KPI_Objectifs[code_kpi] ) ) & " indicateurs identiques" 
+		displayFolder: 7. Contrôle DAX = SQL
+		lineageTag: e5482ded-777a-51f7-9387-cd3db7ece909
+
+	/// 0 % = le chiffre d'affaires de l'entrepôt applique bien le bon tarif à la bonne date
+	measure 'Écart contrôle CA %' =
+			// Recalcule le CA ligne à ligne avec le prix de la version de tarif (SCD 2) en vigueur
+			VAR recalcul =
+			    SUMX (
+			        Fait_Consommation,
+			        Fait_Consommation[kwh]
+			            * IF ( RELATED ( Dim_Temps[est_heure_pleine] ),
+			                   RELATED ( Dim_Tarif[prix_kwh_hp] ), RELATED ( Dim_Tarif[prix_kwh_hc] ) )
+			    )
+			VAR entrepot = SUM ( Fait_Consommation[montant_estime] )
+			RETURN DIVIDE ( recalcul - entrepot, entrepot )
+		formatString: 0.0000 %
+		displayFolder: 7. Contrôle DAX = SQL
+		lineageTag: 8bf9e1f1-a26a-5022-9ae7-8ba648d1645e
+
+	column Colonne
+		dataType: string
+		isHidden
+		lineageTag: 5768664f-a2b3-5e0c-9dd8-fcaf20ae4fdc
+		summarizeBy: none
+		sourceColumn: Colonne
+
+	partition _Mesures = m
+		mode: import
+		source = #table(type table [Colonne = text], {})

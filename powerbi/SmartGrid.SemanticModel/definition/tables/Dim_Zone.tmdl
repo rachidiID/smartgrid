@@ -1,0 +1,81 @@
+table Dim_Zone
+	lineageTag: 9324405c-3026-5351-9eab-3af8f10429f5
+
+	column id_zone
+		dataType: int64
+		isHidden
+		lineageTag: 06f50737-1e5f-5491-bf53-10e431fc27c2
+		summarizeBy: none
+		sourceColumn: id_zone
+
+	column code_zone
+		dataType: string
+		lineageTag: bd72b889-ff5b-5e94-967d-497c63a4b4e7
+		summarizeBy: none
+		sourceColumn: code_zone
+
+	column quartier
+		dataType: string
+		lineageTag: 4041e7d0-64ce-54d1-9b3b-b62060101267
+		summarizeBy: none
+		sourceColumn: quartier
+
+	column commune
+		dataType: string
+		lineageTag: 40b9363f-a785-5d5a-bcd0-1cc5ed5bd4cb
+		summarizeBy: none
+		sourceColumn: commune
+
+	column id_region
+		dataType: int64
+		isHidden
+		lineageTag: 064b6ae3-4dcb-533c-9786-ead7e0134707
+		summarizeBy: none
+		sourceColumn: id_region
+
+	column nom_region
+		dataType: string
+		lineageTag: e73df322-0038-5aa7-96ed-c5503dce66d7
+		summarizeBy: none
+		sourceColumn: nom_region
+
+	column latitude
+		dataType: double
+		dataCategory: Latitude
+		lineageTag: db0e80e1-44cf-5542-aa1f-424d7c35bb08
+		summarizeBy: none
+		sourceColumn: latitude
+
+	column longitude
+		dataType: double
+		dataCategory: Longitude
+		lineageTag: c8065f31-ea3f-58fe-9480-b803829bcd69
+		summarizeBy: none
+		sourceColumn: longitude
+
+	hierarchy Géographie
+		lineageTag: ab25b387-32e9-58a1-b3e6-4375d025903d
+
+		level Région
+			lineageTag: 0018ed08-b2a0-5111-bac3-71e8c4eb0623
+			column: nom_region
+
+		level Commune
+			lineageTag: 676b9d26-c62b-5c66-ac06-131d1ef9657b
+			column: commune
+
+		level Quartier
+			lineageTag: 66ff0fc8-6b61-5ab2-8823-7eadde1e13b2
+			column: quartier
+
+	partition Dim_Zone = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_zone"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_zone", "code_zone", "quartier", "commune", "id_region", "nom_region", "latitude", "longitude"})
+				in
+				    Colonnes

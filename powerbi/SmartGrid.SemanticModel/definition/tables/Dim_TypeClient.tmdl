@@ -1,0 +1,33 @@
+table Dim_TypeClient
+	lineageTag: e6308ec0-864f-5e89-a4e2-dc7b0629b6ad
+
+	column id_type_client
+		dataType: int64
+		isHidden
+		lineageTag: d36d4789-9d22-5e5c-99b8-517dbe9ba698
+		summarizeBy: none
+		sourceColumn: id_type_client
+
+	column segment
+		dataType: string
+		lineageTag: 8d286d24-c43d-5103-9586-350be9ba2e70
+		summarizeBy: none
+		sourceColumn: segment
+
+	column niveau_tension
+		dataType: string
+		lineageTag: e190ae22-5ec4-5977-8807-afbbda322651
+		summarizeBy: none
+		sourceColumn: niveau_tension
+
+	partition Dim_TypeClient = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_type_client"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_type_client", "segment", "niveau_tension"})
+				in
+				    Colonnes

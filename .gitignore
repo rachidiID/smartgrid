@@ -5,3 +5,7 @@ data/raw/
 cassandra/chargement.log
 *.dump
 rapport/_*
+
+# Cache local de Power BI Desktop (données recopiées, propres à chaque poste)
+.pbi/
+*.abf

@@ -1,0 +1,76 @@
+table Dim_Client
+	lineageTag: ae5890f4-2590-5b46-8d44-982557d7d42d
+
+	column id_client_sk
+		dataType: int64
+		isHidden
+		lineageTag: 2975d047-7ea7-5ccf-b7aa-0c29595e4f98
+		summarizeBy: none
+		sourceColumn: id_client_sk
+
+	column id_client
+		dataType: string
+		lineageTag: f36ea44d-0dd2-5a70-925b-5baf619c20f4
+		summarizeBy: none
+		sourceColumn: id_client
+
+	column nom_client
+		dataType: string
+		lineageTag: eb72de2c-8b9d-5a96-b3f0-ea7b1f4a7a0f
+		summarizeBy: none
+		sourceColumn: nom_client
+
+	column id_type_client
+		dataType: int64
+		isHidden
+		lineageTag: 4acab82f-57a4-5d4f-afe5-6190c1c7737a
+		summarizeBy: none
+		sourceColumn: id_type_client
+
+	column segment
+		dataType: string
+		lineageTag: c2b2492a-a124-52b4-8c49-da0bf99a7bcb
+		summarizeBy: none
+		sourceColumn: segment
+
+	column id_zone
+		dataType: int64
+		isHidden
+		lineageTag: 12254a72-c95e-5684-b61b-1a5d259b7cf4
+		summarizeBy: none
+		sourceColumn: id_zone
+
+	column puissance_kva
+		dataType: int64
+		lineageTag: aa554df5-66e6-5b29-b5f0-ee99aba85c98
+		summarizeBy: none
+		sourceColumn: puissance_kva
+
+	column code_tarif
+		dataType: string
+		lineageTag: 94a92755-912f-5a34-a244-acfa84133f93
+		summarizeBy: none
+		sourceColumn: code_tarif
+
+	hierarchy Clientèle
+		lineageTag: ee306c61-6df2-5f3a-a608-0dc5edf0b587
+
+		level Segment
+			lineageTag: e828ec2c-73df-5fb5-b25c-a94020d3380e
+			column: segment
+
+		level Client
+			lineageTag: 508153cb-c8f0-5217-8148-c06295e8cca0
+			column: nom_client
+
+	partition Dim_Client = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_client"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_client_sk", "id_client", "nom_client", "id_type_client", "segment", "id_zone", "puissance_kva", "code_tarif"})
+				in
+				    Colonnes

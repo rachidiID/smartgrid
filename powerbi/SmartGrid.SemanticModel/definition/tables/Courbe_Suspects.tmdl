@@ -1,0 +1,88 @@
+table Courbe_Suspects
+	lineageTag: 93dfa8fc-5852-5e1d-8e0f-a8e57cee0bda
+
+	column id_compteur
+		dataType: string
+		lineageTag: baede0b6-9e58-5260-832b-6184fb1b69b4
+		summarizeBy: none
+		sourceColumn: id_compteur
+
+	column date_complete
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 8580a2b6-781c-5dce-8af1-e8485d828be6
+		summarizeBy: none
+		sourceColumn: date_complete
+
+	column debut_semaine
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 5d23e9e4-0762-5846-af55-78bdde25fce3
+		summarizeBy: none
+		sourceColumn: debut_semaine
+
+	column id_temps
+		dataType: int64
+		isHidden
+		lineageTag: cdeff686-9959-5b84-839f-b172cef15e00
+		summarizeBy: none
+		sourceColumn: id_temps
+
+	column heure_libelle
+		dataType: string
+		lineageTag: b0fa01c5-5112-52b3-8fb0-19eee792dd82
+		summarizeBy: none
+		sourceColumn: heure_libelle
+		sortByColumn: id_temps
+
+	column heure_decimale
+		dataType: double
+		formatString: 0" h"
+		lineageTag: 14a15566-613b-57bb-8903-e4b5439f6625
+		summarizeBy: none
+		sourceColumn: heure_decimale
+
+	column kwh
+		dataType: double
+		lineageTag: 426c404f-86ea-54e2-bc74-9601b1621f5c
+		summarizeBy: none
+		sourceColumn: kwh
+
+	column periode
+		dataType: string
+		lineageTag: e859e77e-4e81-50e2-b1e5-3384f7218645
+		summarizeBy: none
+		sourceColumn: periode
+
+	column semaine_complete
+		dataType: boolean
+		lineageTag: a457a84a-6790-5b72-a398-3a753c9f34ee
+		summarizeBy: none
+		sourceColumn: semaine_complete
+
+	hierarchy 'Détail temporel'
+		lineageTag: 028c5eca-3ece-50aa-baf7-376e201ce673
+
+		level Semaine
+			lineageTag: 8affc3ec-ed8c-5fa1-847e-e8860a2a1192
+			column: debut_semaine
+
+		level Jour
+			lineageTag: edd72cee-38e3-55bf-9381-b7bc4c224213
+			column: date_complete
+
+		level 'Demi-heure'
+			lineageTag: d57a3133-8868-50d4-9f47-afb4bfc5f45c
+			column: heure_libelle
+
+	partition Courbe_Suspects = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="courbe_suspects"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_compteur", "date_complete", "debut_semaine", "id_temps", "heure_libelle", "heure_decimale", "kwh", "periode", "semaine_complete"})
+				in
+				    Colonnes

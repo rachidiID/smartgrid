@@ -1,0 +1,34 @@
+table Fait_Facturation
+	lineageTag: df51e1b8-2d4e-5d7a-8df9-0adeec9ad03a
+
+	column id_date
+		dataType: int64
+		isHidden
+		lineageTag: ee0b70f8-94c9-5487-9453-79f447e0d3b5
+		summarizeBy: none
+		sourceColumn: id_date
+
+	column id_client_sk
+		dataType: int64
+		isHidden
+		lineageTag: 79e7a7a2-12da-59af-8717-7d5559974dc6
+		summarizeBy: none
+		sourceColumn: id_client_sk
+
+	column kwh_facture
+		dataType: double
+		lineageTag: e36775ad-f7f7-55e3-994d-50b8c83584cc
+		summarizeBy: none
+		sourceColumn: kwh_facture
+
+	partition Fait_Facturation = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="facturation"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"id_date", "id_client_sk", "kwh_facture"})
+				in
+				    Colonnes

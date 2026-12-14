@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "p4_detail_v03",
+  "position": {
+    "x": 784,
+    "y": 126,
+    "z": 300,
+    "width": 480,
+    "height": 100,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Historique_Compteur"
+                    }
+                  },
+                  "Property": "statut"
+                }
+              },
+              "queryRef": "Historique_Compteur.statut",
+              "nativeQueryRef": "statut",
+              "displayName": "Statut"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Historique_Compteur"
+                    }
+                  },
+                  "Property": "motif_changement"
+                }
+              },
+              "queryRef": "Historique_Compteur.motif_changement",
+              "nativeQueryRef": "motif_changement",
+              "displayName": "Motif"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Historique_Compteur"
+                    }
+                  },
+                  "Property": "date_debut"
+                }
+              },
+              "queryRef": "Historique_Compteur.date_debut",
+              "nativeQueryRef": "date_debut",
+              "displayName": "Du"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Historique_Compteur"
+                    }
+                  },
+                  "Property": "date_fin"
+                }
+              },
+              "queryRef": "Historique_Compteur.date_fin",
+              "nativeQueryRef": "date_fin",
+              "displayName": "Au"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Historique_Compteur"
+                  }
+                },
+                "Property": "date_debut"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historique des statuts (SCD 2)'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historique des statuts (SCD 2)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+table Dim_Compteur
+	lineageTag: 07a31cb2-b119-5e65-aa76-f799303c1613
+
+	column sk_compteur
+		dataType: int64
+		isHidden
+		lineageTag: f12439e3-71f3-514b-9ee8-4e55bd314f41
+		summarizeBy: none
+		sourceColumn: sk_compteur
+
+	column id_compteur
+		dataType: string
+		lineageTag: 29a35d8f-e15f-5aff-87a8-93f53d531fd0
+		summarizeBy: none
+		sourceColumn: id_compteur
+
+	column modele
+		dataType: string
+		lineageTag: 3b467ace-0148-52ae-bf68-b7691404ae17
+		summarizeBy: none
+		sourceColumn: modele
+
+	column statut
+		dataType: string
+		lineageTag: 54613294-a160-5a42-98cd-9a9757840c49
+		summarizeBy: none
+		sourceColumn: statut
+
+	column date_debut
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 5159317a-4571-57d2-a9ce-ef386208ff10
+		summarizeBy: none
+		sourceColumn: date_debut
+
+	column date_fin
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 215d284d-5ad7-5687-8748-5a8a82e430c1
+		summarizeBy: none
+		sourceColumn: date_fin
+
+	column est_courant
+		dataType: boolean
+		lineageTag: 63c0ba6a-4a12-5d7d-935e-bbcf6dade1b6
+		summarizeBy: none
+		sourceColumn: est_courant
+
+	partition Dim_Compteur = m
+		mode: import
+		source =
+				let
+				    // Connexion à l'entrepôt ; serveur et base sont des paramètres
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Vue = Source{[Schema="pbi", Item="dim_compteur"]}[Data],
+				    // On ne garde que les colonnes utiles (pas les colonnes de navigation)
+				    Colonnes = Table.SelectColumns(Vue, {"sk_compteur", "id_compteur", "modele", "statut", "date_debut", "date_fin", "est_courant"})
+				in
+				    Colonnes
