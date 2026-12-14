@@ -98,25 +98,6 @@
 </table>
 </div>
 
-<!-- ===================================================================== SOMMAIRE -->
-<h1 class="front" style="page-break-before: avoid">Sommaire</h1>
-<!--TOC-->
-
-<div class="encadre" style="margin-top:14px">
-<b>En bref.</b> Nous avons construit une chaîne décisionnelle complète et reproductible (<code>docker compose up</code>) :
-500 compteurs simulés sur quatre villes du Bénin produisent <b>8,7 millions de mesures</b> demi-horaires en 2025,
-stockées dans <b>Cassandra</b> (5 tables, une par requête) avec un état temps réel dans <b>Redis</b>. Un <b>ETL Python
-incrémental</b> alimente un <b>entrepôt PostgreSQL en flocon</b> (fait partitionné par mois, SCD type 2 sur compteurs et
-tarifs) avec <b>10 contrôles qualité tous au vert</b> et une somme de contrôle des kWh exacte. Six vues matérialisées
-accélèrent les analyses (requête ROLLUP : <b>19,4 s → 2,4 ms</b>) et trois tableaux de bord <b>Metabase</b> servent la
-direction générale, les directions commerciale et technique et le contrôle des pertes. Les analyses aboutissent à trois
-recommandations chiffrées : offre heures creuses pour les commerces, maintenance préventive de cinq zones, et contrôle de
-20 compteurs suspects détectés avec une précision de 100 %.
-</div>
-
-<h1 class="front saut">Liste des figures et des tableaux</h1>
-<!--LISTES-->
-
 <!-- ===================================================================== 1 -->
 <h1 class="saut">1. Contexte, objectifs et démarche</h1>
 <p>Un distributeur d'électricité a déployé des compteurs intelligents chez ses clients (ménages, commerces, industries,
@@ -374,7 +355,7 @@ C aberrante corrigée) garde la traçabilité de chaque valeur.</p>
 <tr><td>Dim_Tarif</td><td>code, prix_kwh_hp, prix_kwh_hc, date_debut (= date d'effet), date_fin, est_courant</td><td><b>SCD type 2</b></td><td class="n">8</td></tr>
 <tr><td>Dim_Météo</td><td>température, humidité, précipitations, classe de température, catégorie (Pluvieux, Très chaud, Chaud, Sec-harmattan, Doux)</td><td>Rattachée par région, date et heure ; FK vers Dim_Région</td><td class="n">35 040</td></tr>
 </table>
-<p>Le dictionnaire de données complet (type, nullité, clés, description de chaque colonne) est donné en annexe B ; il est généré
+<p>Le dictionnaire de données complet (type, nullité, clés, description de chaque colonne) est donné en annexe ; il est généré
 à partir du catalogue de PostgreSQL, ce qui le garde synchronisé avec le DDL de <code>sql/dw/01_ddl_dw.sql</code>.</p>
 
 <h2>5.3 Partitionnement, index et SCD type 2</h2>
@@ -779,41 +760,7 @@ de réplication 3, un modèle de détection d'anomalies et l'orchestration de l'
 </ul>
 
 <!-- ===================================================================== ANNEXE -->
-<h1>Annexe A - Dépôt, reproduction et livrables</h1>
-<pre>smartgrid/
-├── docker-compose.yml              Cassandra · Redis · PostgreSQL · Metabase (profil bi)
-├── README.md                       installation et exécution pas à pas
-├── data/generer_donnees.py         générateur (option B) -> data/csv, data/raw, verite_terrain.json
-├── cassandra/01_schema.cql         modèle justifié · 02_insertions.cql · 03_requetes.cql (Q1-Q4)
-├── cassandra/charger_cassandra.py  chargement massif (batchs mono-partition, reprise sur erreur)
-├── redis/temps_reel.py             rejeu du flux temps réel · commandes.redis · executer_commandes.py
-├── sql/staging/01_staging.sql      couche staging
-├── sql/dw/01_ddl_dw.sql            entrepôt (flocon, partitions, SCD2, etl_log)
-├── sql/dw/02_dim_date_temps.sql    génération Dim_Date / Dim_Temps
-├── sql/dw/03_marts.sql             vues matérialisées et vues métier
-├── sql/dw/04_kpi_objectifs.sql     fiches KPI (objectifs, seuils) et vue colorée
-├── sql/olap/q1..q6_*.sql           requêtes OLAP et EXPLAIN ANALYZE
-├── etl/                            config · extraction · transformation · chargement · qualite · etl_main
-├── metabase/setup_metabase.py      construction des tableaux de bord · export/ (JSON)
-├── powerbi/MODELE_POWERBI.md       modèle Power BI : relations, hiérarchies, mesures DAX
-├── docs/                           schémas (Graphviz)
-└── rapport/                        rapport, note de synthèse, qualite/, captures/, figures/, build.py</pre>
-<pre>docker compose up -d cassandra redis postgres
-python data/generer_donnees.py --compteurs 500
-docker exec -i sg-cassandra cqlsh &lt; cassandra/01_schema.cql && python cassandra/charger_cassandra.py
-psql -h localhost -p 5434 -U smartgrid -f sql/staging/01_staging.sql -f sql/dw/01_ddl_dw.sql -f sql/dw/02_dim_date_temps.sql
-python etl/etl_main.py --jusqua 2025-06-30 && python etl/etl_main.py
-psql ... -f sql/dw/03_marts.sql -f sql/dw/04_kpi_objectifs.sql
-docker compose --profile bi up -d metabase && python metabase/setup_metabase.py</pre>
-<table data-t="Livrables et emplacements">
-<tr><th>Livrable</th><th>Emplacement</th></tr>
-<tr><td>A - Modèle Cassandra, scripts CQL et Redis, captures Q1-Q4</td><td><code>cassandra/</code>, <code>redis/</code>, <code>rapport/captures/A*</code></td></tr>
-<tr><td>B - Schéma, dictionnaire, DDL partitionné, SCD2</td><td><code>docs/modele_dw.*</code>, <code>sql/dw/01_ddl_dw.sql</code>, section 5</td></tr>
-<tr><td>C - Scripts ETL, etl_log, rapport qualité</td><td><code>etl/</code>, <code>dw.etl_log</code>, <code>rapport/qualite/</code></td></tr>
-<tr><td>D - Fiches KPI, requêtes OLAP, restitution, note de synthèse</td><td>section 7.2, <code>sql/olap/</code>, <code>metabase/export/</code>, <code>powerbi/</code>, <code>rapport/Note_de_synthese_DG.pdf</code></td></tr>
-</table>
-
-<h1 class="saut">Annexe B - Dictionnaire de données de l'entrepôt</h1>
+<h1>Annexe - Dictionnaire de données de l'entrepôt</h1>
 <p>Schéma <code>dw</code> : types, nullité, clés et description de chaque colonne. PK = clé primaire, FK = clé étrangère vers la table indiquée.
 Les partitions mensuelles de <code>fait_consommation</code> ont la même structure que la table mère.</p>
 <!--DICTIONNAIRE-->

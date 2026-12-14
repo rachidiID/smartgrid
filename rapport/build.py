@@ -167,10 +167,11 @@ def construire_html(source: str, pages: dict[str, int] | None) -> tuple[str, lis
     s = s.replace("<!--TOC-->", "<!--TOC_DEBUT-->" + "\n".join(toc) + "<!--TOC_FIN-->")
     s = s.replace("<!--LISTES-->", "<!--LST_DEBUT-->" + "\n".join(lst) + "<!--LST_FIN-->")
     # style complémentaire pour le dictionnaire (long : la table peut se couper entre deux pages)
-    s = s.replace("</style>", """  table.dico { page-break-inside: auto; font-size: 8pt; }
-  table.dico td, table.dico th { padding: 1.5px 5px; }
+    s = s.replace("</style>", """  table.dico { page-break-inside: auto; font-size: 7.4pt; line-height: 1.12; }
+  table.dico td, table.dico th { padding: 0.5px 4px; }
+  table.dico code { font-size: 7.2pt; }
   table.dico tr { page-break-inside: avoid; } table.dico thead { display: table-header-group; }
-  table.dico tr.tb td { font-size: 8.5pt; }
+  table.dico tr.tb td { font-size: 7.8pt; }
 </style>""", 1)
     return s, entrees
 
